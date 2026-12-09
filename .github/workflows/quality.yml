@@ -1,0 +1,50 @@
+name: Release quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test tools (isolated CI runner)
+        run: python -m pip install playwright==1.62.0 PyMuPDF==1.26.6
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Validate application and study materials
+        run: |
+          node tests/test-hub.cjs
+          python -B tests/test_release.py
+          python -B tests/test_lab_examples.py
+          python -B tests/test_pdf_geometry.py
+      - name: Real Chromium acceptance
+        run: |
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python -B tests/browser_qa.py "$browser"
+      - name: Retain synthetic browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-screenshots
+          path: test-results/browser/
+          if-no-files-found: ignore
+          retention-days: 1
