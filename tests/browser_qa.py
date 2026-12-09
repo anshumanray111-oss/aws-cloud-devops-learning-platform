@@ -50,6 +50,7 @@ try:
         finally:
             download_page.close()
     print('PASS 38 exact-byte browser downloads',flush=True)
+    layout_failures=[]
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':900})
         for view in ['overview','roadmap','curriculum','book','progress','quizzes','labs','projects','notes','pdf','resources']:
@@ -57,8 +58,12 @@ try:
             if not page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'):
                 page.screenshot(path=str(shots/f'overflow-{width}-{view}.png'))
                 details=page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,20).map(el=>({tag:el.tagName,cls:el.className,width:Math.round(el.getBoundingClientRect().width),right:Math.round(el.getBoundingClientRect().right)}))""")
-                raise AssertionError((width,view,details))
-        page.evaluate('openStudy(112)');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                layout_failures.append((width,view,details))
+        page.evaluate('openStudy(112)')
+        if not page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'):
+            page.screenshot(path=str(shots/f'overflow-{width}-lesson.png'))
+            layout_failures.append((width,'lesson',page.evaluate('document.documentElement.scrollWidth')))
+    assert not layout_failures,layout_failures
     page.set_viewport_size({'width':390,'height':844});page.evaluate('setView("overview")');page.screenshot(path=str(shots/'hub-mobile.png'));page.click('#mobile-menu-button');assert page.locator('#sidebar').evaluate("(el)=>el.classList.contains('is-open')");page.keyboard.press('Escape')
     page.set_viewport_size({'width':1440,'height':900})
     print('PASS five viewport widths and mobile menu',flush=True)

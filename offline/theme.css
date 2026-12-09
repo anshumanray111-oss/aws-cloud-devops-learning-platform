@@ -88,3 +88,9 @@ button:disabled{cursor:not-allowed;opacity:.68}
   .progress-layout{grid-template-columns:minmax(0,1fr);padding:0}
   .progress-layout .card .toolbar-button,.progress-layout .card .button-primary{margin-right:0}
 }
+/* Tablet roadmap: the sidebar and main column share the viewport. */
+.roadmap-week-name,.roadmap-week-outcome{min-width:0;overflow-wrap:anywhere}
+@media(min-width:701px) and (max-width:1150px){
+  .roadmap-week{grid-template-columns:76px minmax(0,1fr) minmax(0,1.3fr) 20px;gap:12px}
+  .roadmap-month-head{flex-wrap:wrap}
+}
