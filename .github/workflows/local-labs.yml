@@ -1,0 +1,64 @@
+name: Local portfolio lab validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/local-labs.yml'
+      - 'projects/container-app/**'
+      - 'projects/terraform-local/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/container-app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test Docker image
+        run: |
+          docker build -t course-app:qa .
+          docker run -d --name course-app-qa -p 127.0.0.1:8113:8080 course-app:qa
+          trap 'docker rm -f course-app-qa >/dev/null 2>&1 || true' EXIT
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8113/health | python3 -c 'import json,sys; assert json.load(sys.stdin)=={"status":"ok"}'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8113/missing)" = 404
+          test "$(docker exec course-app-qa id -u)" = 65534
+      - name: Validate and run Compose
+        run: |
+          docker compose config --quiet
+          trap 'docker compose down' EXIT
+          docker compose up --build -d --wait
+          curl --fail http://127.0.0.1:8114/health | python3 -c 'import json,sys; assert json.load(sys.stdin)=={"status":"ok"}'
+  terraform-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.10.5'
+          terraform_wrapper: false
+      - name: Validate local-only Terraform lifecycle
+        run: |
+          lab="$(mktemp -d)"
+          cp -R projects/terraform-local/. "$lab/"
+          cd "$lab"
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -out=local.plan
+          terraform apply -input=false local.plan
+          terraform output -json service | python3 -c 'import json,sys; assert json.load(sys.stdin)=={"name":"demo","port":8080}'
+          terraform state list | grep -Fx 'module.service.terraform_data.config'
+          if terraform plan -input=false -var='port=70000'; then
+            echo 'Invalid port unexpectedly passed'
+            exit 1
+          fi
+          terraform plan -destroy -input=false -out=cleanup.plan
+          terraform apply -input=false cleanup.plan
+          test -z "$(terraform state list)"

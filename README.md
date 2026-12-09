@@ -218,3 +218,6 @@ See [project status](PROJECT_STATUS.md), [changelog](CHANGELOG.md) and [rights r
 The repository includes references to official vendor documentation and other educational resources. Third-party material retains its applicable terms. No project-wide open-source license has been selected. Public repository access does not itself grant a redistribution license. AWS product names are used for educational reference.
 
 This is an independent learning project. It does not promise certification, jobs or production-level competency. Official documentation remains the reference for service behavior, pricing and security.
+
+### GitHub Actions
+The **Release quality checks** workflow installs Chromium on an isolated standard GitHub runner and performs the full browser acceptance suite. **Local portfolio lab validation** checks Docker/Compose and the credential-free Terraform module on isolated runners. **Publish learning platform** is a separate manual workflow with a validation gate; enable Pages in repository settings only after confirming publication rights.

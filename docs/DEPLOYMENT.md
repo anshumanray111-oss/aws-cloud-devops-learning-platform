@@ -29,3 +29,6 @@ Keep the present browser-based local app: open Study-Hub.html directly or index.
 
 ## Final QA follow-up
 The independent static, regression, local-example and PDF geometry checks passed as recorded in FINAL_QA_REPORT.md. The separate Chrome environment cannot load the candidate (file URL blocked; localhost connection refused), and no local executable is available. Do not publish based on simulated checks. The expanded browser suite captures screenshots only during actual browser execution. See docs/RIGHTS_REVIEW.md for the license and source-rights gate; no license has been applied.
+
+## GitHub Actions release workflows
+The repository contains a dedicated release quality workflow and a manual Publish learning platform workflow. The latter runs actual Chromium acceptance and the automated tests before exporting the static site. After the owner confirms the redistribution rights and approves public hosting, open repository Settings → Pages and select GitHub Actions as the source. Then open Actions → Publish learning platform → Run workflow on main. The workflow publishes only the static export, excludes learner data, and will not deploy if the validation job fails. Check the resulting actual Pages URL before announcing it. The connector does not expose the repository Pages settings or workflow dispatch control.

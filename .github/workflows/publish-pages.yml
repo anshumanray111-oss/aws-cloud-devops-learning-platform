@@ -1,0 +1,59 @@
+name: Publish learning platform
+
+# Requires repository owner to enable GitHub Pages with GitHub Actions as source.
+# Manual dispatch only, after rights review and browser acceptance.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install validation tools
+        run: python -m pip install playwright==1.62.0 PyMuPDF==1.26.6
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Validate release
+        run: |
+          node tests/test-hub.cjs
+          python -B tests/test_release.py
+          python -B tests/test_lab_examples.py
+          python -B tests/test_pdf_geometry.py
+          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python -B tests/browser_qa.py "$browser"
+      - name: Build approved static assets
+        run: python -B scripts/build_site.py site-release
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-release
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated static site
+        id: deployment
+        uses: actions/deploy-pages@v4

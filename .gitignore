@@ -35,3 +35,6 @@ terraform.tfvars.json
 Thumbs.db
 *.log
 *.zip
+# Generated static preview/export directories
+site-release/
+acceptance-site/
