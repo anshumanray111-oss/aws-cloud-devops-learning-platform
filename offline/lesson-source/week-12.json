@@ -1,0 +1,177 @@
+[
+ [
+  78,
+  "Explain infrastructure as code and verify Terraform installation.",
+  "IaC stores desired infrastructure definitions as versioned files. Terraform compares desired configuration to state and provider observations, then proposes changes in a plan. Review the plan before apply. Use local resources first; AWS provider actions can create bills.",
+  "A local output or file can teach the plan/apply lifecycle without a cloud account.",
+  "1. Run terraform version if installed. 2. Read official install guide for Ubuntu and select approved installation. 3. Explain init, validate, plan, apply and destroy on paper. Do not run Terraform against an AWS account today.",
+  "terraform version",
+  "Terraform version or documented installation blocker; sequence understood.",
+  "If not installed, use the supplied HCL and paper plan. Avoid copying unknown binaries. Provider downloads require network access.",
+  "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli",
+  [
+   "What does plan do?",
+   "Shows proposed changes",
+   "Automatically applies all changes",
+   "Deletes state",
+   "Plan is a preview to review."
+  ],
+  [
+   "Why start with local resources?",
+   "Practice lifecycle without cloud fees",
+   "Create more EC2 instances",
+   "Avoid code",
+   "Local practice reinforces IaC concepts safely."
+  ]
+ ],
+ [
+  79,
+  "Use providers/resources and a reusable local Terraform module.",
+  "A provider supplies resource operations; resource blocks declare desired objects. Terraform's built-in terraform_data resource supports lifecycle practice without external providers. Modules group a configuration behind inputs and outputs. Modules can be called locally and versioned.",
+  "A module transforms a service name into configuration metadata, making repeated designs consistent.",
+  "1. Open projects/terraform-local. 2. Inspect main.tf and modules/service/main.tf. 3. If Terraform is available, run init, validate and plan. 4. Review the output and apply only the local terraform_data resource. Verify output, then destroy this local state when finished.",
+  "terraform init\nterraform validate\nterraform plan -out=local.plan\nterraform apply local.plan\nterraform output\nterraform destroy",
+  "One local logical resource, output name and port; no cloud provider or fee.",
+  "Run only from the supplied local project directory. Remove plan/state artifacts after confirmable local cleanup; do not commit state.",
+  "https://developer.hashicorp.com/terraform/language/modules",
+  [
+   "What is a module?",
+   "A reusable configuration unit",
+   "An EC2 private key",
+   "A DNS record",
+   "Modules group resource definitions with inputs/outputs."
+  ],
+  [
+   "Which resource uses Terraform's built-in provider?",
+   "terraform_data",
+   "aws_instance",
+   "aws_db_instance",
+   "terraform_data stores metadata in state without cloud services."
+  ]
+ ],
+ [
+  80,
+  "Parameterize infrastructure using typed variables, validation and outputs.",
+  "Variables accept input values, types document accepted values, validation rejects invalid input and outputs expose intended results. Use safe defaults and avoid exposing secret outputs. Variable assignment can be supplied per run without editing module internals.",
+  "A service module accepts port 8080 and name demo; an invalid port should fail validation.",
+  "1. Inspect variables.tf in projects/terraform-local. 2. Run terraform plan -var='service_name=demo-web' -var='port=8081'. 3. Compare with default. 4. Try port=70000 and inspect validation error. Apply is unnecessary.",
+  "terraform plan -var='service_name=demo-web' -var='port=8081'\nterraform plan -var='port=70000'",
+  "Valid plan reflects custom name/port; invalid port rejected.",
+  "Initialize project first. Avoid entering sensitive values on shell command lines, which can persist in history.",
+  "https://developer.hashicorp.com/terraform/language/values/variables",
+  [
+   "What does variable validation do?",
+   "Rejects unsupported input",
+   "Automatically creates IAM users",
+   "Deletes all history",
+   "Validation catches bad inputs early."
+  ],
+  [
+   "Why use outputs?",
+   "Expose intended results for consumers",
+   "Publish passwords by default",
+   "Disable tests",
+   "Outputs communicate selected values."
+  ]
+ ],
+ [
+  81,
+  "Explain Terraform state, remote backend concepts and locking.",
+  "State maps configuration addresses to managed objects and tracks details needed for plans. State files can contain sensitive information even for outputs marked sensitive. Remote backends may support shared storage and locking, depending on backend; preserve access controls and backups. Never edit state casually.",
+  "Two people changing the same state without coordination risk conflicting updates.",
+  "1. Review the local project after apply. 2. Run terraform state list and terraform show on its demo-only state. 3. Draw remote backend, authorized clients and lock. 4. Add .terraform/, state, plans and secrets to .gitignore. Destroy the local exercise from its own directory.",
+  "terraform state list\nterraform show\n# After reviewing this local-only lab:\nterraform destroy",
+  "Expected module.service.terraform_data.config address before destroy; no resources afterward.",
+  "Do not show real sensitive state to others. A remote backend can incur cost; local project does not need it.",
+  "https://developer.hashicorp.com/terraform/language/manage-sensitive-data",
+  [
+   "Why keep state out of Git?",
+   "It can contain sensitive data and mutable resource mapping",
+   "It is always empty",
+   "It is a static README",
+   "State needs protected access and coordination."
+  ],
+  [
+   "Why use a lock when supported?",
+   "Prevent competing state writes",
+   "Open network ports",
+   "Reduce all cloud costs",
+   "Locks coordinate concurrent changes."
+  ]
+ ],
+ [
+  82,
+  "Understand AWS provider configuration and safe resource planning.",
+  "The AWS provider translates HCL declarations into AWS API operations. Provider settings include Region and credential discovery. Use approved short-lived credentials rather than literal keys. init may fetch the provider; validate checks configuration; planning can call read APIs. Never assume a preview is free of all side effects outside Terraform.",
+  "A project describes tagged VPC and subnets before considering EC2. A local alternative models the same fields with terraform_data.",
+  "1. Open projects/terraform-aws-design and inspect main.tf. 2. Identify provider, VPC, subnet and tags. 3. Compare each with a route diagram. 4. Use projects/terraform-local for runnable lifecycle. Optional live: after account/pricing approval configure temporary profile and init/validate/plan only; do not apply blindly.",
+  "# In approved AWS design folder only, if provider/network available:\n# terraform init\n# terraform validate\n# terraform plan -out=review.plan",
+  "A written mapping of HCL to network components. No AWS resources required.",
+  "Provider credentials come from approved configuration. If AccessDenied, check permissions and account context. Provider download/plan may need internet.",
+  "https://developer.hashicorp.com/terraform/tutorials/configuration-language/configure-providers",
+  [
+   "Where should AWS access keys be placed?",
+   "Approved credential provider, not HCL",
+   "In public main.tf",
+   "In a README",
+   "Credential discovery avoids literal secrets."
+  ],
+  [
+   "What must be reviewed before apply?",
+   "The proposed changes, identity, cost and cleanup",
+   "Only syntax",
+   "Only file name",
+   "Review the full deployment context."
+  ]
+ ],
+ [
+  83,
+  "Design a small VPC stack and rehearse a safe deployment.",
+  "Terraform resources have dependencies when attributes reference another resource. A VPC and subnet with local routes can illustrate topology without paid gateways; cloud resources still require pricing and eligibility review. A live stack should be tagged and explicitly scoped.",
+  "Subnet references vpc_id from the VPC resource; Terraform creates the VPC first and removes subnet before VPC.",
+  "1. Study the provided AWS design HCL. 2. Use the local module to model VPC CIDR and subnet CIDR on paper; validate non-overlap with Day 40. 3. Optional live: confirm account/Region/pricing and clean workspace; terraform init, validate, plan -out=review.plan; inspect exactly VPC/subnet only; apply only if you choose; verify tagged resources in VPC console. Do not add NAT, endpoints, EC2 or public IP. Review destroy plan and destroy only this stack; verify both resources removed and billing.",
+  "# Optional live commands in the AWS design folder only:\n# terraform plan -out=review.plan\n# terraform apply review.plan\n# terraform plan -destroy\n# terraform destroy",
+  "A topology design and local evidence, or optional actual tagged VPC/subnet verification and teardown.",
+  "If validation fails, check CIDR and provider version. If destroy fails, inspect dependencies; do not manually delete shared resources.",
+  "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build",
+  [
+   "What determines dependency order?",
+   "References between resource attributes",
+   "Alphabetical file order alone",
+   "The dashboard color",
+   "References create graph dependencies."
+  ],
+  [
+   "What should be removed in optional cleanup?",
+   "Only verified resources of this stack",
+   "Every account VPC",
+   "All state files before destroy",
+   "Use known scoped state and verify teardown."
+  ]
+ ],
+ [
+  84,
+  "Complete Terraform portfolio deliverable with reproducible validation.",
+  "IaC evidence includes readable configuration, module structure, declared variables, plan review, validation and teardown. State and plans are sensitive artifacts; screenshots and sanitized output suffice. A project README distinguishes local versus live execution.",
+  "A local module validates flow and a separately labeled AWS design demonstrates infrastructure knowledge.",
+  "1. Run local project's init/validate/plan/apply/output if Terraform available. 2. Execute destroy after review. 3. Fill README with evidence, architecture, costs and known limitations. 4. Confirm Git exclusions before optional publishing. 5. Take Week 12 assessment.",
+  "terraform validate\nterraform plan\n# After verifying local-only configuration:\nterraform apply\nterraform output\nterraform destroy",
+  "Successful local lifecycle with documented results, or clearly labeled review only if tooling unavailable.",
+  "If plan differs from README, update explanation. Do not upload plan/state or claim AWS deployment unless actually verified.",
+  "https://developer.hashicorp.com/terraform/tutorials",
+  [
+   "What should infrastructure portfolio evidence include?",
+   "Plan, validation, output and cleanup",
+   "Raw credentials",
+   "Unverified claim of deployment",
+   "Evidence demonstrates controlled lifecycle."
+  ],
+  [
+   "What does destroy use to identify targets?",
+   "Configuration and state",
+   "An arbitrary all-account query",
+   "GitHub username",
+   "Terraform operates on objects represented in its state/configuration."
+  ]
+ ]
+]

@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 15: Integrated AWS DevOps capstone</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 15: Integrated AWS DevOps capstone</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 99 - Capstone: plan and requirements</li><li>Day 100 - Capstone: architecture design</li><li>Day 101 - Capstone: build infrastructure</li><li>Day 102 - Capstone: application and CI/CD</li><li>Day 103 - Capstone: monitoring and security</li><li>Day 104 - Capstone: documentation and README</li><li>Day 105 - Capstone: publish and review</li></ul></section><article><h2>Day 99: Capstone: plan and requirements</h2><h3>Learning objectives</h3>
+<p>Define capstone requirements, boundaries and acceptance criteria.</p>
+<h3>Concepts</h3>
+<p>A capstone integrates skills into one reproducible delivery. Write a problem statement, users, assumptions, acceptance checks, cost constraints and documentation plan. The supplied capstone combines local Python service, tests, Docker/CI design, Terraform local state, mock inventory and operational evidence. Optional AWS deployment is a distinct extension.</p>
+<h3>Real-world example</h3>
+<p>An internal service answers /health and displays a small portfolio message; local infrastructure metadata describes name and port, and CI verifies changes.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/capstone/README.md. 2. Create a checklist of source, health, tests, IaC, CI, monitoring, security and recovery. 3. Define a local zero-spend route plus optional cloud architecture. 4. Record success as measurable checks.</li></ol>
+<h3>Expected result</h3>
+<p>A project charter with seven verifiable criteria and no paid requirements.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid expanding to Kubernetes or multiple paid services. Clearly label local versus cloud results.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should acceptance criteria be?</p>
+<p>What is the primary capstone route?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 100: Capstone: architecture design</h2><h3>Learning objectives</h3>
+<p>Draw capstone architecture and data flow.</p>
+<h3>Concepts</h3>
+<p>Separate development path (Git -&gt; tests -&gt; build) from request path (browser -&gt; app -&gt; response). Draw Terraform desired configuration and state boundary separately from runtime. Add monitoring, health and rollback pathways. Cloud extension can include approved compute/network, IAM role and logs after cost review.</p>
+<h3>Real-world example</h3>
+<p>Local client uses loopback to reach a containerized app; the pipeline runs tests and smoke checks; Terraform owns local demo metadata.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Inspect the capstone README architecture. 2. Draw your own diagram with request path, CI, IaC, logs and recovery. 3. Label local and optional AWS segments, protocol, trust boundaries and cost risks. 4. Explain isolation and failure points.</li></ol>
+<h3>Expected result</h3>
+<p>Diagram traces request and change paths independently.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not depict Terraform as serving app requests. Private data and credentials stay outside the diagram.</p>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does the CI path represent?</p>
+<p>What is a trust boundary?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 101: Capstone: build infrastructure</h2><h3>Learning objectives</h3>
+<p>Implement and validate local infrastructure metadata.</p>
+<h3>Concepts</h3>
+<p>A local IaC module can describe service name and port without provisioning live AWS resources. It demonstrates configuration, validation, plan and state lifecycle. The AWS design uses separate HCL to prevent accidental cloud changes in the local exercise.</p>
+<h3>Real-world example</h3>
+<p>Change a module input and inspect the resulting plan before apply.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In projects/terraform-local inspect module and variables. 2. If Terraform installed, run init, validate and plan with service_name=capstone. 3. Review local-only resource and apply; inspect output. 4. Record exact output. Destroy when done. If no Terraform, inspect expected plan and mark design reviewed rather than executed.</li></ol>
+<pre><code>terraform init
+terraform validate
+terraform plan -var=&#x27;service_name=capstone&#x27; -out=capstone.plan
+terraform apply capstone.plan
+terraform output
+terraform destroy</code></pre>
+<h3>Expected result</h3>
+<p>Local-only state/output, then removal, or labeled design review.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Check correct folder and absence of AWS provider before apply. Do not commit state/plan. Any optional AWS stack follows Day 83 approval and cleanup.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/language/modules" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why use distinct local and AWS folders?</p>
+<p>What proves the local lifecycle?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 102: Capstone: application and CI/CD</h2><h3>Learning objectives</h3>
+<p>Run the app and connect it to CI evidence.</p>
+<h3>Concepts</h3>
+<p>Automate checks with unit tests and container smoke tests. Maintain consistent port/configuration between local service and image. CI workflow permissions should support checkout and test without cloud deployment rights. Deploying a real artifact requires explicit destination review.</p>
+<h3>Real-world example</h3>
+<p>A commit changes the portfolio message while health stays stable; unit tests detect a mismatched response.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/container-app. 2. Run Python tests and local service, request /health and /. 3. Stop service. Optional Docker build/smoke and GitHub workflow with free allowance review. 4. Inspect CI job dependencies and rollback plan. Attach actual output to capstone evidence.</li></ol>
+<pre><code>python3 -m unittest -v
+python3 app.py
+# Terminal B: curl http://127.0.0.1:8080/health</code></pre>
+<h3>Expected result</h3>
+<p>Tests pass, health JSON status ok. Record Docker/CI as executed only if actually run.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Use another local port if occupied. Keep secrets outside application, image and logs. Stop named demo resources after checks.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/actions/about-github-actions/understanding-github-actions" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should happen when unit tests fail?</p>
+<p>What must a release record identify?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 103: Capstone: monitoring and security</h2><h3>Learning objectives</h3>
+<p>Add service-health checking, security review and incident evidence.</p>
+<h3>Concepts</h3>
+<p>Monitoring checks service outputs and maps failures to actionable evidence. A lightweight local check reports success or failure to the terminal. Security review covers bind address, runtime identity, secrets, input validation and logging. Simulated failure can validate detection without affecting external systems.</p>
+<h3>Real-world example</h3>
+<p>A local checker succeeds while service is listening, then gives a controlled failure after the process stops.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In terminal A run container-app/app.py. 2. In terminal B run capstone/check_health.py against the local /health URL. 3. Stop server; repeat checker and observe failure. 4. Restart and verify recovery. 5. Add a threat-control-evidence table and redact logs.</li></ol>
+<pre><code>python3 check_health.py http://127.0.0.1:8080/health
+# after stopping app, run it again</code></pre>
+<h3>Expected result</h3>
+<p>Healthy result first, nonzero failure when stopped, healthy after restart.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If timeout, check URL, port and listener. Do not aim this demo checker at third-party endpoints; use loopback. No AWS alarms required.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a health checker return on failure?</p>
+<p>Why rehearse recovery?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 104: Capstone: documentation and README</h2><h3>Learning objectives</h3>
+<p>Write a reproducible capstone README and operational runbook.</p>
+<h3>Concepts</h3>
+<p>Documentation should enable a reviewer to reproduce a result without private context. Include architecture, prerequisites, exact commands, expected outputs, evidence, known limitations, cost and cleanup. A runbook describes troubleshooting and rollback steps.</p>
+<h3>Real-world example</h3>
+<p>A reviewer can run Python tests, start service, query health and stop it without access to an AWS account.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Fill projects/capstone/EVIDENCE_TEMPLATE.md. 2. Record OS/tool versions, actual results and known limitations. 3. Include diagram and local rollback instructions. 4. Verify file list contains no secrets, plans or private logs. 5. Ask a reviewer to follow the README from a clean copy if possible.</li></ol>
+<h3>Expected result</h3>
+<p>A sanitized, reproducible README and evidence checklist.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not include unexecuted commands as completed evidence. Use example account IDs only if required and label them fictional.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a runbook include?</p>
+<p>What should be recorded if a tool is unavailable?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 105: Capstone: publish and review</h2><h3>Learning objectives</h3>
+<p>Review capstone acceptance, cleanup and presentation.</p>
+<h3>Concepts</h3>
+<p>Final review checks requirements against evidence. Separate passing, failed and untested checks, and report cleanup. A portfolio can be shared once secrets, generated private artifacts and sensitive data are excluded. Present tradeoffs and learning outcomes in a short walkthrough.</p>
+<h3>Real-world example</h3>
+<p>Demonstrate local health, unit tests, diagram and IaC design; explain optional AWS plan and how you would verify deployment safely.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run final local tests and checklist. 2. Confirm no named test processes, containers or local Terraform resources remain. 3. For optional cloud work reconcile every resource and billing; otherwise record no live resources created. 4. Prepare a three-minute presentation. 5. Optional publish only sanitized project files; take Week 15 assessment.</li></ol>
+<h3>Expected result</h3>
+<p>Acceptance checklist with evidence and unresolved issues. No auto-completion.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If anything fails, record failing step and revisit it. Do not publish state, secrets or invented metrics.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does an untested check mean?</p>
+<p>What belongs in cleanup evidence?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 99: What should acceptance criteria be?<ol type='A'><li>Observable and testable</li><li>Only tool names</li><li>Unmeasurable promises</li></ol></li><li>Day 99: What is the primary capstone route?<ol type='A'><li>Unconditional paid deployment</li><li>Publishing credentials</li><li>Reproducible local exercise</li></ol></li><li>Day 100: What does the CI path represent?<ol type='A'><li>How browsers resolve every page</li><li>Only billing</li><li>How code changes are validated and built</li></ol></li><li>Day 100: What is a trust boundary?<ol type='A'><li>An image tag only</li><li>A boundary where access assumptions change</li><li>A Python integer</li></ol></li><li>Day 101: Why use distinct local and AWS folders?<ol type='A'><li>Hide HCL</li><li>Reduce accidental live deployment</li><li>Create all services always</li></ol></li><li>Day 101: What proves the local lifecycle?<ol type='A'><li>Reviewed plan, output and teardown</li><li>A claimed AWS console screenshot</li><li>A root password</li></ol></li><li>Day 102: What should happen when unit tests fail?<ol type='A'><li>Pipeline should block later success-dependent steps</li><li>Deploy anyway</li><li>Delete source history</li></ol></li><li>Day 102: What must a release record identify?<ol type='A'><li>Only latest tag</li><li>An AWS secret</li><li>The exact tested version</li></ol></li><li>Day 103: What should a health checker return on failure?<ol type='A'><li>Always success</li><li>A password</li><li>A clear failure and nonzero exit status</li></ol></li><li>Day 103: Why rehearse recovery?<ol type='A'><li>Hide incident logs</li><li>Verify detection and restoration behavior</li><li>Guarantee all production failures</li></ol></li><li>Day 104: What should a runbook include?<ol type='A'><li>Credentials</li><li>Troubleshooting, recovery and verification steps</li><li>Only a project logo</li></ol></li><li>Day 104: What should be recorded if a tool is unavailable?<ol type='A'><li>An honest limitation</li><li>A fabricated result</li><li>An unrelated score</li></ol></li><li>Day 105: What does an untested check mean?<ol type='A'><li>Validation remains pending</li><li>It automatically passes</li><li>It proves deployment</li></ol></li><li>Day 105: What belongs in cleanup evidence?<ol type='A'><li>All secret keys</li><li>Only a screenshot of homepage</li><li>Confirmed resources/processes and their final status</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Observable and testable - Observable results permit validation.</li><li>Reproducible local exercise - Local practice meets required objectives safely.</li><li>How code changes are validated and built - CI describes the change lifecycle.</li><li>A boundary where access assumptions change - Boundaries indicate where authorization or isolation matters.</li><li>Reduce accidental live deployment - Separate contexts allow safe review.</li><li>Reviewed plan, output and teardown - Actual results are evidence.</li><li>Pipeline should block later success-dependent steps - Failing tests are delivery gates.</li><li>The exact tested version - A release should map to verified artifact identity.</li><li>A clear failure and nonzero exit status - Nonzero status supports automation gates.</li><li>Verify detection and restoration behavior - A controlled drill produces evidence.</li><li>Troubleshooting, recovery and verification steps - Runbooks guide operational decisions.</li><li>An honest limitation - Evidence must reflect actual execution.</li><li>Validation remains pending - Testing status must be explicit.</li><li>Confirmed resources/processes and their final status - Cleanup evidence demonstrates responsible operation.</li></ol></article></body></html>

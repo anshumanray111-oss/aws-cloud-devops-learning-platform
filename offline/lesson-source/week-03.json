@@ -1,0 +1,177 @@
+[
+ [
+  15,
+  "Identify addresses, masks and network boundaries; calculate usable ranges.",
+  "IPv4 addresses contain 32 bits. CIDR /24 leaves 8 host bits, giving 256 addresses; conventional IPv4 networks reserve the first and last. AWS VPC subnets reserve five addresses, so use AWS-specific counts there. Private ranges are reused inside isolated networks; a router forwards traffic between networks.",
+  "10.0.1.0/26 has 64 addresses, .0 through .63; .1 through .62 are conventional host addresses. A second /26 starts at .64.",
+  "1. Inspect your WSL addresses and default route. 2. Calculate network and broadcast for 192.168.4.75/26. 3. Use Python's standard library to verify the calculation.",
+  "ip -br address\nip route\npython3 -c \"import ipaddress as i; n=i.ip_interface('192.168.4.75/26').network; print(n,n.broadcast_address,n.num_addresses)\"",
+  "192.168.4.64/26, 192.168.4.127 and 64; route output varies.",
+  "If ip is unavailable, inspect hostname -I. Do not change the WSL network. The calculation is independent of your actual IP.",
+  "https://docs.python.org/3/library/ipaddress.html",
+  [
+   "How many total addresses in /26?",
+   "64",
+   "26",
+   "256",
+   "32 minus 26 leaves six bits, so 2^6=64."
+  ],
+  [
+   "What does a default route do?",
+   "Provides a path for destinations without a more specific route",
+   "Assigns all DNS names",
+   "Encrypts every packet",
+   "Routing selects the most specific matching prefix."
+  ]
+ ],
+ [
+  16,
+  "Explain name resolution and diagnose DNS separately from connectivity.",
+  "DNS translates names into records. A resolver looks up records, caches them for their TTL, and may ask authoritative servers. A and AAAA are IPv4/IPv6 records, CNAME aliases another name, and MX identifies mail servers. Local hosts files can override resolution.",
+  "If the server IP works but the hostname fails, investigate name resolution before blaming the application.",
+  "1. Resolve localhost without internet. 2. Resolve example.com if online. 3. Identify addresses and note how they differ. 4. Try a deliberately invalid name using the reserved .invalid suffix.",
+  "getent hosts localhost\ngetent ahosts example.com\ngetent hosts example.invalid; echo $?",
+  "localhost resolves to loopback; example.com varies; .invalid should not resolve.",
+  "If only external lookup fails, examine /etc/resolv.conf rather than editing it. WSL manages its resolver settings. A failed ping alone does not establish DNS failure.",
+  "https://www.cloudflare.com/learning/dns/what-is-dns/",
+  [
+   "What is an A record?",
+   "A hostname-to-IPv4 mapping",
+   "A TCP port",
+   "A TLS certificate",
+   "An A record provides an IPv4 address."
+  ],
+  [
+   "What does TTL control?",
+   "How long a resolver may cache a record",
+   "The web server's CPU",
+   "The number of users",
+   "TTL bounds DNS cache lifetime."
+  ]
+ ],
+ [
+  17,
+  "Distinguish TCP streams and UDP datagrams; inspect socket endpoints.",
+  "TCP establishes a connection, orders bytes and retransmits lost data. UDP sends independent datagrams without built-in reliability or ordering. Applications choose protocol behavior; DNS can use either and HTTP/3 uses QUIC over UDP. A socket combines addresses, ports and protocol.",
+  "SSH generally uses TCP because ordered reliable bytes matter. A realtime voice stream may favor low latency and tolerate packet loss.",
+  "1. Inspect listening TCP and UDP sockets. 2. In terminal A start a loopback HTTP server in a unique directory. 3. In terminal B inspect port 8100 and connect. 4. Stop the server with Ctrl+C.",
+  "lab=$(mktemp -d \"$HOME/net17.XXXXXX\")\ncd \"$lab\"\npython3 -m http.server 8100 --bind 127.0.0.1\n# terminal B:\nss -ltn | grep ':8100'\ncurl -I http://127.0.0.1:8100/",
+  "A TCP listening socket and a successful HTTP response. UDP listing: ss -lun.",
+  "If port 8100 is busy, use another high port in both commands. Bind only to loopback, never expose your home directory.",
+  "https://docs.python.org/3/library/socket.html",
+  [
+   "Which protocol supplies an ordered byte stream?",
+   "TCP",
+   "UDP",
+   "DNS",
+   "TCP provides ordering and reliability."
+  ],
+  [
+   "What does loopback restrict access to?",
+   "The local network namespace/host",
+   "Every internet client",
+   "All AWS regions",
+   "127.0.0.1 is local."
+  ]
+ ],
+ [
+  18,
+  "Read an HTTP request and response; explain TLS and status codes.",
+  "HTTP is an application protocol. A method such as GET requests a resource; headers describe the request; the response carries a status, headers and optional body. HTTPS adds TLS encryption and authenticates the server using a certificate. 2xx indicates success, 4xx a client-side request problem, and 5xx server failure.",
+  "A 404 response proves the HTTP server was reached, even if the requested page is absent.",
+  "1. Start the local server in a fresh directory. 2. Write an index page. 3. Fetch the page and a missing file using curl in another terminal. 4. Stop with Ctrl+C.",
+  "lab=$(mktemp -d \"$HOME/net18.XXXXXX\")\ncd \"$lab\"\nprintf '%s\\n' 'Hello from HTTP' > index.html\npython3 -m http.server 8101 --bind 127.0.0.1\n# terminal B:\ncurl -i http://127.0.0.1:8101/\ncurl -I http://127.0.0.1:8101/missing",
+  "200 with Hello from HTTP; 404 for missing path.",
+  "If curl cannot connect, check server output and port. Do not disable certificate verification to fix HTTPS failures; inspect clock, hostname and trusted certificate chain.",
+  "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+  [
+   "What does a 404 show?",
+   "The requested resource was not found",
+   "DNS lookup necessarily failed",
+   "TLS is disabled",
+   "HTTP responded to the request."
+  ],
+  [
+   "What does TLS contribute?",
+   "Encryption and server authentication",
+   "Automatic server scaling",
+   "A public IP address",
+   "TLS protects the transport session."
+  ]
+ ],
+ [
+  19,
+  "Map ports and firewall rules to service exposure.",
+  "A port identifies an application endpoint. A listening service binds an address and port. A host firewall filters traffic, whereas AWS security groups apply at the network interface and network ACLs at a subnet boundary. SSH often listens on TCP 22; HTTPS uses TCP 443 by convention.",
+  "Restrict admin access to trusted sources. Public client access should be limited to required application ports.",
+  "1. Run ss to list listening ports. 2. Review firewall status without changing rules (if ufw is installed). 3. On paper design a rule table for a website and admin access, with protocol, port, and source. 4. Explain why a rule alone cannot start an application.",
+  "ss -ltn\ncommand -v ufw || true\n# On your own machine only, if ufw is available:\n# sudo ufw status verbose",
+  "A listening socket inventory and a table allowing HTTPS to clients and SSH only to a trusted source.",
+  "WSL networking and firewall support differ; write a rule plan if inspection fails. Do not enable or reset firewall rules in this lesson.",
+  "https://documentation.ubuntu.com/server/how-to/security/firewalls/",
+  [
+   "Which layer does a security group protect?",
+   "Associated network interfaces",
+   "DNS names globally",
+   "A Git commit",
+   "Security groups filter traffic to/from attached resources."
+  ],
+  [
+   "What should SSH allow?",
+   "Only trusted source addresses where needed",
+   "All ports everywhere",
+   "No authentication",
+   "Narrow exposure reduces risk."
+  ]
+ ],
+ [
+  20,
+  "Use a layered troubleshooting sequence and interpret commands.",
+  "Begin with the symptom, scope and recent change. Check interface and routes, then DNS, then TCP reachability, then protocol status and logs. ping tests ICMP where allowed; curl tests HTTP; ss checks local sockets. tracert/traceroute may be incomplete because routers can suppress replies.",
+  "Connection refused on loopback usually means no listener or an active reject; an HTTP 500 means the application returned an error.",
+  "1. Capture ip route, getent hosts localhost and ss -ltn. 2. Try curl to an unused loopback port. 3. Start the Day 18 server, then retry the correct port. 4. Record symptoms, evidence and cause.",
+  "ip route\ngetent hosts localhost\nss -ltn\ncurl --max-time 3 -I http://127.0.0.1:8102/",
+  "An unused port should fail; a running server responds. Explain the difference using ss.",
+  "If the supposed unused port is occupied, select another. Avoid probing other hosts or disabling host protections.",
+  "https://curl.se/docs/manpage.html",
+  [
+   "Which tool checks a local listening TCP socket?",
+   "ss -ltn",
+   "git log",
+   "chmod",
+   "ss displays sockets."
+  ],
+  [
+   "What should you change first during an incident?",
+   "Nothing until you gather evidence and scope",
+   "All firewall rules",
+   "All passwords",
+   "Evidence guides minimal corrective action."
+  ]
+ ],
+ [
+  21,
+  "Combine addressing, DNS, sockets and HTTP into a reproducible troubleshooting report.",
+  "A runbook records intent, observed behavior, commands, expected results and rollback. Start small and isolate the layer at fault. Reachability does not guarantee correct application behavior.",
+  "A local service has a 404 on /health because no health file exists, even though the socket and route are valid.",
+  "1. Make a fresh lab directory with index.html and health.txt. 2. Run a loopback HTTP server. 3. From another terminal request both files and one missing file. 4. Create an incident report describing 200 versus 404 and record how you stopped the server.",
+  "lab=$(mktemp -d \"$HOME/net21.XXXXXX\")\ncd \"$lab\"\nprintf 'Service ready\\n' > index.html\nprintf 'ok\\n' > health.txt\npython3 -m http.server 8103 --bind 127.0.0.1\n# terminal B: curl -i http://127.0.0.1:8103/health.txt",
+  "200 and ok for health.txt; 404 for a missing file. Report should distinguish DNS, TCP and HTTP. Stop server with Ctrl+C.",
+  "If the expected file fails, inspect server working directory and case-sensitive name. No AWS resources were created.",
+  "https://docs.python.org/3/library/http.server.html",
+  [
+   "What verifies an application endpoint?",
+   "A protocol-level request and expected response",
+   "Only seeing an IP address",
+   "Only checking a Git remote",
+   "The request tests the actual behavior."
+  ],
+  [
+   "Why write a runbook?",
+   "Repeatable diagnosis and handover",
+   "To hide errors",
+   "To skip validation",
+   "Documented evidence makes fixes reproducible."
+  ]
+ ]
+]

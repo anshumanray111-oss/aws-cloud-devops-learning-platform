@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 13: Monitoring, Security and Cost Awareness on AWS</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 13: Monitoring, Security and Cost Awareness on AWS</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 48 - CloudWatch metrics and alarms</li><li>Day 49 - CloudWatch Logs and Week 7 review</li><li>Day 50 - AWS security fundamentals</li><li>Day 51 - Cost awareness: pricing, Free plan, Cost Explorer, Budgets</li><li>Day 52 - Well-Architected Framework overview</li></ul></section><article><h2>Day 48: CloudWatch metrics and alarms</h2><h3>Learning objectives</h3>
+<p>Distinguish metrics, dimensions, thresholds and alarm states.</p>
+<h3>Concepts</h3>
+<p>A metric is numeric data over time. Dimensions identify a resource or category. An alarm evaluates a metric against a threshold across configured periods; it may be OK, ALARM or insufficient data. Monitoring and notifications can incur costs.</p>
+<h3>Real-world example</h3>
+<p>A CPU alarm with threshold 80% and two consecutive 1-minute breaches ignores an isolated spike.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run a simple local alarm evaluator. 2. Change the sequence to one isolated high sample. 3. Draw a CloudWatch metric and alarm flow. 4. Record metric name, dimension, period, statistic and threshold.</li></ol>
+<pre><code>values=[45,82,87,40]
+print(&#x27;ALARM&#x27; if any(a&gt;80 and b&gt;80 for a,b in zip(values,values[1:])) else &#x27;OK&#x27;)</code></pre>
+<h3>Expected result</h3>
+<p>ALARM for 82/87; isolated high sample yields OK. This simplified model is illustrative.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Real CloudWatch alarms include missing-data treatment and evaluation settings. Avoid creating unnecessary metrics/alarms/SNS subscriptions.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a metric measure?</p>
+<p>What helps avoid reacting to a single spike?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 49: CloudWatch Logs and Week 7 review</h2><h3>Learning objectives</h3>
+<p>Filter logs and relate application events to metrics.</p>
+<h3>Concepts</h3>
+<p>Logs capture events and context; metrics summarize counts/latency. CloudWatch Logs organizes streams inside log groups and retention can limit stored history. CloudTrail records supported AWS account and API activities, useful for security investigation. Never log sensitive inputs.</p>
+<h3>Real-world example</h3>
+<p>A spike in failed requests can be investigated by filtering ERROR and comparing timestamps with a deployment.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a synthetic log in a unique practice folder. 2. Count errors and identify last failure. 3. Write a query plan for a log group and CloudTrail event lookup; specify retention and redaction.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/log49.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;%s\n&#x27; &#x27;10:00 INFO ready&#x27; &#x27;10:02 ERROR timeout&#x27; &#x27;10:03 INFO retry&#x27; &#x27;10:04 ERROR denied&#x27; &gt; app.log
+grep ERROR app.log | wc -l
+grep ERROR app.log | tail -n 1</code></pre>
+<h3>Expected result</h3>
+<p>2 and 10:04 ERROR denied. No live ingestion.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Time ranges and dimensions must match. Before live logging inspect ingest, retention and query charges; remove only lab log groups after review.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does CloudTrail help answer?</p>
+<p>Why set log retention?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 50: AWS security fundamentals</h2><h3>Learning objectives</h3>
+<p>Review cloud security controls and audit evidence.</p>
+<h3>Concepts</h3>
+<p>Shared responsibility means protection differs by service. Apply limited identity permissions, MFA, network boundaries, encryption, patching and logging. CloudTrail event history can support review of changes. Secrets Manager is a managed option with pricing considerations.</p>
+<h3>Real-world example</h3>
+<p>A production bucket should be private, access reviewed and activity investigated when an unexpected policy change appears.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Build a fictitious threat table: stolen key, public bucket, unpatched VM, deleted backup. 2. Match preventive, detective and corrective controls. 3. Draft a CloudTrail event review using actor, action, timestamp, Region and outcome. Never create a public bucket to test exposure.</li></ol>
+<h3>Expected result</h3>
+<p>A security checklist with one control and one evidence item per threat.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If a real key is exposed, revoke/rotate through authorized procedures; do not paste the key into a report. Live security tools may incur costs.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which control protects root account sign-in?</p>
+<p>What should you record from an audit event?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 51: Cost awareness: pricing, Free plan, Cost Explorer, Budgets</h2><h3>Learning objectives</h3>
+<p>Estimate cloud costs and understand budget monitoring.</p>
+<h3>Concepts</h3>
+<p>Cloud charges can depend on region, capacity, duration, requests, data movement and retained resources. Free offers are conditional. Pricing Calculator estimates using chosen assumptions; billing data records actual usage. Budget alerts may be delayed and are not hard spending caps.</p>
+<h3>Real-world example</h3>
+<p>Even after stopping a VM, its disk and allocated address might remain billable.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Use Pricing Calculator or a paper table with rows for compute-hours, storage GB-months, requests and transfer. 2. Compare 10 and 100 compute hours using a hypothetical unit price. 3. Record a budget alert plan and cleanup review.</li></ol>
+<pre><code>python3 -c &quot;rate=0.02; print(10*rate,100*rate)&quot;</code></pre>
+<h3>Expected result</h3>
+<p>0.2 and 2.0 hypothetical currency units; these are arithmetic examples, not current AWS prices.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Always check official pricing and account eligibility before launching. Never use estimates as a guarantee of zero cost.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a budget threshold?</p>
+<p>What should cost estimates include?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 52: Well-Architected Framework overview</h2><h3>Learning objectives</h3>
+<p>Apply the six Well-Architected pillars to a small design.</p>
+<h3>Concepts</h3>
+<p>Operational excellence, security, reliability, performance efficiency, cost optimization and sustainability are review perspectives. They help identify tradeoffs and measurable improvements rather than demand the most expensive design.</p>
+<h3>Real-world example</h3>
+<p>For a static website: automate upload, use private origin, track health, cache appropriately, control transfer and remove unused resources.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write one question per pillar for the sample website. 2. Propose one improvement and a verification measure for each. 3. Prioritize two actions by impact and cost.</li></ol>
+<h3>Expected result</h3>
+<p>Six review questions and six actionable checks, with no infrastructure deployed.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid assuming every recommendation requires a managed service. Explain tradeoffs for a zero-spend project.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>How many pillars are in the framework?</p>
+<p>Which pillar focuses on eliminating unused resources?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 48: What does a metric measure?<ol type='A'><li>Numeric samples over time</li><li>A Git branch</li><li>A private key</li></ol></li><li>Day 48: What helps avoid reacting to a single spike?<ol type='A'><li>Open SSH globally</li><li>Delete all logs</li><li>Multiple evaluation periods</li></ol></li><li>Day 49: What does CloudTrail help answer?<ol type='A'><li>Which Python type is an int</li><li>Which HTML tag is bold</li><li>Who made supported AWS API calls and when</li></ol></li><li>Day 49: Why set log retention?<ol type='A'><li>Remove need for monitoring</li><li>Manage storage and retention requirements</li><li>Grant every permission</li></ol></li><li>Day 50: Which control protects root account sign-in?<ol type='A'><li>Open SSH</li><li>MFA</li><li>Public bucket</li></ol></li><li>Day 50: What should you record from an audit event?<ol type='A'><li>Actor, action, time and result</li><li>The raw secret key</li><li>Every private file</li></ol></li><li>Day 51: What is a budget threshold?<ol type='A'><li>A notification trigger</li><li>A guaranteed hard spending limit</li><li>A subnet size</li></ol></li><li>Day 51: What should cost estimates include?<ol type='A'><li>Only the instance name</li><li>Only Git commits</li><li>Retained storage and transfer as applicable</li></ol></li><li>Day 52: How many pillars are in the framework?<ol type='A'><li>Two</li><li>Ten</li><li>Six</li></ol></li><li>Day 52: Which pillar focuses on eliminating unused resources?<ol type='A'><li>IAM syntax</li><li>Cost optimization</li><li>DNS alone</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Numeric samples over time - Metrics quantify system behavior.</li><li>Multiple evaluation periods - Repeated breaches can reduce noise.</li><li>Who made supported AWS API calls and when - Audit events provide API activity evidence.</li><li>Manage storage and retention requirements - Retention controls stored history.</li><li>MFA - MFA adds authentication protection.</li><li>Actor, action, time and result - These fields support investigation without exposing credentials.</li><li>A notification trigger - Costs can exceed it before notification.</li><li>Retained storage and transfer as applicable - Total cost includes dependencies and retained resources.</li><li>Six - The six perspectives cover architecture tradeoffs.</li><li>Cost optimization - Cost optimization tracks resource efficiency.</li></ol></article></body></html>

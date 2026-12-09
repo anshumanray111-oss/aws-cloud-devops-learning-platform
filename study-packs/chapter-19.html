@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 19: Cloud Operations</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 19: Cloud Operations</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 92 - Monitoring concepts and tools</li><li>Day 93 - Logging and log analysis</li><li>Day 94 - Security fundamentals for operations</li><li>Day 95 - IAM best practices audit</li><li>Day 96 - Troubleshooting methodology</li><li>Day 97 - Cost optimization</li><li>Day 98 - Cloud operations review</li></ul></section><article><h2>Day 92: Monitoring concepts and tools</h2><h3>Learning objectives</h3>
+<p>Choose useful service metrics, objectives and alerts.</p>
+<h3>Concepts</h3>
+<p>Monitoring measures behavior over time. Availability, latency, error rate and saturation are useful signals. A service-level indicator is a measured behavior; an objective is a target for that indicator. Alerts should represent actionable symptoms rather than every tiny fluctuation.</p>
+<h3>Real-world example</h3>
+<p>For 1000 requests and five errors, success rate is 99.5%. Compare to your service objective and record error count and latency.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the sample calculation. 2. Change errors to 20 and compare. 3. Draft a dashboard for requests, errors, latency and CPU, and identify which signals need alarms. 4. Decide a reasonable review window.</li></ol>
+<pre><code>requests=1000
+errors=5
+print(f&#x27;Success: {(requests-errors)/requests*100:.1f}%&#x27;)</code></pre>
+<h3>Expected result</h3>
+<p>Success: 99.5%; with 20 errors 98.0%.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Guard division by zero for no requests and distinguish no data from perfect health. Monitor costs for live metrics and alarms.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a service-level indicator?</p>
+<p>Why avoid alerts on every spike?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 93: Logging and log analysis</h2><h3>Learning objectives</h3>
+<p>Analyze structured logs and connect events to incidents.</p>
+<h3>Concepts</h3>
+<p>Useful logs include timestamp, severity, request identifier and safe context. Structured JSON is easier to filter programmatically. Never record passwords, authorization headers or personal data unnecessarily. Select relevant timestamps and correlate with metrics and releases.</p>
+<h3>Real-world example</h3>
+<p>Three sample requests contain one error linked to a request ID. A filter identifies the failed request without revealing payload secrets.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Save the local Python example. 2. Run it to filter errors, then count severity. 3. Write a log retention and redaction policy for a fictional service. 4. If using CloudWatch later, scope query and review ingest/query/retention prices.</li></ol>
+<pre><code>logs=[{&#x27;time&#x27;:&#x27;10:00&#x27;,&#x27;level&#x27;:&#x27;INFO&#x27;,&#x27;id&#x27;:&#x27;r1&#x27;},{&#x27;time&#x27;:&#x27;10:01&#x27;,&#x27;level&#x27;:&#x27;ERROR&#x27;,&#x27;id&#x27;:&#x27;r2&#x27;},{&#x27;time&#x27;:&#x27;10:03&#x27;,&#x27;level&#x27;:&#x27;INFO&#x27;,&#x27;id&#x27;:&#x27;r3&#x27;}]
+print([r for r in logs if r[&#x27;level&#x27;]==&#x27;ERROR&#x27;])</code></pre>
+<h3>Expected result</h3>
+<p>One ERROR record with id r2.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Normalize time zone and validate log shape. Do not copy real logs containing secrets into a portfolio.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which field helps correlate requests?</p>
+<p>Why redact logs?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 94: Security fundamentals for operations</h2><h3>Learning objectives</h3>
+<p>Apply operational least privilege, patching and secure defaults.</p>
+<h3>Concepts</h3>
+<p>Operational security includes identity control, network restrictions, patched trusted images, encryption, backup verification and auditable changes. Defense in depth assumes one safeguard may fail. Changes should be scoped and validated.</p>
+<h3>Real-world example</h3>
+<p>An internet-facing app uses a non-root container, limited network exposure, private data and monitored failed requests.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Review the provided container-app Dockerfile and README. 2. Identify runtime user, exposed port, build context exclusions and dependencies. 3. Make a threat-control-evidence matrix. 4. Draft a patching change with test and rollback. No real secrets used.</li></ol>
+<h3>Expected result</h3>
+<p>A security review with four concrete improvements and evidence.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not scan or change systems you do not own. Keep credentials, state, keys and private logs out of public evidence.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why run a service as a non-root user?</p>
+<p>What is defense in depth?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 95: IAM best practices audit</h2><h3>Learning objectives</h3>
+<p>Audit a least-privilege IAM design and identify risky grants.</p>
+<h3>Concepts</h3>
+<p>Audit identity policies against intended job duties. Look for wildcard actions/resources, unused access, long-lived credentials and unclear trust. Effective access includes other policy layers, so a review must state its scope. CloudTrail can help verify changes.</p>
+<h3>Real-world example</h3>
+<p>A backup reader needs GetObject on a particular prefix; s3:<em> on </em> is far broader than required.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draft an imagined broad S3 policy with s3:<em> on </em>. 2. Replace it with the limited read-only statement below. 3. List three allowed/denied example requests and identify contexts where additional policy could matter. 4. Write evidence from an imagined CloudTrail change event.</li></ol>
+<pre><code>{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:&quot;s3:GetObject&quot;,&quot;Resource&quot;:&quot;arn:aws:s3:::example-lab/reports/*&quot;}</code></pre>
+<h3>Expected result</h3>
+<p>Read reports/a allowed in simple model; write and unrelated prefix denied.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never modify real IAM policies without owner review, tested fallback and authorization. This is a design exercise.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What violates least privilege?</p>
+<p>Why examine trust separately from permissions?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 96: Troubleshooting methodology</h2><h3>Learning objectives</h3>
+<p>Use an incident lifecycle: detect, triage, mitigate, recover and learn.</p>
+<h3>Concepts</h3>
+<p>Incidents require scope and impact assessment, ownership, communication, evidence preservation and a minimal mitigation. Validate recovery with user-facing checks. A post-incident review captures causes, timeline and improvements without hiding uncertainty.</p>
+<h3>Real-world example</h3>
+<p>An API returns 500 after a configuration change; revert only the change, validate health and preserve the before/after evidence.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the local container-app or Day 18 server. 2. Request a missing endpoint and note response. 3. Simulate a deployment mistake by editing a disposable copy of an HTML page. 4. Restore known-good copy and validate response/content. 5. Write a timeline and mitigation/recovery report.</li></ol>
+<h3>Expected result</h3>
+<p>Clear distinction between symptom, cause, corrective action and recovery evidence.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not intentionally disrupt shared services. Confirm impact and maintain a rollback path before changes.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What comes before making changes?</p>
+<p>What demonstrates recovery?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 97: Cost optimization</h2><h3>Learning objectives</h3>
+<p>Calculate resource usage scenarios and propose cost optimizations.</p>
+<h3>Concepts</h3>
+<p>Cost optimization matches capacity and retention to need. Measure utilization, use appropriate sizing, avoid unnecessary data transfer and remove unused resources only after approval. Savings plans/reservations are commitments, so verify requirements and pricing before purchasing. A beginner course requires no purchase.</p>
+<h3>Real-world example</h3>
+<p>A fictional job runs 20 instead of 100 hours after scheduling; compute cost reduces under constant unit rate but storage may remain.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Calculate hypothetical compute cost before/after. 2. Add fixed storage cost. 3. Rank three improvements: stop idle compute, reduce unneeded copies, choose caching. 4. Explain tradeoffs with availability and retention.</li></ol>
+<pre><code>rate=0.03
+for hours in [100,20]:
+    print(round(hours*rate+2,2))</code></pre>
+<h3>Expected result</h3>
+<p>5.0 and 2.6 hypothetical units. Not an AWS price quote.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Check real prices and service eligibility. Do not delete production backups or commit to a paid plan merely to meet a cost target.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/aws-cost-management/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why can storage cost remain when compute stops?</p>
+<p>What is the first optimization step?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 98: Cloud operations review</h2><h3>Learning objectives</h3>
+<p>Validate backup recovery and review disaster recovery concepts.</p>
+<h3>Concepts</h3>
+<p>Recovery Point Objective (RPO) describes tolerated data loss in time; Recovery Time Objective (RTO) describes target time to restore service. A backup is valuable only if it can be restored and verified. Document owner, location, retention, restoration steps and a recovery test.</p>
+<h3>Real-world example</h3>
+<p>Daily backup may imply up to a day of lost changes in a scenario; a restore drill measures if service meets its RTO.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In a new directory create a sample report, copy to backup and calculate hash. 2. Alter the live file. 3. Restore to a separate path and compare. 4. Time your manual steps; record observed recovery and proposed RPO/RTO. 5. Take weekly quiz.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/recover98.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;important demo\n&#x27; &gt; report.txt
+cp report.txt backup.txt
+printf &#x27;corrupt example\n&#x27; &gt; report.txt
+cp backup.txt restored.txt
+cmp backup.txt restored.txt
+sha256sum backup.txt restored.txt</code></pre>
+<h3>Expected result</h3>
+<p>Identical hash and cmp success; restore evidence recorded. No AWS snapshots created.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Restore to a new path first to protect the original. Check dependencies and permissions; actual disaster recovery includes more than file backup.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does RPO describe?</p>
+<p>Why perform restore tests?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 92: What is a service-level indicator?<ol type='A'><li>A Dockerfile</li><li>Measured service behavior</li><li>An IAM credential</li></ol></li><li>Day 92: Why avoid alerts on every spike?<ol type='A'><li>Reduce noise and focus on actionable problems</li><li>Hide all failures</li><li>Eliminate monitoring</li></ol></li><li>Day 93: Which field helps correlate requests?<ol type='A'><li>Request identifier</li><li>Root password</li><li>Docker image color</li></ol></li><li>Day 93: Why redact logs?<ol type='A'><li>Make errors invisible</li><li>Disable authentication</li><li>Reduce sensitive data exposure</li></ol></li><li>Day 94: Why run a service as a non-root user?<ol type='A'><li>Automatically patch every vulnerability</li><li>Avoid HTTPS</li><li>Reduce privileges and potential impact</li></ol></li><li>Day 94: What is defense in depth?<ol type='A'><li>A larger CPU</li><li>Multiple complementary safeguards</li><li>One universal password</li></ol></li><li>Day 95: What violates least privilege?<ol type='A'><li>MFA</li><li>Wildcard rights where narrow scope suffices</li><li>Read-only scoped object action</li></ol></li><li>Day 95: Why examine trust separately from permissions?<ol type='A'><li>They control assumption and resulting actions respectively</li><li>They are always identical</li><li>Only trust determines billing</li></ol></li><li>Day 96: What comes before making changes?<ol type='A'><li>Confirm scope and gather evidence</li><li>Disable all controls</li><li>Delete all logs</li></ol></li><li>Day 96: What demonstrates recovery?<ol type='A'><li>A green terminal color</li><li>An unverified guess</li><li>Repeat the user-facing check successfully</li></ol></li><li>Day 97: Why can storage cost remain when compute stops?<ol type='A'><li>IAM roles bill every minute</li><li>DNS removes disks</li><li>Storage lifecycle is independent</li></ol></li><li>Day 97: What is the first optimization step?<ol type='A'><li>Delete all backups</li><li>Measure actual usage and requirements</li><li>Buy a commitment blindly</li></ol></li><li>Day 98: What does RPO describe?<ol type='A'><li>Monthly bill cap</li><li>Tolerated data loss in time</li><li>Time to install Docker</li></ol></li><li>Day 98: Why perform restore tests?<ol type='A'><li>Verify backup data can be recovered</li><li>Erase all versions</li><li>Skip incident plan</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Measured service behavior - An indicator quantifies user-relevant behavior.</li><li>Reduce noise and focus on actionable problems - Transient events can cause unnecessary alerts.</li><li>Request identifier - IDs link related events.</li><li>Reduce sensitive data exposure - Logs can be retained and accessed by many systems.</li><li>Reduce privileges and potential impact - Limited privileges reduce blast radius.</li><li>Multiple complementary safeguards - Layered controls address different failure modes.</li><li>Wildcard rights where narrow scope suffices - Broad unnecessary rights increase risk.</li><li>They control assumption and resulting actions respectively - Role assumption differs from what session can do.</li><li>Confirm scope and gather evidence - Triage prevents unnecessary harm.</li><li>Repeat the user-facing check successfully - Validation confirms observed service behavior.</li><li>Storage lifecycle is independent - Retained resources still occupy storage.</li><li>Measure actual usage and requirements - Evidence guides cost tradeoffs.</li><li>Tolerated data loss in time - RPO measures recovery point relative to failure.</li><li>Verify backup data can be recovered - Recovery tests prove usability.</li></ol></article></body></html>

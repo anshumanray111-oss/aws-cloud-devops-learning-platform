@@ -1,0 +1,177 @@
+[
+ [
+  36,
+  "Explain bucket, object, key and object metadata.",
+  "S3 stores objects inside buckets. A key identifies an object; slash-delimited names create a logical hierarchy rather than traditional directories. Buckets have Region and naming rules. Storage class, request volume, retrieval and transfer may incur costs.",
+  "A web asset might have key assets/logo.png; two keys can share a prefix without a real directory.",
+  "1. Make a local sample object catalog. 2. Record bucket name as an imaginary label, key, content type and bytes. 3. Use Python to filter the assets/ prefix. 4. Describe how a client would retrieve an authorized object.",
+  "python3 -c \"keys=['index.html','assets/logo.png','assets/site.css','logs/one.txt']; print([k for k in keys if k.startswith('assets/')])\"",
+  "Two keys under assets/. No AWS API call is made.",
+  "Bucket names must satisfy AWS rules, and names in the shared global namespace must be unique. Do not create a bucket for this lab.",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+  [
+   "What identifies an object inside a bucket?",
+   "Key",
+   "Subnet",
+   "CPU size",
+   "The object key is its name in the bucket."
+  ],
+  [
+   "Do slash prefixes require real directories?",
+   "No",
+   "Yes, always",
+   "Only when encrypted",
+   "S3 organizes keys by prefix."
+  ]
+ ],
+ [
+  37,
+  "Design private access, versions and object lifecycle.",
+  "Block Public Access protects against accidental public exposure. IAM and bucket policies govern authorized access. Versioning retains previous versions; lifecycle rules transition or expire objects under configured conditions. Old versions, delete markers and incomplete uploads can affect storage costs.",
+  "A backup workflow keeps recent versions, archives eligible older data, and removes expired versions only under approved retention rules.",
+  "1. Create an illustrative rule table for public access blocked, read-only app access, versioning and expiry. 2. Track versions v1/v2 and a delete marker for a sample key on paper. 3. Identify restoration and cleanup steps, including all retained versions and multipart uploads.",
+  "",
+  "A policy matrix and retention diagram; explain why deleting current key may not remove all stored versions.",
+  "Do not weaken real public access settings. Review data-retention requirements and costs before using versioning or lifecycle.",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html",
+  [
+   "What helps prevent accidental public access?",
+   "Block Public Access",
+   "An extra EC2 CPU",
+   "A larger CIDR",
+   "It restricts public grants."
+  ],
+  [
+   "What can versioning retain?",
+   "Older object versions",
+   "Only current DNS records",
+   "No objects",
+   "Versioned writes retain earlier versions."
+  ]
+ ],
+ [
+  38,
+  "Publish and verify a static page locally; describe safe S3 hosting.",
+  "Static websites serve files without server-side computation. S3 has a website endpoint, which typically requires public-readable objects; for private S3 origins, CloudFront with OAC can serve authorized content over HTTPS. Do not relax account-level public access for beginner practice.",
+  "A simple index.html and stylesheet can be tested locally before cloud design.",
+  "1. Make a practice directory, create index.html, start loopback server. 2. Open the URL locally or curl it. 3. Plan S3 object key, content type and permissions. 4. Stop server. The optional private S3 + CloudFront route is explained on Days 53–55.",
+  "lab=$(mktemp -d \"$HOME/s3-site.XXXXXX\")\ncd \"$lab\"\nprintf '<h1>My cloud portfolio</h1>\\n' > index.html\npython3 -m http.server 8104 --bind 127.0.0.1\n# terminal B: curl http://127.0.0.1:8104/",
+  "Local page displays heading. No S3 resource created.",
+  "If port busy choose another; stop with Ctrl+C. Live website deployment is optional and may cost money.",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+  [
+   "What can host static content?",
+   "Object storage or a local file server",
+   "An IAM group alone",
+   "A route table alone",
+   "Static content requires file delivery."
+  ],
+  [
+   "Why keep bucket private with an authorized CDN origin?",
+   "Reduce direct public exposure",
+   "Make DNS unnecessary",
+   "Disable HTTPS",
+   "The CDN can access the origin through controlled authorization."
+  ]
+ ],
+ [
+  39,
+  "Explain cache, origin, edge and DNS; distinguish Route 53 costs.",
+  "A CDN caches copies near customers. A cache hit can avoid origin retrieval; a miss fetches origin content. TTL controls freshness; invalidation removes cached copies. Route 53 provides DNS routing and hosted zones, which can incur charges even without a domain registration.",
+  "A viewer resolves the CDN hostname, connects to an edge and obtains an image from cache or the private origin.",
+  "1. Draw DNS -> viewer -> CloudFront edge -> S3 origin. 2. For TTL 60s and version change at second 20, explain when stale content might appear. 3. Run a local DNS lookup if online; diagram a sample CNAME instead of creating a hosted zone.",
+  "getent ahosts example.com",
+  "Correct request path and caching explanation. No DNS purchase needed.",
+  "Use unique versioned asset names for changes. If live CDN planned, estimate requests, transfer and invalidations; cleanup the distribution and any lab hosted zone.",
+  "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+  [
+   "What is a cache miss?",
+   "The edge fetches from the origin",
+   "The origin is always deleted",
+   "A missing password",
+   "The needed object is absent from cache."
+  ],
+  [
+   "What can DNS hosted zones incur?",
+   "Charges",
+   "Infinite free storage",
+   "Default root credentials",
+   "Hosted zones and queries may be billed."
+  ]
+ ],
+ [
+  40,
+  "Plan VPC address space, subnets and route decisions.",
+  "A VPC is an isolated virtual network. Subnets divide its CIDR and each subnet lies in one Availability Zone. Route tables map destination prefixes to targets; most specific matching routes take precedence. A public subnet typically has a route to an internet gateway, but a resource also needs suitable addressing and filtering.",
+  "10.0.0.0/16 may contain public 10.0.1.0/24 and private 10.0.2.0/24 subnets.",
+  "1. Draw a VPC and two nonoverlapping subnets. 2. Make public route table local plus 0.0.0.0/0 -> internet gateway, private route table local only. 3. Use Python ipaddress to check membership.",
+  "python3 -c \"import ipaddress as i; v=i.ip_network('10.0.0.0/16'); a=i.ip_network('10.0.1.0/24'); b=i.ip_network('10.0.2.0/24'); print(a.subnet_of(v),b.subnet_of(v),a.overlaps(b))\"",
+  "True True False; diagram has two routes.",
+  "Do not choose overlapping CIDRs. Public route alone does not make an instance reachable.",
+  "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+  [
+   "Where is a subnet located?",
+   "One Availability Zone",
+   "All AWS Regions",
+   "One S3 object",
+   "A subnet belongs to an AZ."
+  ],
+  [
+   "Which route wins, /24 or /0, for a matching address?",
+   "/24",
+   "/0",
+   "Random choice",
+   "Longest prefix wins."
+  ]
+ ],
+ [
+  41,
+  "Compare internet gateways, security groups, ACLs and NAT costs.",
+  "An internet gateway attaches to a VPC and supports internet routing for appropriately addressed resources. Security groups are stateful and allow rules apply to interfaces. Network ACLs are stateless subnet filters with allow/deny rules; return traffic must be allowed. NAT gateways can incur hourly and data charges.",
+  "Public web tier allows TCP 443; private app accepts traffic only from web tier's security group. NAT egress is optional and paid-risk.",
+  "1. Make a matrix of incoming HTTPS, SSH, app traffic and reply traffic for two tiers. 2. Trace return packets through SG and ACL. 3. Mark NAT as omitted in zero-spend diagram. 4. Compare internet gateway, NAT and VPC endpoint choices conceptually.",
+  "",
+  "A traffic rule table with scoped access and explanation of statefulness.",
+  "Avoid broad inbound or NAT gateway creation. Network services and public IPv4 can cost money.",
+  "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+  [
+   "Which filter is stateful?",
+   "Security group",
+   "Network ACL",
+   "DNS cache",
+   "Security groups track connection return traffic."
+  ],
+  [
+   "Why omit NAT gateway in a zero-spend lab?",
+   "It may accrue hourly/data fees",
+   "It is an IAM user",
+   "It stores all objects",
+   "NAT is a billable managed network service."
+  ]
+ ],
+ [
+  42,
+  "Validate a VPC design against reachability and cost constraints.",
+  "A network design is correct when the route, address, source/destination filtering and application listeners agree. Public/private placement is an intentional boundary. A network diagram can be verified without provisioning anything.",
+  "A public application sends a request to a private database; the database has no direct internet route and only accepts the app role's network security group.",
+  "1. Draw two AZs with public/private subnets. 2. Label route tables, IGW, app and DB security groups and TCP ports. 3. Trace internet -> web, web -> DB, and an unauthorized internet -> DB. 4. Write an inventory and teardown order for a hypothetical VPC. Optional console read-only inspection of default VPC; do not create NAT or endpoints.",
+  "",
+  "Two permitted journeys and one denied journey; documented cleanup order.",
+  "If a route or SG is missing, mark the result as blocked and revise. No live VPC lab required.",
+  "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario2.html",
+  [
+   "Can a private DB accept traffic from an allowed app within the VPC?",
+   "Yes, with appropriate routes and filtering",
+   "Only through public IP",
+   "Only through S3",
+   "Local VPC routing can connect tiers."
+  ],
+  [
+   "Why draw return traffic?",
+   "Stateless filters may require matching rules",
+   "It changes storage size",
+   "It encrypts credentials",
+   "Check both directions for complete communication."
+  ]
+ ]
+]

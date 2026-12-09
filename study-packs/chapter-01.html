@@ -1,0 +1,500 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 1: Introduction to Cloud Computing and Ubuntu 24.04 LTS</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 1: Introduction to Cloud Computing and Ubuntu 24.04 LTS</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 1 - What is cloud computing?</li><li>Day 2 - AWS overview, shared responsibility and cost safety</li><li>Day 3 - Linux and Ubuntu 24.04 LTS explained</li><li>Day 4 - Verify and tour your WSL 2 Ubuntu environment</li></ul></section><article><h2>Day 1: What is cloud computing?</h2><p><strong>Setup note:</strong> If Ubuntu is not ready, use a Windows folder for your notes and return to the shell activity after Day 4.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Plan for today</th></tr></thead><tbody><tr><td>15 min</td><td>Read &quot;Concepts to understand&quot; below</td></tr><tr><td>20 min</td><td>Read the two AWS pages in the resource list</td></tr><tr><td>20 min</td><td>Practical activity + hands-on exercise</td></tr><tr><td>5 min</td><td>Revision questions and checklist</td></tr></tbody></table></div>
+<h3>Learning objectives</h3>
+<p>By the end of Day 1 you can:</p>
+<ol><li>Define cloud computing and list its five essential characteristics.</li><li>Explain the six advantages of cloud computing in your own words.</li><li>Distinguish IaaS, PaaS and SaaS, and public, private and hybrid deployment.</li><li>Create a folder and a notes file in Ubuntu and open it in VS Code.</li></ol>
+<h3>Concepts to understand</h3>
+<h4>The problem the cloud solves</h4>
+<p>Every website or app runs on a <strong>server</strong>: a computer that is always on, connected to the internet and waiting for requests. Servers live in a <strong>data center</strong>, a building with power, cooling, security and fast network cables.</p>
+<p>Before the cloud, a company that wanted to run an app had to:</p>
+<ol><li><strong>Guess</strong> how many servers it would need.</li><li><strong>Buy</strong> the hardware (a large upfront cost) and wait weeks for delivery.</li><li><strong>Install, power, cool and maintain</strong> the machines in its own room or data center.</li><li><strong>Replace</strong> broken parts and upgrade the machines every few years.</li></ol>
+<p>If the guess was too low, the website crashed when many users arrived. If the guess was too high, expensive machines sat idle.</p>
+<blockquote><strong>Real-world example:</strong> An online shop expects 100 visitors a day, but on a sale day 50,000 people arrive. With its own servers, the shop either crashes or must own 500 times more servers than it needs on normal days. With the cloud, the shop rents extra computing power for the sale and gives it back afterwards.</blockquote>
+<figure><img src="../aws-devops-study-book/diagrams/05-capacity-traditional-vs-cloud.svg" alt="Figure 1.1 - Fixed capacity wastes money or runs out; cloud capacity follows demand"><figcaption>Figure 1.1 - Fixed capacity wastes money or runs out; cloud capacity follows demand</figcaption></figure>
+<h4>What is cloud computing?</h4>
+<p><strong>Cloud computing</strong> means using computing resources (servers, storage, databases, networking, software) over the internet, <strong>on demand</strong>, and <strong>paying only for what you use</strong>. Instead of owning the machines, you rent them from a provider such as Amazon Web Services (AWS), Microsoft Azure or Google Cloud.</p>
+<p>The U.S. National Institute of Standards and Technology (NIST) defines cloud computing with five essential characteristics:</p>
+<div class="table-wrap"><table><thead><tr><th>Characteristic</th><th>Plain-language meaning</th><th>Example</th></tr></thead><tbody><tr><td>On-demand self-service</td><td>You create resources yourself, without phoning a salesperson</td><td>Launch a server from a web page in minutes</td></tr><tr><td>Broad network access</td><td>You reach resources over the network from many devices</td><td>Manage servers from your laptop or phone</td></tr><tr><td>Resource pooling</td><td>The provider shares large pools of hardware among many customers securely</td><td>Your virtual server runs on hardware that also serves other customers</td></tr><tr><td>Rapid elasticity</td><td>Resources grow and shrink quickly with demand</td><td>Add servers for a sale, remove them afterwards</td></tr><tr><td>Measured service</td><td>Usage is measured, so you pay for what you use</td><td>A bill showing server-hours and gigabytes stored</td></tr></tbody></table></div>
+<blockquote><strong>DOCS:</strong> These five characteristics come from the NIST definition of cloud computing (NIST Special Publication 800-145). The link is in the resource list.</blockquote>
+<h4>The six advantages of cloud computing (AWS)</h4>
+<p>AWS summarizes the benefits in six points. You will meet these in AWS exams and interviews.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Advantage</th><th>What it means</th></tr></thead><tbody><tr><td>1</td><td>Trade fixed expense for variable expense</td><td>Pay only when you use resources, instead of a big upfront investment</td></tr><tr><td>2</td><td>Benefit from massive economies of scale</td><td>Providers serve huge numbers of customers, which can lower the price per unit</td></tr><tr><td>3</td><td>Stop guessing capacity</td><td>Scale up or down with only minutes of notice</td></tr><tr><td>4</td><td>Increase speed and agility</td><td>New resources are minutes away, not weeks</td></tr><tr><td>5</td><td>Stop spending money running and maintaining data centers</td><td>Focus on your product, not on racking and powering servers</td></tr><tr><td>6</td><td>Go global in minutes</td><td>Deploy close to users in many parts of the world</td></tr></tbody></table></div>
+<blockquote><strong>DOCS:</strong> Source: AWS whitepaper &quot;Overview of Amazon Web Services&quot;, section &quot;Six advantages of cloud computing&quot;.</blockquote>
+<h4>Service models: IaaS, PaaS, SaaS</h4>
+<p>Cloud services come in layers. The higher the layer, the less you manage, but the less control you have.</p>
+<ul><li><strong>IaaS (Infrastructure as a Service):</strong> you rent basic building blocks (virtual servers, storage, networks) and manage the operating system and everything above. <em>Example: Amazon EC2.</em></li><li><strong>PaaS (Platform as a Service):</strong> the provider also manages the operating system and runtime; you deploy your code. <em>Example: AWS Elastic Beanstalk.</em></li><li><strong>SaaS (Software as a Service):</strong> you simply use finished software. <em>Examples: Gmail, Microsoft 365.</em></li></ul>
+<figure><img src="../aws-devops-study-book/diagrams/01-service-models.svg" alt="Figure 1.2 - Who manages what in on-premises, IaaS, PaaS and SaaS"><figcaption>Figure 1.2 - Who manages what in on-premises, IaaS, PaaS and SaaS</figcaption></figure>
+<blockquote><strong>NOTE:</strong> Real services do not always fit neatly into one box. <strong>Serverless</strong> services such as AWS Lambda hide servers entirely: you upload code and the provider runs it. You will meet Lambda in Week 7.</blockquote>
+<p>A simple way to remember it is <strong>pizza</strong>: on-premises is <em>making pizza at home</em> (you do everything), IaaS is <em>buying a take-and-bake pizza</em> (you only bake), PaaS is <em>pizza delivery</em> (you only eat at your table), and SaaS is <em>dining at a restaurant</em> (you only enjoy it).</p>
+<h4>Deployment models</h4>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>Cloud (public cloud)</strong></td><td>Everything runs in a provider&#x27;s cloud such as AWS</td><td>A startup that runs its whole app on AWS</td></tr><tr><td><strong>On-premises (private cloud)</strong></td><td>Resources run in your own data center, often with virtualization tools</td><td>A bank running its own servers</td></tr><tr><td><strong>Hybrid</strong></td><td>Cloud and on-premises are connected and used together</td><td>A hospital keeps patient records on-premises and runs analytics in the cloud</td></tr></tbody></table></div>
+<blockquote><strong>DOCS:</strong> AWS describes these as the deployment models &quot;cloud&quot;, &quot;private cloud (on-premises)&quot; and &quot;hybrid&quot; in its Overview of Amazon Web Services whitepaper.</blockquote>
+<h4>Key terms</h4>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody><tr><td><strong>Server</strong></td><td>A computer that provides a service (such as a website) to other computers</td></tr><tr><td><strong>Data center</strong></td><td>A facility that houses servers, storage and networking equipment</td></tr><tr><td><strong>Virtualization</strong></td><td>Software technology that splits one physical machine into many isolated virtual machines</td></tr><tr><td><strong>Virtual machine (VM)</strong></td><td>A software-based computer that behaves like a real one</td></tr><tr><td><strong>Provisioning</strong></td><td>Creating and preparing a resource so it is ready to use</td></tr><tr><td><strong>Scalability</strong></td><td>The ability of a system to handle more load by adding resources</td></tr><tr><td><strong>Elasticity</strong></td><td>Scaling that happens quickly and automatically, up <em>and</em> down, as demand changes</td></tr><tr><td><strong>Pay-as-you-go</strong></td><td>Paying only for the resources you actually consume</td></tr><tr><td><strong>CapEx</strong> (capital expense)</td><td>Large upfront spending on equipment you own</td></tr><tr><td><strong>OpEx</strong> (operating expense)</td><td>Ongoing spending on services you use</td></tr><tr><td><strong>Latency</strong></td><td>The delay between a request and its response; lower is better</td></tr><tr><td><strong>High availability</strong></td><td>Designing a system so it keeps working even when a part fails</td></tr></tbody></table></div>
+<h3>Free learning resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Use it for</th></tr></thead><tbody><tr><td><a href="https://aws.amazon.com/what-is-cloud-computing/" target="_blank" rel="noopener noreferrer">What is Cloud Computing? (AWS)</a></td><td>Plain-language overview and benefits (read first)</td></tr><tr><td><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html" target="_blank" rel="noopener noreferrer">Six advantages of cloud computing (AWS whitepaper)</a></td><td>The six benefits in AWS&#x27;s own words</td></tr><tr><td><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html" target="_blank" rel="noopener noreferrer">Types of cloud computing (AWS whitepaper)</a></td><td>Deployment models</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">NIST definition of cloud computing</a></td><td>The formal definition (optional, 7 pages)</td></tr><tr><td><a href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">AWS Skill Builder</a></td><td>Free account; search &quot;AWS Cloud Practitioner Essentials&quot; and watch the first module (optional)</td></tr></tbody></table></div>
+<h3>Practical activity: classify the service</h3>
+<p>Read each item and decide whether it is <strong>On-premises</strong>, <strong>IaaS</strong>, <strong>PaaS</strong> or <strong>SaaS</strong>. Write your answers in your notebook, then compare them with the answer key in Section 1.11.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Item</th><th>Your answer</th></tr></thead><tbody><tr><td>1</td><td>A company runs its own servers in a room at its office</td><td></td></tr><tr><td>2</td><td>Amazon EC2 (a virtual server you configure yourself)</td><td></td></tr><tr><td>3</td><td>Gmail</td><td></td></tr><tr><td>4</td><td>AWS Elastic Beanstalk (you upload code; AWS manages the servers)</td><td></td></tr><tr><td>5</td><td>Microsoft 365</td><td></td></tr><tr><td>6</td><td>Amazon VPC (virtual network building blocks)</td><td></td></tr><tr><td>7</td><td>Dropbox</td><td></td></tr><tr><td>8</td><td>A company&#x27;s own data center that uses virtualization tools</td><td></td></tr></tbody></table></div>
+<h3>Hands-on exercise: create your study notes folder</h3>
+<blockquote><strong>FREE:</strong> This exercise uses only your Ubuntu terminal and VS Code.</blockquote>
+<p>You will create a folder for the whole course and open a notes file in VS Code. If you are not sure where to type, open Windows Terminal and choose the <strong>Ubuntu-24.04</strong> tab.</p>
+<p><strong>Step 1: Create the folder.</strong></p>
+<pre><code>mkdir -p ~/cloud-journey/week01</code></pre>
+<ul><li><code>mkdir</code> means &quot;make directory&quot; (a directory is a folder).</li><li><code>-p</code> means &quot;create parent folders too, and do not complain if the folder already exists&quot;.</li><li><code>~</code> is a shortcut for your <strong>home directory</strong>, the personal folder of your Linux user.</li></ul>
+<p>If it works, the command prints <strong>nothing</strong>. In Linux, silence usually means success.</p>
+<p><strong>Step 2: Move into the folder.</strong></p>
+<pre><code>cd ~/cloud-journey/week01</code></pre>
+<p><code>cd</code> means &quot;change directory&quot;.</p>
+<p><strong>Step 3: Create and open a notes file in VS Code.</strong></p>
+<pre><code>code day01-notes.md</code></pre>
+<p><code>code</code> opens VS Code. Because you are inside WSL, VS Code connects to Ubuntu automatically (you will see <strong>WSL: Ubuntu-24.04</strong> in the bottom-left corner of VS Code). On the first run, VS Code may install a small helper called VS Code Server; wait a few seconds.</p>
+<p><strong>Step 4: Write three lines in the file and save it</strong> (press <code>Ctrl+S</code>):</p>
+<pre><code># Day 1 notes
+- Cloud computing = renting computing resources on demand and paying for what I use.
+- IaaS = I manage the OS; PaaS = I manage my code; SaaS = I just use the software.</code></pre>
+<p><strong>Step 5: Check the file from the terminal.</strong></p>
+<pre><code>ls -l</code></pre>
+<pre><code>total 4
+-rw-r--r-- 1 student student 187 Mar  3 09:15 day01-notes.md</code></pre>
+<p><code>ls -l</code> lists files in &quot;long&quot; format. You see the file name, its size in bytes and when it was changed. (The owner column and the <code>-rw-r--r--</code> permissions are explained on Day 9.)</p>
+<pre><code>cat day01-notes.md</code></pre>
+<p><code>cat</code> prints the file contents in the terminal.</p>
+<blockquote><strong>TIP:</strong> If <code>code day01-notes.md</code> says <code>command not found</code>, see Section 1.6 (VS Code does not open from WSL).</blockquote>
+<h3>Revision questions</h3>
+<ol><li>What are the five essential characteristics of cloud computing?</li><li>Why is &quot;pay only for what you use&quot; attractive for a small startup?</li><li>What is the difference between scalability and elasticity?</li><li>In IaaS, who manages the operating system: you or the provider?</li><li>Give one example each of IaaS, PaaS and SaaS.</li><li>What is a hybrid cloud?</li></ol>
+<h3>Completion checklist</h3>
+<ul><li>[ ] I can explain cloud computing in two sentences.</li><li>[ ] I can name at least four of the six advantages of cloud computing.</li><li>[ ] I can explain IaaS, PaaS and SaaS with one example each.</li><li>[ ] I completed the classification activity.</li><li>[ ] I created <code>~/cloud-journey/week01/day01-notes.md</code> and opened it in VS Code.</li><li>[ ] I wrote my three-line daily note.</li></ul>
+<hr></article><article><h2>Day 2: AWS overview, shared responsibility and cost safety</h2><p><strong>Cost safety:</strong> Check current account eligibility and pricing. AWS budget notifications may arrive after charges. No cloud deployment is required today.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Plan for today</th></tr></thead><tbody><tr><td>15 min</td><td>Read &quot;Concepts to understand&quot;</td></tr><tr><td>20 min</td><td>Read the AWS Shared Responsibility page and the Free plan pages</td></tr><tr><td>20 min</td><td>Pricing Calculator activity + write your safety rules</td></tr><tr><td>5 min</td><td>Revision questions and checklist</td></tr></tbody></table></div>
+<h3>Learning objectives</h3>
+<p>By the end of Day 2 you can:</p>
+<ol><li>Describe what AWS is and the three ways to interact with it.</li><li>Name the main categories of AWS services and one service in each.</li><li>Explain the shared responsibility model with examples for EC2 and S3.</li><li>Explain the AWS Free plan and Paid plan, and why billing alerts do not stop spending.</li><li>List the AWS resources that most often cause surprise bills.</li></ol>
+<h3>Concepts to understand</h3>
+<h4>What is AWS?</h4>
+<p><strong>Amazon Web Services (AWS)</strong> is Amazon&#x27;s cloud platform. It offers hundreds of services that you rent over the internet. You can use them in three main ways:</p>
+<div class="table-wrap"><table><thead><tr><th>Way to use AWS</th><th>What it is</th><th>When you will learn it</th></tr></thead><tbody><tr><td><strong>AWS Management Console</strong></td><td>A website with buttons and forms</td><td>From Week 5</td></tr><tr><td><strong>AWS CLI</strong> (Command Line Interface)</td><td>A program where you type commands</td><td>Week 10</td></tr><tr><td><strong>SDKs</strong> such as <strong>Boto3</strong> (for Python)</td><td>Libraries that let your code create and manage AWS resources</td><td>Week 10</td></tr></tbody></table></div>
+<p>Later you will also use <strong>Infrastructure as Code</strong> tools (Terraform) that describe your infrastructure in files.</p>
+<h4>Service categories you will study</h4>
+<div class="table-wrap"><table><thead><tr><th>Category</th><th>Purpose</th><th>Services in this book</th></tr></thead><tbody><tr><td>Compute</td><td>Run programs</td><td>EC2, Lambda</td></tr><tr><td>Storage</td><td>Keep files and disks</td><td>S3, EBS</td></tr><tr><td>Databases</td><td>Keep structured data</td><td>RDS</td></tr><tr><td>Networking and content delivery</td><td>Connect and deliver</td><td>VPC, CloudFront</td></tr><tr><td>Security and identity</td><td>Control who can do what</td><td>IAM</td></tr><tr><td>Management and monitoring</td><td>Watch and operate</td><td>CloudWatch</td></tr></tbody></table></div>
+<h4>Two words you will hear constantly</h4>
+<ul><li><strong>Region:</strong> a separate geographic area where AWS has data centers (for example, Europe (Ireland) or US East (N. Virginia)). Each Region is independent.</li><li><strong>Availability Zone (AZ):</strong> one or more separate data centers inside a Region, with their own power and networking. Using several AZs helps your application survive a failure in one.</li></ul>
+<p>You will study these properly in Week 5. For now, remember: <strong>you choose the Region where your resources live</strong>, and most resources exist only in that Region.</p>
+<h4>The shared responsibility model</h4>
+<p>Security in the cloud is a partnership. AWS protects the cloud itself, and you protect what you put in it.</p>
+<figure><img src="../aws-devops-study-book/diagrams/02-shared-responsibility.svg" alt="Figure 1.3 - AWS secures the cloud; you secure what you put in the cloud"><figcaption>Figure 1.3 - AWS secures the cloud; you secure what you put in the cloud</figcaption></figure>
+<blockquote><strong>DOCS:</strong> AWS states that it is responsible for protecting the infrastructure that runs AWS services: the hardware, software, networking and facilities. Customer responsibility depends on the services selected. For Amazon EC2, the customer manages the guest operating system (including updates and security patches), installed application software, and the configuration of the AWS-provided firewall called a security group. For abstracted services such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, operating system and platforms; customers manage their data (including encryption options), classify their assets and use IAM to set permissions. (Source: AWS Shared Responsibility Model.)</blockquote>
+<p>The more control a service gives you, the more you must secure:</p>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>AWS manages</th><th>You manage</th></tr></thead><tbody><tr><td><strong>EC2</strong> (virtual server, IaaS)</td><td>Data center, hardware, virtualization</td><td>Operating system and its patches, software, firewall rules, data, IAM</td></tr><tr><td><strong>S3</strong> (object storage)</td><td>Data center, hardware, the storage service software</td><td>Who may access each bucket, encryption choices, your data</td></tr><tr><td><strong>Lambda</strong> (serverless)</td><td>Servers, the operating system, the runtime platform</td><td>Your function code, its permissions, configuration</td></tr></tbody></table></div>
+<p><strong>Shared controls.</strong> Some controls belong to both sides in different ways. AWS patches the infrastructure; you patch your guest operating systems and applications.</p>
+<blockquote><strong>Real-world example:</strong> An attacker finds an old, unpatched web application on an EC2 server and breaks in. Who was responsible for the patch? <strong>You.</strong> AWS secured the data center and hardware, but the operating system and application on your instance are yours. This is the most common beginner misunderstanding.</blockquote>
+<h4>Paying for AWS: plans and billing tools</h4>
+<blockquote><strong>DOCS:</strong> At the time of writing, AWS offers new customers two account plans. The <strong>Free plan</strong> gives USD 100 in credits at sign-up, and you can earn up to USD 100 more by completing activities. It ends after six months or when credits are used up, whichever comes first. After that, the account closes and AWS retains your content for 90 days; you can upgrade to a Paid plan within that time. The Free plan gives access to select services only. The <strong>Paid plan</strong> gives access to all services and charges standard pay-as-you-go prices beyond your credits. (Sources: AWS Free Tier page and &quot;Choosing a plan&quot; in the AWS Billing documentation.)</blockquote>
+<blockquote><strong>WARNING:</strong> AWS can change plans, credits and free-usage rules. <strong>Always read the current rules on the AWS Free Tier page</strong> before creating an account, and check which plan your account is on in the Billing console. This book teaches safe habits, not guaranteed prices.</blockquote>
+<p>Tools you will use to stay in control:</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Billing and Cost Management console</strong></td><td>Shows your bills, credits and Free Tier usage</td></tr><tr><td><strong>AWS Budgets</strong></td><td>Sends you an alert (for example by email) when cost or usage passes a limit you set</td></tr><tr><td><strong>Cost Explorer</strong></td><td>Graphs your spending by service and Region</td></tr><tr><td><strong>AWS Pricing Calculator</strong></td><td>Estimates the cost of an architecture <em>before</em> you build it. It works without signing in</td></tr></tbody></table></div>
+<blockquote><strong>WARNING:</strong> A budget is an <strong>alarm, not a brake</strong>. By default a budget alert only notifies you; it does not stop or delete anything. Billing data can also lag by hours, so a surprise may show up a day later. The only reliable protection is to <strong>clean up every lab</strong>.</blockquote>
+<h4>The usual suspects: resources that surprise beginners</h4>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Why it surprises people</th><th>Prevention</th></tr></thead><tbody><tr><td><strong>NAT Gateway</strong></td><td>Charged by the hour it exists <em>and</em> per GB of data it processes</td><td>Avoid in labs unless required; delete right after the lab</td></tr><tr><td><strong>Public IPv4 addresses and Elastic IPs</strong></td><td>AWS charges for public IPv4 addresses; an unused Elastic IP still costs money</td><td>Check the VPC pricing page; release Elastic IPs you do not use</td></tr><tr><td><strong>EBS volumes and snapshots</strong></td><td>Extra disks and snapshots can remain after an instance is terminated</td><td>Check the Volumes and Snapshots lists after every EC2 lab</td></tr><tr><td><strong>RDS databases</strong></td><td>Billed while running (and for storage and backups)</td><td>Delete the instance after the lab; remember that stopped databases restart automatically after a number of days</td></tr><tr><td><strong>Load balancers</strong></td><td>Billed for every hour they exist</td><td>Delete after the lab</td></tr><tr><td><strong>Data transfer out to the internet</strong></td><td>Data leaving AWS is charged beyond a free allowance</td><td>Keep labs small; avoid large downloads</td></tr><tr><td><strong>CloudWatch Logs and custom metrics</strong></td><td>Stored logs and custom metrics are billed</td><td>Set a short log retention; delete test log groups</td></tr><tr><td><strong>Route 53 hosted zones</strong></td><td>A monthly fee per hosted zone</td><td>Delete test zones</td></tr></tbody></table></div>
+<blockquote><strong>COST:</strong> Pricing varies by Region and changes over time. For any service, open its official pricing page (for example, search &quot;Amazon VPC pricing&quot;) before the lab.</blockquote>
+<h3>Free learning resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Use it for</th></tr></thead><tbody><tr><td><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noopener noreferrer">AWS Shared Responsibility Model</a></td><td>The official model and examples (read fully, 10 min)</td></tr><tr><td><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">AWS Free Tier</a></td><td>Current free plan, credits and always-free services</td></tr><tr><td><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html" target="_blank" rel="noopener noreferrer">Choosing a plan (AWS Billing docs)</a></td><td>Free plan vs Paid plan details</td></tr><tr><td><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener noreferrer">Managing your costs with AWS Budgets</a></td><td>How budgets and alerts work (preview; you will build one on Day 29)</td></tr><tr><td><a href="https://calculator.aws/" target="_blank" rel="noopener noreferrer">AWS Pricing Calculator</a></td><td>Estimating costs without an account</td></tr><tr><td><a href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank" rel="noopener noreferrer">AWS global infrastructure</a></td><td>Regions and Availability Zones (skim only)</td></tr></tbody></table></div>
+<h3>Practical activity: who is responsible?</h3>
+<p>For each situation, decide whether <strong>AWS</strong>, the <strong>customer (you)</strong> or <strong>both (shared)</strong> is responsible. Check your answers in Section 1.11.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Situation</th><th>Your answer</th></tr></thead><tbody><tr><td>1</td><td>Physical security of an AWS data center</td><td></td></tr><tr><td>2</td><td>Deciding who can read the files in your S3 bucket</td><td></td></tr><tr><td>3</td><td>Installing security updates inside the operating system of your EC2 instance</td><td></td></tr><tr><td>4</td><td>Replacing a failed hard drive inside an AWS data center</td><td></td></tr><tr><td>5</td><td>Turning on MFA for your IAM users</td><td></td></tr><tr><td>6</td><td>Opening a port in your instance&#x27;s security group</td><td></td></tr><tr><td>7</td><td>Securing the virtualization layer that runs customer instances</td><td></td></tr><tr><td>8</td><td>The code of a Lambda function you wrote</td><td></td></tr><tr><td>9</td><td>Patch management in general</td><td></td></tr></tbody></table></div>
+<h3>Hands-on exercise: estimate a cost and write your safety rules</h3>
+<blockquote><strong>FREE:</strong> The AWS Pricing Calculator needs no account. Do <strong>not</strong> sign up for anything today.</blockquote>
+<p><strong>Part A: Use the AWS Pricing Calculator (10 minutes).</strong></p>
+<ol><li>Open <a href="https://calculator.aws/" target="_blank" rel="noopener noreferrer">https://calculator.aws/</a> and choose <strong>Create estimate</strong>.</li><li>Search for <strong>Amazon EC2</strong> and configure one small Linux instance in one Region.</li><li>Change the usage from &quot;running all month&quot; to &quot;8 hours per day&quot; and watch how the estimate changes.</li><li>Write in your notes: <em>&quot;The estimate changed by about ___ when I ran the server fewer hours.&quot;</em></li></ol>
+<blockquote><strong>TIP:</strong> The goal is <strong>not</strong> to predict a real bill. The goal is to learn that cost depends on size, hours, Region and data transfer, and that you can estimate <em>before</em> you build.</blockquote>
+<p><strong>Part B: Write your personal safety rules (10 minutes).</strong></p>
+<pre><code>cd ~/cloud-journey/week01
+touch aws-safety-rules.md
+code aws-safety-rules.md</code></pre>
+<ul><li><code>touch file</code> creates an <strong>empty file</strong> if it does not exist (and updates its time if it does).</li></ul>
+<p>In the file, write five rules in your own words, using the Cost-Safety Charter (Section 0.4) as a guide. For example:</p>
+<pre><code># My AWS safety rules
+1. I will turn on MFA for the root user before anything else.
+2. I will create a budget alert before launching any resource.
+3. I will clean up every lab and check the bill the next day.
+4. I will never put an access key in code or GitHub.
+5. I will read the cost label before every lab.</code></pre>
+<p>Save the file, then count its lines:</p>
+<pre><code>wc -l aws-safety-rules.md</code></pre>
+<pre><code>6 aws-safety-rules.md</code></pre>
+<p><code>wc -l</code> prints the number of lines followed by the file name (<code>wc</code> means &quot;word count&quot;; <code>-l</code> selects lines).</p>
+<h3>Revision questions</h3>
+<ol><li>Name the three main ways to interact with AWS.</li><li>What is the difference between a Region and an Availability Zone?</li><li>Who patches the operating system of an EC2 instance?</li><li>Give one example of something AWS is responsible for and one the customer is responsible for.</li><li>Does an AWS budget alert stop your resources when the limit is reached? Explain.</li><li>Name three AWS resources that can cause surprise charges.</li></ol>
+<h3>Completion checklist</h3>
+<ul><li>[ ] I can explain what AWS is and the three ways to use it.</li><li>[ ] I can explain the shared responsibility model with an EC2 example and an S3 example.</li><li>[ ] I know that a budget alert does not stop spending.</li><li>[ ] I can list at least five resources on the &quot;usual suspects&quot; table.</li><li>[ ] I tried the AWS Pricing Calculator without creating an account.</li><li>[ ] I created <code>aws-safety-rules.md</code> with my own five rules.</li></ul>
+<hr></article><article><h2>Day 3: Linux and Ubuntu 24.04 LTS explained</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Plan for today</th></tr></thead><tbody><tr><td>15 min</td><td>Read &quot;Concepts to understand&quot;</td></tr><tr><td>20 min</td><td>Work through the Ubuntu command-line tutorial</td></tr><tr><td>20 min</td><td>Run the commands in the hands-on exercise</td></tr><tr><td>5 min</td><td>Revision questions and checklist</td></tr></tbody></table></div>
+<h3>Learning objectives</h3>
+<p>By the end of Day 3 you can:</p>
+<ol><li>Explain what an operating system, a kernel and a Linux distribution are.</li><li>Explain why Linux is central to cloud and DevOps work.</li><li>Explain what &quot;Ubuntu 24.04 LTS&quot; means and how long it is supported.</li><li>Read a shell prompt and split a command into command, options and arguments.</li><li>Run your first commands and ask the system for help.</li></ol>
+<h3>Concepts to understand</h3>
+<h4>Operating system, kernel and distribution</h4>
+<p>An <strong>operating system (OS)</strong> is the software that manages the hardware (processor, memory, disk, network) and runs your programs. Windows, macOS, Android and Linux are operating systems.</p>
+<p>The heart of an OS is the <strong>kernel</strong>. The kernel decides which program uses the processor, hands out memory, talks to disks and network cards, and keeps programs separate from each other.</p>
+<figure><img src="../aws-devops-study-book/diagrams/04-linux-layers.svg" alt="Figure 1.4 - Layers of a Linux system, from hardware to you"><figcaption>Figure 1.4 - Layers of a Linux system, from hardware to you</figcaption></figure>
+<p><strong>Linux</strong> is, strictly speaking, a <em>kernel</em>, started in 1991 by Linus Torvalds and developed today by thousands of contributors. A kernel alone is not usable, so people combine it with tools (many from the GNU project), a package manager and defaults. Such a ready-to-use bundle is called a <strong>distribution</strong> (or <strong>distro</strong>).</p>
+<h4>Open source</h4>
+<p>Linux is <strong>open source</strong>: its source code is public, and its license lets you use, study, change and share it. This is why Linux is free to download, why it is everywhere (servers, phones, cars, routers) and why a worldwide community fixes bugs quickly.</p>
+<h4>Why Linux matters for AWS and DevOps</h4>
+<ul><li>Most cloud servers run Linux, and AWS provides ready-made Linux images (Amazon Linux, Ubuntu, Debian, Red Hat and others).</li><li>It is lightweight, stable and fully controllable from text commands, which makes it <strong>easy to automate</strong>.</li><li>Containers (Docker), Kubernetes, Terraform and most CI/CD tools are built for Linux first.</li><li>Job descriptions for cloud and DevOps roles almost always list Linux skills.</li></ul>
+<h4>Popular distributions</h4>
+<div class="table-wrap"><table><thead><tr><th>Distribution</th><th>Family</th><th>Package tool</th><th>Typical use</th></tr></thead><tbody><tr><td><strong>Ubuntu</strong></td><td>Debian</td><td><code>apt</code></td><td>Beginners, desktops, servers, cloud, WSL (this book)</td></tr><tr><td><strong>Debian</strong></td><td>Debian</td><td><code>apt</code></td><td>Very stable servers; Ubuntu is built on it</td></tr><tr><td><strong>Amazon Linux</strong></td><td>Red Hat style</td><td><code>dnf</code></td><td>Optimized for AWS (you will see it on EC2)</td></tr><tr><td><strong>RHEL, Rocky Linux, AlmaLinux</strong></td><td>Red Hat</td><td><code>dnf</code></td><td>Enterprise servers</td></tr><tr><td><strong>Alpine Linux</strong></td><td>Independent</td><td><code>apk</code></td><td>Very small container images</td></tr></tbody></table></div>
+<blockquote><strong>NOTE:</strong> The tools you learn on Ubuntu (bash, permissions, processes, networking) work on every distribution. Mainly the package manager changes.</blockquote>
+<h4>Ubuntu and &quot;LTS&quot;</h4>
+<p><strong>Ubuntu</strong> is a Linux distribution published by a company called <strong>Canonical</strong>. Version numbers are <em>year.month</em>: <strong>24.04</strong> means April 2024. Each release also has a codename; 24.04 is <strong>&quot;Noble Numbat&quot;</strong>.</p>
+<ul><li><strong>LTS</strong> means <strong>Long Term Support</strong>. A new LTS appears every two years.</li><li>LTS releases are recommended for servers because they receive security updates for years.</li><li><strong>Interim</strong> releases appear every six months and are supported for a much shorter time.</li></ul>
+<blockquote><strong>DOCS:</strong> According to Ubuntu&#x27;s release cycle page, Ubuntu 24.04 LTS (released April 2024) receives standard security maintenance until <strong>May 2029</strong>, and Expanded Security Maintenance through <strong>Ubuntu Pro</strong> until <strong>May 2034</strong>. Ubuntu Pro is free for personal use on up to five machines. (Source: <a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">https://ubuntu.com/about/release-cycle</a>.)</blockquote>
+<blockquote><strong>NOTE:</strong> A newer LTS, Ubuntu 26.04, has been released since 24.04. <strong>Stay on 24.04 for this course</strong> so your screens match the book. Everything you learn transfers directly, and 24.04 is supported until 2029.</blockquote>
+<h4>Terminal, shell and prompt</h4>
+<p>Three words people mix up:</p>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Terminal</strong></td><td>The window where you type (Windows Terminal, the VS Code terminal)</td></tr><tr><td><strong>Shell</strong></td><td>The program inside the terminal that reads your commands and runs them. Ubuntu&#x27;s default is <strong>bash</strong></td></tr><tr><td><strong>CLI</strong></td><td><em>Command Line Interface</em>: controlling a computer by typing commands</td></tr></tbody></table></div>
+<p>When your terminal opens, it shows a <strong>prompt</strong>:</p>
+<pre><code>student@DESKTOP-4F2K9QL:~$</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>student</code></td><td>Your Linux user name</td></tr><tr><td><code>@</code></td><td>&quot;at&quot;</td></tr><tr><td><code>DESKTOP-4F2K9QL</code></td><td>The computer&#x27;s host name</td></tr><tr><td><code>:</code></td><td>Separator</td></tr><tr><td><code>~</code></td><td>Current directory (<code>~</code> = your home directory)</td></tr><tr><td><code>$</code></td><td>You are a normal user. A <code>#</code> instead would mean the administrator (root)</td></tr></tbody></table></div>
+<h4>Anatomy of a command</h4>
+<p>Almost every command follows this pattern:</p>
+<pre><code>command  [options]  [arguments]</code></pre>
+<p>Example: <code>ls -l /etc</code></p>
+<div class="table-wrap"><table><thead><tr><th>Piece</th><th>Role</th></tr></thead><tbody><tr><td><code>ls</code></td><td>The <strong>command</strong>: list directory contents</td></tr><tr><td><code>-l</code></td><td>An <strong>option</strong> (also called flag or switch): change how the command behaves (long format)</td></tr><tr><td><code>/etc</code></td><td>An <strong>argument</strong>: what the command works on</td></tr></tbody></table></div>
+<p>Rules that save beginners hours:</p>
+<ul><li>Linux is <strong>case-sensitive</strong>: <code>Notes.txt</code> and <code>notes.txt</code> are different files.</li><li>Short options use one dash (<code>-l</code>); long options use two (<code>--all</code>). Short ones can be combined: <code>-la</code> means <code>-l -a</code>.</li><li>Press <strong>Tab</strong> to auto-complete names. Press <strong>Up arrow</strong> to recall earlier commands.</li><li>Press <strong>Ctrl+C</strong> to stop a running command, and <strong>Ctrl+L</strong> (or type <code>clear</code>) to clean the screen.</li><li>Spaces separate words; a file name with a space needs quotes: <code>&quot;my notes.txt&quot;</code>.</li><li>Linux rarely confirms success. <strong>No output usually means it worked.</strong></li></ul>
+<h4>Getting help</h4>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>--help</code></td><td><code>ls --help</code></td><td>A short usage summary</td></tr><tr><td><code>man</code></td><td><code>man ls</code></td><td>The full manual page (press <code>q</code> to quit, <code>/word</code> to search)</td></tr></tbody></table></div>
+<blockquote><strong>NOTE:</strong> Some minimal WSL installs do not include <code>man</code>. If you see <code>man: command not found</code>, install it later with <code>sudo apt install man-db</code> (you will learn <code>apt</code> on Day 13). Until then use <code>--help</code>.</blockquote>
+<h3>Free learning resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Use it for</th></tr></thead><tbody><tr><td><a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" rel="noopener noreferrer">Ubuntu tutorial: The Linux command line for beginners</a></td><td>Main tutorial for today (20 min)</td></tr><tr><td><a href="https://linuxjourney.com/" target="_blank" rel="noopener noreferrer">Linux Journey</a></td><td>&quot;Command Line&quot; section; friendly lessons with quizzes (may block automated checkers but opens in a browser)</td></tr><tr><td><a href="https://ubuntu.com/about/release-cycle" target="_blank" rel="noopener noreferrer">Ubuntu release cycle</a></td><td>LTS dates and support</td></tr><tr><td><a href="https://www.kernel.org/linux.html" target="_blank" rel="noopener noreferrer">The Linux Kernel Archives: About Linux</a></td><td>Kernel background (optional)</td></tr><tr><td><a href="https://tldp.org/LDP/intro-linux/html/" target="_blank" rel="noopener noreferrer">Introduction to Linux (The Linux Documentation Project)</a></td><td>Deeper reading for later (optional)</td></tr><tr><td><a href="https://opensource.org/osd" target="_blank" rel="noopener noreferrer">The Open Source Definition</a></td><td>What &quot;open source&quot; officially means (optional)</td></tr></tbody></table></div>
+<h3>Practical activity: decode the commands</h3>
+<p>For each command, identify the <strong>command</strong>, the <strong>options</strong> and the <strong>arguments</strong>. Check your answers in Section 1.11.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Command</th><th>Command?</th><th>Options?</th><th>Arguments?</th></tr></thead><tbody><tr><td>1</td><td><code>ls -l /etc</code></td><td></td><td></td><td></td></tr><tr><td>2</td><td><code>mkdir -p projects</code></td><td></td><td></td><td></td></tr><tr><td>3</td><td><code>cp notes.txt backup.txt</code></td><td></td><td></td><td></td></tr><tr><td>4</td><td><code>uname -r</code></td><td></td><td></td><td></td></tr><tr><td>5</td><td><code>ls -la ~</code></td><td></td><td></td><td></td></tr></tbody></table></div>
+<h3>Hands-on exercise: your first commands</h3>
+<blockquote><strong>FREE:</strong> Type each command in your Ubuntu terminal and compare with the expected output. Your values will differ.</blockquote>
+<p><strong>1. Who am I, and where is this computer?</strong></p>
+<pre><code>whoami
+hostname
+pwd</code></pre>
+<pre><code>student
+DESKTOP-4F2K9QL
+/home/student</code></pre>
+<ul><li><code>whoami</code> prints your user name.</li><li><code>hostname</code> prints the computer&#x27;s name.</li><li><code>pwd</code> means <em>print working directory</em>: the folder you are in right now. <code>/home/student</code> is your home directory (<code>~</code>).</li></ul>
+<p><strong>2. What time is it, and how do I print text?</strong></p>
+<pre><code>date
+echo &quot;Hello, Linux&quot;</code></pre>
+<pre><code>Tue Mar  3 09:41:12 UTC 2026
+Hello, Linux</code></pre>
+<ul><li><code>date</code> prints the current date and time (your time zone may differ).</li><li><code>echo</code> prints the text you give it. You will use it constantly in scripts.</li></ul>
+<p><strong>3. Which Linux am I running?</strong></p>
+<pre><code>cat /etc/os-release</code></pre>
+<pre><code>PRETTY_NAME=&quot;Ubuntu 24.04.3 LTS&quot;
+NAME=&quot;Ubuntu&quot;
+VERSION_ID=&quot;24.04&quot;
+VERSION=&quot;24.04.3 LTS (Noble Numbat)&quot;
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL=&quot;https://www.ubuntu.com/&quot;
+SUPPORT_URL=&quot;https://help.ubuntu.com/&quot;
+BUG_REPORT_URL=&quot;https://bugs.launchpad.net/ubuntu/&quot;
+PRIVACY_POLICY_URL=&quot;https://www.ubuntu.com/legal/terms-and-policies/privacy-policy&quot;
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo</code></pre>
+<p><code>cat</code> prints a file. <code>/etc/os-release</code> is a standard file that describes the distribution. The last number in <code>24.04.3</code> is the <em>point release</em> and may differ on your computer. The key facts: <code>VERSION_ID=&quot;24.04&quot;</code>, <code>ID=ubuntu</code>.</p>
+<p><strong>4. Try options on <code>ls</code>.</strong></p>
+<pre><code>cd ~
+ls
+ls -a
+ls -l
+ls -la</code></pre>
+<pre><code>cloud-journey
+.  ..  .bash_logout  .bashrc  .profile  cloud-journey
+total 4
+drwxr-xr-x 3 student student 4096 Mar  3 09:15 cloud-journey
+total 32
+drwxr-x--- 5 student student 4096 Mar  3 09:41 .
+drwxr-xr-x 3 root    root    4096 Mar  3 09:00 ..
+-rw-r--r-- 1 student student  220 Mar  3 09:00 .bash_logout
+-rw-r--r-- 1 student student 3771 Mar  3 09:00 .bashrc
+-rw-r--r-- 1 student student  807 Mar  3 09:00 .profile
+drwxr-xr-x 3 student student 4096 Mar  3 09:15 cloud-journey</code></pre>
+<ul><li><code>ls</code> lists names. <code>-a</code> (<em>all</em>) also shows <strong>hidden files</strong>, whose names start with a dot.</li><li><code>-l</code> (<em>long</em>) shows details. <code>-la</code> combines both.</li><li><code>.</code> means &quot;this directory&quot; and <code>..</code> means &quot;the parent directory&quot;.</li><li>Your home folder will contain other items too (for example <code>.cache</code>, <code>.config</code>, <code>.vscode-server</code>).</li></ul>
+<p><strong>5. Practice getting help and shortcuts.</strong></p>
+<pre><code>ls --help</code></pre>
+<p>Scroll the output and find the line that describes <code>-a</code>. Then press <strong>Up arrow</strong> to bring back an earlier command, press <strong>Tab</strong> after typing <code>cd cl</code> to auto-complete <code>cloud-journey</code>, and press <strong>Ctrl+L</strong> to clear the screen. Finally:</p>
+<pre><code>history</code></pre>
+<pre><code>    1  whoami
+    2  hostname
+    3  pwd
+    4  date
+    5  echo &quot;Hello, Linux&quot;</code></pre>
+<p><code>history</code> shows the commands you ran earlier. You can rerun number 4 by typing <code>!4</code>.</p>
+<p><strong>6. Save a note.</strong></p>
+<pre><code>cd ~/cloud-journey/week01
+code day03-notes.md</code></pre>
+<p>Write: what a kernel is, what a distribution is, and what &quot;LTS&quot; means (one line each).</p>
+<h3>Revision questions</h3>
+<ol><li>What is the difference between Linux, a Linux distribution and Ubuntu?</li><li>What does LTS stand for, and why do servers use LTS releases?</li><li>What is the difference between a terminal and a shell?</li><li>In <code>ls -la ~</code>, which part is the command, the option and the argument?</li><li>Why does <code>Notes.txt</code> differ from <code>notes.txt</code> in Linux?</li><li>How do you ask a command how to use it?</li></ol>
+<h3>Completion checklist</h3>
+<ul><li>[ ] I can explain kernel, distribution, open source and LTS.</li><li>[ ] I can explain why Linux matters for cloud and DevOps.</li><li>[ ] I can read my shell prompt part by part.</li><li>[ ] I ran <code>whoami</code>, <code>hostname</code>, <code>pwd</code>, <code>date</code>, <code>echo</code> and <code>cat /etc/os-release</code>.</li><li>[ ] I used <code>ls</code>, <code>ls -a</code>, <code>ls -l</code> and <code>ls -la</code> and can explain the difference.</li><li>[ ] I used Tab completion, Up arrow, <code>Ctrl+L</code> and <code>history</code>.</li><li>[ ] I wrote <code>day03-notes.md</code>.</li></ul>
+<hr></article><article><h2>Day 4: Verify and tour your WSL 2 Ubuntu environment</h2><p><strong>If Ubuntu is missing:</strong> Follow the <a href="https://learn.microsoft.com/en-us/windows/wsl/install" target="_blank" rel="noopener noreferrer">official WSL installation guide</a> from Windows before verifying.</p>
+<div class="table-wrap"><table><thead><tr><th>Time</th><th>Plan for today</th></tr></thead><tbody><tr><td>15 min</td><td>Read &quot;Concepts to understand&quot;</td></tr><tr><td>20 min</td><td>Read the Microsoft WSL and VS Code pages (skim)</td></tr><tr><td>20 min</td><td>Lab 1.1: build your system report</td></tr><tr><td>5 min</td><td>Revision questions and checklist</td></tr></tbody></table></div>
+<blockquote><strong>NOTE:</strong> Your environment is already installed. Today you <strong>verify and understand</strong> it; you do <strong>not</strong> reinstall anything.</blockquote>
+<h3>Learning objectives</h3>
+<p>By the end of Day 4 you can:</p>
+<ol><li>Explain what WSL 2 is and where your Linux files live.</li><li>Check your WSL distribution and version from PowerShell.</li><li>Check your Ubuntu version, kernel, CPU, memory and disk from the Ubuntu terminal.</li><li>Confirm that VS Code is connected to Ubuntu through WSL.</li><li>Update your Ubuntu packages safely with <code>sudo apt update</code> and <code>sudo apt upgrade</code>.</li><li>Save command output into a file with <code>&gt;</code> and <code>&gt;&gt;</code>.</li></ol>
+<h3>Concepts to understand</h3>
+<h4>What is WSL 2?</h4>
+<p><strong>WSL</strong> (<em>Windows Subsystem for Linux</em>) lets you run Linux directly on Windows, without dual-booting and without managing a separate virtual machine program. <strong>WSL 2</strong> runs a real Linux <strong>kernel</strong> inside a lightweight virtual machine that Windows starts and stops for you. You get real Linux behavior (so Docker, Linux tools and scripts work as on a server) with fast file access inside the Linux file system.</p>
+<figure><img src="../aws-devops-study-book/diagrams/03-wsl-architecture.svg" alt="Figure 1.5 - How Windows 11, WSL 2, Ubuntu and VS Code fit together"><figcaption>Figure 1.5 - How Windows 11, WSL 2, Ubuntu and VS Code fit together</figcaption></figure>
+<p>Key ideas from the diagram:</p>
+<ul><li><strong>Ubuntu 24.04</strong> runs inside WSL 2. You use it through <strong>Windows Terminal</strong> (or the Ubuntu app).</li><li><strong>VS Code</strong> stays a normal Windows app. The <strong>WSL extension</strong> installs a small <strong>VS Code Server</strong> inside Ubuntu, so the editor window is on Windows but your files, terminal and tools are in Linux.</li><li>Your Linux files live in the Linux file system, for example <code>/home/student</code>.</li><li>Your Windows drives are available inside Ubuntu under <code>/mnt/c</code>, <code>/mnt/d</code>, and so on.</li></ul>
+<blockquote><strong>DOCS:</strong> Microsoft recommends storing the files you work on with Linux tools in the <strong>Linux file system</strong> (your home directory) instead of the Windows file system (<code>/mnt/c</code>), because file access across the two is slower. (Source: Microsoft Learn, &quot;Working across file systems&quot;.)</blockquote>
+<blockquote><strong>TIP:</strong> Rule for this course: <strong>keep all projects under <code>~/</code> (for example <code>~/cloud-journey</code>)</strong>, never under <code>/mnt/c/...</code>.</blockquote>
+<h4>Reaching Linux files from Windows</h4>
+<p>From the Ubuntu terminal, open the current folder in Windows File Explorer:</p>
+<pre><code>explorer.exe .</code></pre>
+<p>The address bar will show a path like <code>\\wsl.localhost\Ubuntu-24.04\home\student\cloud-journey\week01</code>. You can also type <code>\\wsl.localhost\Ubuntu-24.04</code> into File Explorer.</p>
+<h4>WSL commands you run in Windows (PowerShell)</h4>
+<p>These commands manage WSL itself, so you run them in <strong>PowerShell or Windows Terminal (PowerShell tab)</strong>, not inside Ubuntu.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Meaning</th></tr></thead><tbody><tr><td><code>wsl --list --verbose</code> (or <code>wsl -l -v</code>)</td><td>List installed distributions, their state and WSL version</td></tr><tr><td><code>wsl --version</code></td><td>Show WSL, kernel and Windows component versions</td></tr><tr><td><code>wsl --status</code></td><td>Show the default distribution and default WSL version</td></tr><tr><td><code>wsl --shutdown</code></td><td>Stop <strong>all</strong> running distributions and the WSL virtual machine</td></tr><tr><td><code>wsl --terminate &lt;name&gt;</code></td><td>Stop one distribution</td></tr><tr><td><code>wsl --update</code></td><td>Update the WSL package</td></tr><tr><td><code>wsl --set-version &lt;name&gt; 2</code></td><td>Convert a distribution to WSL 2</td></tr></tbody></table></div>
+<blockquote><strong>DOCS:</strong> These commands are described on Microsoft Learn under &quot;Basic commands for WSL&quot;.</blockquote>
+<h4>Administrator rights: <code>sudo</code></h4>
+<p>Normal users cannot change the system, which protects it from accidents. To run one command with administrator (<strong>root</strong>) rights, put <code>sudo</code> (<em>superuser do</em>) in front of it. The first time, Ubuntu asks for <strong>your</strong> password.</p>
+<blockquote><strong>NOTE:</strong> When you type your password, <strong>nothing appears on the screen</strong> (no dots, no stars). That is normal Linux behavior. Type it and press Enter.</blockquote>
+<blockquote><strong>WARNING:</strong> <code>sudo</code> can delete or break anything. Use it only when a command truly needs it, and read the command twice first. Never paste <code>sudo</code> commands you do not understand.</blockquote>
+<h4>Keeping packages updated</h4>
+<p>Ubuntu installs software from online collections called <strong>repositories</strong>, using the <strong>apt</strong> tool (full coverage on Day 13).</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>sudo apt update</code></td><td>Downloads the latest <em>list</em> of available packages. It installs nothing</td></tr><tr><td><code>apt list --upgradable</code></td><td>Shows which installed packages have newer versions</td></tr><tr><td><code>sudo apt upgrade</code></td><td>Installs the newer versions of packages you already have</td></tr></tbody></table></div>
+<blockquote><strong>WARNING:</strong> Do <strong>not</strong> run <code>do-release-upgrade</code> or accept a &quot;new Ubuntu release is available&quot; prompt during this course. It would move you to a newer Ubuntu version than this book uses.</blockquote>
+<h4>Saving command output with redirection</h4>
+<p>By default, command output appears on screen. You can send it to a file instead:</p>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>&gt;</code></td><td><strong>Write</strong> output to a file (replaces existing content)</td><td><code>date &gt; report.txt</code></td></tr><tr><td><code>&gt;&gt;</code></td><td><strong>Append</strong> output to the end of a file</td><td><code>uname -r &gt;&gt; report.txt</code></td></tr></tbody></table></div>
+<blockquote><strong>WARNING:</strong> <code>&gt;</code> overwrites the file without asking. Use <code>&gt;&gt;</code> when you want to keep what is already there.</blockquote>
+<h3>Free learning resources</h3>
+<div class="table-wrap"><table><thead><tr><th>Resource</th><th>Use it for</th></tr></thead><tbody><tr><td><a href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands" target="_blank" rel="noopener noreferrer">Microsoft Learn: Basic commands for WSL</a></td><td>The <code>wsl</code> commands in this lesson</td></tr><tr><td><a href="https://learn.microsoft.com/en-us/windows/wsl/filesystems" target="_blank" rel="noopener noreferrer">Microsoft Learn: Working across file systems</a></td><td>Where to store files</td></tr><tr><td><a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode" target="_blank" rel="noopener noreferrer">Microsoft Learn: Get started using VS Code with WSL</a></td><td>VS Code and WSL together</td></tr><tr><td><a href="https://code.visualstudio.com/docs/remote/wsl" target="_blank" rel="noopener noreferrer">VS Code: Developing in WSL</a></td><td>How the WSL extension works</td></tr><tr><td><a href="https://learn.microsoft.com/en-us/windows/wsl/systemd" target="_blank" rel="noopener noreferrer">Microsoft Learn: Use systemd to manage Linux services with WSL</a></td><td>systemd in WSL (needed for services on Day 12)</td></tr><tr><td><a href="https://documentation.ubuntu.com/wsl/latest/" target="_blank" rel="noopener noreferrer">Ubuntu on WSL documentation</a></td><td>Ubuntu&#x27;s own WSL guide</td></tr></tbody></table></div>
+<h3>Practical activity: environment health check</h3>
+<p>Open <strong>PowerShell</strong> (Windows Terminal, PowerShell tab). Run each Windows-side command and write the result in your notes.</p>
+<pre><code>wsl --list --verbose</code></pre>
+<pre><code>  NAME            STATE           VERSION
+* Ubuntu-24.04    Running         2</code></pre>
+<ul><li>The <code>*</code> marks the default distribution. <strong>VERSION must be <code>2</code>.</strong> Your name might be <code>Ubuntu</code> instead of <code>Ubuntu-24.04</code>; use the name you see everywhere below.</li></ul>
+<pre><code>wsl --status</code></pre>
+<pre><code>Default Distribution: Ubuntu-24.04
+Default Version: 2</code></pre>
+<p>Newer WSL versions may print additional lines. Then run:</p>
+<pre><code>wsl --version</code></pre>
+<pre><code>WSL version: 2.x.x.x
+Kernel version: 6.x.x.x-x
+WSLg version: 1.x.xx
+Windows version: 10.0.xxxxx.xxxx</code></pre>
+<p>(The exact numbers differ on every computer and change with updates.)</p>
+<h3>Hands-on exercise: Lab 1.1 System Report</h3>
+<blockquote><strong>FREE:</strong> All steps run inside your Ubuntu terminal.</blockquote>
+<p><strong>Objective:</strong> inspect your Linux environment and save the results in a file you can show later.</p>
+<p><strong>Step 1: Open the lab folder.</strong></p>
+<pre><code>cd ~/cloud-journey/week01
+pwd</code></pre>
+<pre><code>/home/student/cloud-journey/week01</code></pre>
+<p><strong>Step 2: Check the system with individual commands.</strong></p>
+<pre><code>lsb_release -a</code></pre>
+<pre><code>No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.3 LTS
+Release:        24.04
+Codename:       noble</code></pre>
+<p><code>lsb_release -a</code> prints distribution details (<code>-a</code> = all). The &quot;No LSB modules&quot; line is normal.</p>
+<pre><code>uname -r
+uname -a</code></pre>
+<pre><code>6.6.87.2-microsoft-standard-WSL2
+Linux DESKTOP-4F2K9QL 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux</code></pre>
+<p><code>uname</code> prints kernel information: <code>-r</code> the kernel release, <code>-a</code> everything. The text <code>microsoft-standard-WSL2</code> confirms you are in WSL 2.</p>
+<pre><code>nproc
+free -h
+df -h /</code></pre>
+<pre><code>8
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       612Mi       6.3Gi       3.0Mi       1.0Gi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  3.1G  953G   1% /</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Meaning</th></tr></thead><tbody><tr><td><code>nproc</code></td><td>Number of processor cores available</td></tr><tr><td><code>free -h</code></td><td>Memory usage in human-readable units (<code>-h</code> = Gi, Mi). Look at the <em>Mem</em> row</td></tr><tr><td><code>df -h /</code></td><td>Disk usage of the file system mounted at <code>/</code> (<code>df</code> = <em>disk free</em>)</td></tr></tbody></table></div>
+<pre><code>echo $SHELL
+ps -p 1 -o comm=</code></pre>
+<pre><code>/bin/bash
+systemd</code></pre>
+<ul><li><code>$SHELL</code> is a <strong>variable</strong> holding the path of your login shell.</li><li><code>ps -p 1 -o comm=</code> prints the name of process number 1, the first program the system starts (<code>-p 1</code> selects process 1; <code>-o comm=</code> prints only its command name). <code>systemd</code> means the modern service manager is running. If you see <code>init</code> instead, see Section 1.6.</li></ul>
+<p><strong>Step 3: Build the report with redirection.</strong> Run these commands one at a time:</p>
+<pre><code>echo &quot;=== System report ===&quot; &gt; system-report.txt
+date &gt;&gt; system-report.txt
+echo &quot;&quot; &gt;&gt; system-report.txt
+echo &quot;--- Ubuntu release ---&quot; &gt;&gt; system-report.txt
+lsb_release -ds &gt;&gt; system-report.txt
+echo &quot;--- Kernel ---&quot; &gt;&gt; system-report.txt
+uname -r &gt;&gt; system-report.txt
+echo &quot;--- CPU cores ---&quot; &gt;&gt; system-report.txt
+nproc &gt;&gt; system-report.txt
+echo &quot;--- Memory ---&quot; &gt;&gt; system-report.txt
+free -h &gt;&gt; system-report.txt
+echo &quot;--- Disk ---&quot; &gt;&gt; system-report.txt
+df -h / &gt;&gt; system-report.txt</code></pre>
+<p>Notice that the first command uses <code>&gt;</code> (start a fresh file) and all the others use <code>&gt;&gt;</code> (add to it). <code>echo &quot;&quot;</code> adds an empty line. The <code>lsb_release -ds</code> option pair prints just the description on one line.</p>
+<p><strong>Step 4: Read the report.</strong></p>
+<pre><code>cat system-report.txt</code></pre>
+<pre><code>=== System report ===
+Tue Mar  3 10:05:44 UTC 2026
+
+--- Ubuntu release ---
+Ubuntu 24.04.3 LTS
+--- Kernel ---
+6.6.87.2-microsoft-standard-WSL2
+--- CPU cores ---
+8
+--- Memory ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       612Mi       6.3Gi       3.0Mi       1.0Gi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+--- Disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  3.1G  953G   1% /</code></pre>
+<p>Count the lines and view the first and last few:</p>
+<pre><code>wc -l system-report.txt
+head -n 5 system-report.txt
+tail -n 3 system-report.txt</code></pre>
+<p><code>head -n 5</code> prints the first 5 lines; <code>tail -n 3</code> prints the last 3.</p>
+<p><strong>Step 5: Update Ubuntu safely.</strong></p>
+<pre><code>sudo apt update</code></pre>
+<pre><code>[sudo] password for student:
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Fetched 2,517 kB in 3s (850 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+12 packages can be upgraded. Run &#x27;apt list --upgradable&#x27; to see them.</code></pre>
+<p>The number of upgradable packages will differ. Look at them, then install:</p>
+<pre><code>apt list --upgradable
+sudo apt upgrade -y</code></pre>
+<p><code>-y</code> means &quot;answer yes to the confirmation question&quot;. The final lines show how many packages were upgraded. Run <code>sudo apt update</code> once more; it should now end with <code>All packages are up to date.</code></p>
+<p><strong>Step 6: Confirm VS Code is connected to Ubuntu.</strong></p>
+<pre><code>code .</code></pre>
+<p>In the VS Code window that opens, check these three things:</p>
+<ol><li>The bottom-left corner shows <strong>WSL: Ubuntu-24.04</strong> (a green or blue box).</li><li>The Explorer panel shows <code>system-report.txt</code>.</li><li>Open the built-in terminal with **Ctrl+\<code>** and run </code>pwd<code>. It should print </code>/home/student/cloud-journey/week01<code>, an Ubuntu path, not a </code>C:\` path.</li></ol>
+<p><strong>Step 7: Peek at Windows files from Linux</strong> (read-only look; change nothing):</p>
+<pre><code>ls /mnt/c</code></pre>
+<p>You will see your Windows <code>C:</code> drive folders (for example <code>Users</code>, <code>Windows</code>, <code>Program Files</code>). This shows how the two worlds connect.</p>
+<p><strong>Verification table: your environment is healthy when...</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>Command</th><th>Healthy result</th></tr></thead><tbody><tr><td>Distribution</td><td><code>wsl -l -v</code> (PowerShell)</td><td>Ubuntu-24.04 with VERSION 2</td></tr><tr><td>Ubuntu version</td><td><code>lsb_release -a</code></td><td>Release 24.04, codename noble</td></tr><tr><td>Kernel</td><td><code>uname -r</code></td><td>Ends with <code>microsoft-standard-WSL2</code></td></tr><tr><td>Shell</td><td><code>echo $SHELL</code></td><td><code>/bin/bash</code></td></tr><tr><td>Packages</td><td><code>sudo apt update</code></td><td>Runs with no <code>Err</code> lines</td></tr><tr><td>VS Code</td><td><code>code .</code></td><td>Bottom-left shows <code>WSL: Ubuntu-24.04</code></td></tr><tr><td>Project location</td><td><code>pwd</code></td><td>Starts with <code>/home/</code></td></tr></tbody></table></div>
+<h3>Revision questions</h3>
+<ol><li>What is WSL 2, and what does it run inside a lightweight virtual machine?</li><li>Which command, and in which program, lists your distributions and WSL versions?</li><li>Why should projects live in <code>~/</code> instead of <code>/mnt/c</code>?</li><li>What is the difference between <code>sudo apt update</code> and <code>sudo apt upgrade</code>?</li><li>What is the difference between <code>&gt;</code> and <code>&gt;&gt;</code>?</li><li>What does <code>ps -p 1 -o comm=</code> tell you?</li></ol>
+<h3>Completion checklist</h3>
+<ul><li>[ ] <code>wsl -l -v</code> shows my Ubuntu with VERSION 2.</li><li>[ ] I ran <code>lsb_release -a</code>, <code>uname -r</code>, <code>nproc</code>, <code>free -h</code> and <code>df -h /</code>.</li><li>[ ] I created <code>system-report.txt</code> using <code>&gt;</code> and <code>&gt;&gt;</code>.</li><li>[ ] I ran <code>sudo apt update</code> and <code>sudo apt upgrade -y</code> successfully.</li><li>[ ] <code>code .</code> opened VS Code showing <code>WSL: Ubuntu-24.04</code>.</li><li>[ ] I know projects belong in <code>~/</code>, not <code>/mnt/c</code>.</li><li>[ ] I wrote my daily note and updated my progress tracker.</li></ul>
+<hr></article><article><h2>Practice assessment</h2><ol><li>Day 1: Which cloud model normally leaves operating system patching with the customer?<ol type='A'><li>IaaS</li><li>SaaS</li><li>A fully managed email application</li></ol></li><li>Day 1: Elasticity means what?<ol type='A'><li>Buying servers permanently</li><li>Growing and shrinking capacity with demand</li><li>A fixed bill</li></ol></li><li>Day 2: What does a typical AWS budget notification do?<ol type='A'><li>Stops every resource</li><li>Sends an alert</li><li>Guarantees a zero bill</li></ol></li><li>Day 2: Who patches an EC2 guest OS?<ol type='A'><li>AWS only</li><li>The customer</li><li>The electricity provider</li></ol></li><li>Day 3: What is Ubuntu?<ol type='A'><li>A Linux distribution</li><li>The Bash command prompt</li><li>An AWS region</li></ol></li><li>Day 3: What does a shell do?<ol type='A'><li>Interprets commands</li><li>Stores all cloud backups</li><li>Controls AWS pricing</li></ol></li><li>Day 4: Where do you run wsl --list --verbose?<ol type='A'><li>Windows PowerShell</li><li>Ubuntu Bash</li><li>An IAM policy</li></ol></li><li>Day 4: Which command shows the Linux kernel release?<ol type='A'><li>pwd</li><li>uname -r</li><li>mkdir</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>IaaS - IaaS provides virtual infrastructure; the customer normally maintains the guest operating system.</li><li>Growing and shrinking capacity with demand - Elasticity adjusts capacity in response to demand.</li><li>Sends an alert - Notifications can arrive after cost accrues. Check pricing and clean up resources.</li><li>The customer - The customer normally maintains the guest operating system under shared responsibility.</li><li>A Linux distribution - Ubuntu packages the Linux kernel with software and tools.</li><li>Interprets commands - A shell interprets commands and launches programs.</li><li>Windows PowerShell - The Windows wsl executable reports installed distributions and versions.</li><li>uname -r - uname -r prints kernel release information.</li></ol></article><article><h2>1.6 Common Errors and Troubleshooting</h2>
+<p>Errors are normal. Read the <strong>whole message</strong>, copy the key phrase, and search for it. Most messages tell you exactly what is wrong.</p>
+<h3>Linux terminal errors</h3>
+<div class="table-wrap"><table><thead><tr><th>Message or symptom</th><th>Likely cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>bash: lsb-release: command not found</code></td><td>Typo (<code>lsb_release</code> uses an underscore), or the program is not installed</td><td>Check the spelling. Use <code>which &lt;name&gt;</code> to see if it exists. Install with <code>sudo apt install &lt;package&gt;</code> if needed</td></tr><tr><td><code>Permission denied</code></td><td>You are not allowed to do that as a normal user</td><td>Check you typed the right path. If the action truly needs administrator rights, add <code>sudo</code>. Do not use <code>sudo</code> casually</td></tr><tr><td><code>No such file or directory</code></td><td>Wrong path, wrong spelling, or wrong letter case</td><td>Run <code>pwd</code> and <code>ls</code> to see where you are. Use <strong>Tab</strong> completion to avoid typos</td></tr><tr><td>Typing a password shows nothing</td><td>Normal Linux behavior</td><td>Type the password and press Enter</td></tr><tr><td>The terminal seems frozen</td><td>A command is still running</td><td>Press <strong>Ctrl+C</strong> to stop it</td></tr><tr><td><code>man: command not found</code> or <code>No manual entry for ...</code></td><td>Manual pages are not installed in your minimal WSL image</td><td>Use <code>--help</code>, or install with <code>sudo apt install man-db</code></td></tr></tbody></table></div>
+<h3>apt (package) errors</h3>
+<div class="table-wrap"><table><thead><tr><th>Message or symptom</th><th>Likely cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>E: Unable to locate package xyz</code></td><td>Package lists are outdated, or the name is wrong</td><td>Run <code>sudo apt update</code>, then check the name</td></tr><tr><td><code>E: Could not get lock /var/lib/dpkg/lock-frontend</code></td><td>Another apt or update process is running</td><td>Wait a minute and retry. <strong>Do not delete lock files</strong></td></tr><tr><td><code>Temporary failure resolving &#x27;archive.ubuntu.com&#x27;</code></td><td>A DNS or network problem (VPN, firewall, no internet)</td><td>Check that Windows has internet. Disconnect a VPN and retry. Run <code>wsl --shutdown</code> in PowerShell, reopen Ubuntu, and retry. DNS is explained in Week 3</td></tr><tr><td><code>Err:</code> lines or <code>Failed to fetch</code></td><td>Temporary mirror or network problem</td><td>Retry later; run <code>sudo apt update</code> again</td></tr></tbody></table></div>
+<h3>WSL and VS Code errors</h3>
+<div class="table-wrap"><table><thead><tr><th>Message or symptom</th><th>Likely cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>code: command not found</code> inside Ubuntu</td><td>VS Code&#x27;s <code>code</code> command is not on the PATH of WSL, or WSL was started before VS Code was installed</td><td>Run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu. If it persists, reinstall VS Code on <strong>Windows</strong> with the &quot;Add to PATH&quot; option, or open VS Code on Windows and use the green <strong>&gt;&lt;</strong> button (bottom-left) then <strong>Connect to WSL</strong></td></tr><tr><td>VS Code shows no <code>WSL: Ubuntu-24.04</code> label</td><td>The WSL extension is missing or you opened a Windows folder</td><td>In VS Code, install the extension named <strong>WSL</strong> (publisher: Microsoft), then use <code>code .</code> from the Ubuntu terminal</td></tr><tr><td><code>wsl -l -v</code> shows VERSION <code>1</code></td><td>The distribution uses WSL 1</td><td>In PowerShell: <code>wsl --set-version Ubuntu-24.04 2</code> (use your distribution name)</td></tr><tr><td>Everything feels slow in <code>/mnt/c/...</code></td><td>Cross-file-system access is slow</td><td>Move projects to <code>~/</code> (the Linux file system)</td></tr><tr><td><code>ps -p 1 -o comm=</code> prints <code>init</code>, not <code>systemd</code></td><td>systemd is not enabled for this distribution</td><td>Edit <code>/etc/wsl.conf</code> (see the box below), then run <code>wsl --shutdown</code></td></tr><tr><td>You forgot your Ubuntu password</td><td></td><td>In PowerShell: <code>wsl -d Ubuntu-24.04 -u root</code>, then <code>passwd student</code> (use your user name), then <code>exit</code></td></tr></tbody></table></div>
+<p><strong>Enable systemd in WSL (only if needed).</strong> Open the file with administrator rights:</p>
+<pre><code>sudo nano /etc/wsl.conf</code></pre>
+<p>Make sure it contains:</p>
+<pre><code>[boot]
+systemd=true</code></pre>
+<p>Save with <code>Ctrl+O</code>, Enter, and exit with <code>Ctrl+X</code>. Then, in PowerShell, run <code>wsl --shutdown</code> and reopen Ubuntu.</p>
+<blockquote><strong>DOCS:</strong> This is the method described in Microsoft&#x27;s &quot;Use systemd to manage Linux services with WSL&quot; page.</blockquote>
+<h3>A reliable troubleshooting routine</h3>
+<ol><li><strong>Read</strong> the exact error message. Do not skim.</li><li><strong>Reproduce</strong> it: run the command again, slowly.</li><li><strong>Check the basics:</strong> am I in the right folder (<code>pwd</code>)? Did I spell it right? Do I have internet?</li><li><strong>Search</strong> the exact message in quotes. Prefer official docs, Ubuntu forums and AskUbuntu.</li><li><strong>Change one thing at a time</strong>, and test after each change.</li><li><strong>Write the fix in your notes.</strong> Your notes become your personal knowledge base.</li></ol>
+<hr>
+<h2>1.7 Independent Practice Exercises</h2>
+<p>Try these without looking back at the lessons. Answer hints are in Section 1.11.</p>
+<ol><li><strong>Explain it simply.</strong> In about 100 words, explain cloud computing to a friend who has never studied IT. Do not use jargon.</li><li><strong>Classify your life.</strong> Pick three apps or services you use every week. Say whether each is SaaS, PaaS or IaaS (or none), and why.</li><li><strong>Sale-day problem.</strong> A shop needs 2 servers on normal days but 20 servers for 3 days each month. Compare buying 20 servers with using the cloud. Use the words CapEx, OpEx and elasticity.</li><li><strong>Calculator comparison.</strong> In the AWS Pricing Calculator, estimate the same small EC2 instance in two different Regions. Write what changed.</li><li><strong>Responsibility.</strong> List three things you are responsible for when you store data in an S3 bucket.</li><li><strong>Many files at once.</strong> Create the folder <code>~/cloud-journey/week01/exercises</code>, then create three empty files <code>a.txt</code>, <code>b.txt</code>, <code>c.txt</code> with <strong>one</strong> <code>touch</code> command, and list them.</li><li><strong>Find an option.</strong> Use <code>ls --help</code> to find which option sorts by modification time. Run <code>ls -lt ~</code> and explain the result.</li><li><strong>Extend the report.</strong> Add the sections <code>--- User ---</code> (output of <code>whoami</code>), <code>--- Host ---</code> (<code>hostname</code>) and <code>--- Uptime ---</code> (<code>uptime -p</code>) to <code>system-report.txt</code> using <code>&gt;&gt;</code>.</li><li><strong>Read a manual.</strong> Use <code>uname --help</code> to find the option that prints the machine hardware name. Run it.</li><li><strong>Restart WSL.</strong> Save all work. In PowerShell run <code>wsl --shutdown</code>, reopen Ubuntu, and run <code>uptime -p</code>. Explain why the uptime is small.</li><li><strong>Support dates.</strong> On the Ubuntu release cycle page, find the end of standard security maintenance for Ubuntu 22.04 LTS and 24.04 LTS.</li><li><strong>Draw it.</strong> Without looking at Figure 1.5, draw how Windows 11, WSL 2, Ubuntu and VS Code connect. Check it against the figure.</li></ol>
+<hr>
+<h2>1.8 Interview Questions and Answers</h2>
+<p><strong>1. What is cloud computing?</strong></p>
+<p>Using computing resources such as servers, storage, databases and networking over the internet, on demand, and paying only for what you use, instead of buying and maintaining your own hardware.</p>
+<p><strong>2. What are the main benefits of the cloud?</strong></p>
+<p>Lower upfront cost (variable instead of fixed expense), the ability to scale up and down quickly, faster delivery (resources in minutes), no need to run data centers, and the ability to deploy globally. AWS summarizes these as its six advantages.</p>
+<p><strong>3. Explain IaaS, PaaS and SaaS with examples.</strong></p>
+<p>IaaS gives you virtual infrastructure (servers, storage, networks) and you manage the OS and above (Amazon EC2). PaaS also manages the OS and runtime so you only deploy code (AWS Elastic Beanstalk). SaaS is finished software you use (Gmail, Microsoft 365).</p>
+<p><strong>4. What is the difference between scalability and elasticity?</strong></p>
+<p>Scalability is the ability to handle more load by adding resources. Elasticity is scaling up <em>and down</em> quickly, often automatically, so capacity follows demand and you do not pay for idle resources.</p>
+<p><strong>5. What are public, private and hybrid clouds?</strong></p>
+<p>Public: resources run in a provider&#x27;s cloud such as AWS. Private (on-premises): resources run in your own data center. Hybrid: the two are connected and used together.</p>
+<p><strong>6. Explain the AWS shared responsibility model.</strong></p>
+<p>AWS is responsible for security <em>of</em> the cloud: physical facilities, hardware, networking and the managed service infrastructure. The customer is responsible for security <em>in</em> the cloud: data, identity and access (IAM), guest operating system patches on EC2, application code, firewall (security group) rules and encryption choices. The split depends on the service.</p>
+<p><strong>7. A company&#x27;s EC2 server was hacked because of an unpatched operating system. Whose responsibility was it?</strong></p>
+<p>The customer&#x27;s. On EC2, the customer manages the guest operating system, including updates and security patches.</p>
+<p><strong>8. What is Linux, and what is the difference between the kernel and a distribution?</strong></p>
+<p>Linux is an open-source kernel that manages hardware, memory, processes and files. A distribution (such as Ubuntu) bundles the kernel with tools, a package manager and default settings into a usable operating system.</p>
+<p><strong>9. Why is Linux so common in the cloud?</strong></p>
+<p>It is free and open source, stable, secure, lightweight, easy to automate through the command line, and the standard platform for containers and DevOps tools.</p>
+<p><strong>10. What does LTS mean, and why use it for servers?</strong></p>
+<p>Long Term Support. LTS releases get security updates for years (five years of standard maintenance for Ubuntu LTS, with more through Ubuntu Pro), which gives servers stability and predictable maintenance.</p>
+<p><strong>11. What is WSL 2?</strong></p>
+<p>A feature of Windows that runs a real Linux kernel in a lightweight virtual machine, so you can run Linux distributions such as Ubuntu directly on Windows with good compatibility and performance.</p>
+<p><strong>12. Why should you keep your project files in the Linux file system under WSL?</strong></p>
+<p>File access between Windows and Linux file systems (such as <code>/mnt/c</code>) is slower, and Linux tools behave best on Linux file systems. Microsoft recommends working in the file system that matches the tools you use.</p>
+<p><strong>13. How do you check the Ubuntu version from the command line?</strong></p>
+<p><code>cat /etc/os-release</code> or <code>lsb_release -a</code>.</p>
+<p><strong>14. What is the difference between <code>&gt;</code> and <code>&gt;&gt;</code> in the shell?</strong></p>
+<p><code>&gt;</code> writes output to a file and replaces existing content; <code>&gt;&gt;</code> appends to the end of the file.</p>
+<p><strong>15. A budget alert fired at the limit you set. Did AWS stop your resources?</strong></p>
+<p>Not by default. A budget sends notifications; you must stop or delete resources yourself (or configure budget actions deliberately).</p>
+<hr>
+<h2>1.9 Chapter Summary</h2>
+<ul><li><strong>Cloud computing</strong> is on-demand computing over the internet with pay-as-you-go pricing. Its five characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.</li><li>The <strong>six advantages</strong> of the cloud: variable expense, economies of scale, no capacity guessing, speed and agility, no data center upkeep, and global reach in minutes.</li><li><strong>IaaS, PaaS and SaaS</strong> differ in how much you manage. <strong>Deployment models</strong> are cloud, on-premises (private) and hybrid.</li><li><strong>AWS</strong> is used through the Console, the CLI and SDKs. <strong>Regions</strong> contain <strong>Availability Zones</strong>.</li><li><strong>Shared responsibility:</strong> AWS secures <em>of</em> the cloud; you secure <em>in</em> the cloud. On EC2 you patch the operating system.</li><li><strong>Cost safety:</strong> read the plan rules, create budgets, remember that alerts do not stop spending, watch for NAT Gateways, public IPv4 and Elastic IPs, forgotten EBS volumes, RDS, load balancers and data transfer, and clean up every lab.</li><li><strong>Linux</strong> is a kernel; a <strong>distribution</strong> such as <strong>Ubuntu</strong> adds tools and packages. <strong>Ubuntu 24.04 LTS</strong> (&quot;Noble Numbat&quot;) has standard security maintenance until May 2029.</li><li>The <strong>shell prompt</strong> shows <code>user@host:directory$</code>. Commands follow <code>command [options] [arguments]</code>. Linux is case-sensitive, and silence usually means success.</li><li><strong>WSL 2</strong> runs Ubuntu in a lightweight VM. Keep projects in <code>~/</code>. Use <code>wsl -l -v</code> (PowerShell) and <code>lsb_release -a</code> (Ubuntu) to verify your setup.</li><li><strong>Commands learned:</strong> <code>mkdir -p</code>, <code>cd</code>, <code>pwd</code>, <code>ls</code> (<code>-l -a -la</code>), <code>cat</code>, <code>touch</code>, <code>wc -l</code>, <code>head</code>, <code>tail</code>, <code>echo</code>, <code>date</code>, <code>whoami</code>, <code>hostname</code>, <code>uname</code>, <code>nproc</code>, <code>free -h</code>, <code>df -h</code>, <code>ps -p</code>, <code>history</code>, <code>code</code>, <code>sudo apt update</code>, <code>sudo apt upgrade</code>, <code>&gt;</code> and <code>&gt;&gt;</code>.</li></ul>
+<hr>
+<h2>1.10 Knowledge Assessment</h2>
+<p>Answer all 15 questions without notes, then check Section 1.11. <strong>Pass mark: 12 out of 15.</strong> If you score lower, reread the days you missed and try again tomorrow.</p>
+<p><strong>1.</strong> Which of these is <strong>not</strong> one of the five essential characteristics of cloud computing?</p>
+<p>A) On-demand self-service  B) Rapid elasticity  C) Fixed monthly pricing  D) Measured service</p>
+<p><strong>2.</strong> In IaaS, which of these do <strong>you</strong> manage?</p>
+<p>A) Physical servers  B) The virtualization layer  C) The operating system and applications  D) Nothing</p>
+<p><strong>3.</strong> Which of these is an example of SaaS?</p>
+<p>A) Amazon EC2  B) Gmail  C) Amazon VPC  D) A server in your office</p>
+<p><strong>4.</strong> &quot;Stop guessing capacity&quot; means:</p>
+<p>A) You must buy more servers than needed  B) You can scale up and down as demand changes  C) Capacity is always fixed  D) You never pay for capacity</p>
+<p><strong>5.</strong> Who patches the guest operating system of an EC2 instance?</p>
+<p>A) AWS  B) The customer  C) Canonical  D) Nobody</p>
+<p><strong>6.</strong> By default, what does an AWS budget alert do when the threshold is crossed?</p>
+<p>A) Deletes all resources  B) Stops all instances  C) Sends a notification  D) Closes the account</p>
+<p><strong>7.</strong> Which resource is charged by the hour <strong>and</strong> per GB of data processed?</p>
+<p>A) NAT Gateway  B) A security group  C) An IAM user  D) A VPC route table</p>
+<p><strong>8.</strong> The Linux kernel is responsible for:</p>
+<p>A) Drawing the desktop only  B) Managing hardware, memory, processes and files  C) Browsing the web  D) Editing text</p>
+<p><strong>9.</strong> &quot;Ubuntu 24.04&quot; means:</p>
+<p>A) The 24th release of Ubuntu  B) Released in April 2024  C) Released on 4 January 2024  D) 24 gigabytes of RAM required</p>
+<p><strong>10.</strong> LTS stands for:</p>
+<p>A) Linux Test System  B) Long Term Support  C) Local Terminal Shell  D) Limited Time Subscription</p>
+<p><strong>11.</strong> In the prompt <code>student@PC:~$</code>, the <code>~</code> means:</p>
+<p>A) The root user  B) The home directory  C) A hidden file  D) An error</p>
+<p><strong>12.</strong> Which command prints the folder you are currently in?</p>
+<p>A) <code>ls</code>  B) <code>whoami</code>  C) <code>pwd</code>  D) <code>date</code></p>
+<p><strong>13.</strong> What does <code>uname -r &gt;&gt; report.txt</code> do?</p>
+<p>A) Replaces the file with the kernel version  B) Appends the kernel version to the file  C) Deletes the file  D) Prints nothing and does nothing</p>
+<p><strong>14.</strong> Where should you keep your development projects when using WSL 2?</p>
+<p>A) <code>/mnt/c/Users/...</code>  B) The desktop  C) Under <code>/home/&lt;user&gt;</code> in Ubuntu  D) A USB drive</p>
+<p><strong>15.</strong> Which PowerShell command lists your WSL distributions and their WSL version?</p>
+<p>A) <code>ls -l</code>  B) <code>wsl --list --verbose</code>  C) <code>uname -a</code>  D) <code>sudo apt update</code></p>
+<hr>
+<h2>1.11 Answer Keys</h2>
+<h3>Day 1 revision answers</h3>
+<ol><li>On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.</li><li>There is no big upfront purchase, you pay only for what you use, and you can grow gradually as the business grows.</li><li>Scalability is the ability to handle more load by adding resources. Elasticity is scaling up <em>and down</em> quickly, often automatically, with demand.</li><li>You do.</li><li>IaaS: Amazon EC2. PaaS: AWS Elastic Beanstalk. SaaS: Gmail (or Microsoft 365).</li><li>A setup where cloud resources and on-premises resources are connected and used together.</li></ol>
+<p><strong>Practical activity (classification):</strong> 1 On-premises; 2 IaaS; 3 SaaS; 4 PaaS; 5 SaaS; 6 IaaS; 7 SaaS; 8 On-premises (a private cloud).</p>
+<h3>Day 2 revision answers</h3>
+<ol><li>The AWS Management Console, the AWS CLI and SDKs (such as Boto3).</li><li>A Region is a geographic area with several Availability Zones. An AZ is one or more separate data centers inside a Region.</li><li>You, the customer.</li><li>For example: AWS secures the physical data centers; the customer sets IAM permissions or manages the operating system on EC2.</li><li>No. By default it only notifies you. You must stop or delete resources yourself.</li><li>Any three of: NAT Gateway, public IPv4 addresses / Elastic IPs, forgotten EBS volumes or snapshots, RDS databases, load balancers, data transfer out, CloudWatch logs, Route 53 hosted zones.</li></ol>
+<p><strong>Practical activity (who is responsible?):</strong> 1 AWS; 2 Customer; 3 Customer; 4 AWS; 5 Customer; 6 Customer; 7 AWS; 8 Customer; 9 Shared (AWS patches the infrastructure, you patch your guest OS and applications).</p>
+<h3>Day 3 revision answers</h3>
+<ol><li>Linux is the kernel. A distribution bundles the kernel with tools, a package manager and defaults. Ubuntu is one distribution, published by Canonical.</li><li>Long Term Support. Servers need years of security updates and stability.</li><li>The terminal is the window; the shell (such as bash) is the program that reads and runs your commands.</li><li>Command: <code>ls</code>. Option: <code>-la</code> (that is <code>-l</code> and <code>-a</code> combined). Argument: <code>~</code>.</li><li>Linux file names are case-sensitive, so they are two different files.</li><li>Use <code>--help</code> (for example <code>ls --help</code>) or <code>man</code> (for example <code>man ls</code>).</li></ol>
+<p><strong>Practical activity (decode):</strong> 1 <code>ls</code> / <code>-l</code> / <code>/etc</code>; 2 <code>mkdir</code> / <code>-p</code> / <code>projects</code>; 3 <code>cp</code> / none / <code>notes.txt</code> and <code>backup.txt</code>; 4 <code>uname</code> / <code>-r</code> / none; 5 <code>ls</code> / <code>-la</code> / <code>~</code>.</p>
+<h3>Day 4 revision answers</h3>
+<ol><li>WSL 2 is a Windows feature for running Linux; it runs a real Linux kernel inside a lightweight virtual machine.</li><li><code>wsl --list --verbose</code> (or <code>wsl -l -v</code>), typed in PowerShell.</li><li>File access is faster in the Linux file system, and Linux tools work best there.</li><li><code>update</code> refreshes the list of available packages; <code>upgrade</code> installs newer versions of installed packages.</li><li><code>&gt;</code> overwrites the file; <code>&gt;&gt;</code> appends to it.</li><li>It prints the name of process 1, the first process of the system. <code>systemd</code> means the systemd service manager is running.</li></ol>
+<h3>Hints for the independent exercises (Section 1.7)</h3>
+<ul><li><strong>3:</strong> Buying 20 servers is a CapEx purchase that sits idle most of the month. The cloud is OpEx and elastic: you rent 2 servers normally and 20 for 3 days, then release them.</li><li><strong>5:</strong> For example: who can access the bucket (IAM and bucket policies), whether the data is encrypted, and what data you choose to store (and whether it is public).</li><li><strong>6:</strong> <code>mkdir -p ~/cloud-journey/week01/exercises</code>, then <code>cd ~/cloud-journey/week01/exercises</code>, then <code>touch a.txt b.txt c.txt</code>, then <code>ls -l</code>.</li><li><strong>7:</strong> <code>-t</code> sorts by modification time, newest first.</li><li><strong>8:</strong> For example <code>echo &quot;--- User ---&quot; &gt;&gt; system-report.txt</code> followed by <code>whoami &gt;&gt; system-report.txt</code>, and so on.</li><li><strong>9:</strong> <code>uname -m</code> prints the machine hardware name (for example <code>x86_64</code>).</li><li><strong>10:</strong> <code>wsl --shutdown</code> stops the WSL virtual machine, so the Linux uptime starts again from zero.</li><li><strong>11:</strong> Ubuntu 22.04 LTS: May 2027. Ubuntu 24.04 LTS: May 2029 (as listed on the release cycle page at the time of writing).</li></ul>
+<h3>Knowledge assessment answers</h3>
+<p>1 C | 2 C | 3 B | 4 B | 5 B | 6 C | 7 A | 8 B | 9 B | 10 B | 11 B | 12 C | 13 B | 14 C | 15 B</p>
+<p><strong>Scoring:</strong> 14-15 excellent; 12-13 pass; below 12 review the days where you made mistakes. Tick &quot;Chapter 1 complete&quot; in your progress tracker <strong>only when you have actually finished</strong> Days 1-4.</p></article></body></html>

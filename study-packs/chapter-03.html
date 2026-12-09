@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 3: Linux Administration: Permissions, Users, Processes, Packages</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 3: Linux Administration: Permissions, Users, Processes, Packages</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 9 - File permissions and ownership</li><li>Day 10 - Users and groups</li><li>Day 11 - Processes and services (systemd)</li><li>Day 12 - Package management with apt</li></ul></section><article><h2>Day 9: File permissions and ownership</h2><h3>Objectives and concepts</h3>
+<p>Read the owner, group and other permission bits displayed by <code>ls -l</code>. r means read, w means write and x means execute. On directories, x allows traversal. A mode of 640 grants the owner read/write, the group read, and others no permission (4+2=6, 4=4, 0=0). <code>chmod</code> changes permission bits; ownership determines which user or group the bits apply to.</p>
+<p>A configuration containing sensitive data should have narrowly scoped access. Use least privilege. Avoid recursive permission changes and world-writable modes.</p>
+<h3>Hands-on</h3>
+<pre><code>lab=$(mktemp -d &quot;$HOME/aws-day09.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;%s\n&#x27; &#x27;sample setting&#x27; &gt; config.txt
+chmod 600 config.txt
+ls -l config.txt
+stat -c &#x27;%a %U %G&#x27; config.txt
+chmod g+r config.txt
+stat -c &#x27;%a&#x27; config.txt</code></pre>
+<p>Expected modes: 600 and then 640. The owner should be your current Ubuntu user. <code>chown</code> changes owners and usually requires privilege for another owner; <code>chgrp</code> sets the group subject to permission. Inspect ownership rather than changing a system file.</p>
+<p>If permission is denied, check directory access and ownership. Do not run chmod 777 as a general fix. Keep the sample file or discard it after inspecting the target.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html" target="_blank" rel="noopener noreferrer">GNU file permissions</a>.</p></article><article><h2>Day 10: Users and groups</h2><h3>Objectives and concepts</h3>
+<p>Identify the active account and group membership. Linux uses numeric UIDs and GIDs internally; user and group names make them easier to understand. A group grants a shared set of permissions across selected files. Root has broad privileges, whereas normal accounts restrict damage from mistakes. A system account may run a service without interactive login.</p>
+<h3>Hands-on</h3>
+<pre><code>whoami
+id
+groups
+getent passwd &quot;$(whoami)&quot;
+getent group &quot;$(id -gn)&quot;</code></pre>
+<p>Expected: your username, UID, GID and groups, plus an account record with home directory and shell. The password field is normally a placeholder. Do not read or share restricted authentication files. Draw a table of a fictional deployment user, application group and administrator; explain who should be able to read a deployment artifact.</p>
+<p>If getent returns nothing, verify the group name with id. Avoid creating or deleting users in this lab. No cleanup is needed.</p>
+<p><strong>Resource:</strong> <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" target="_blank" rel="noopener noreferrer">Ubuntu user management introduction</a>.</p></article><article><h2>Day 11: Processes and services (systemd)</h2><h3>Objectives and concepts</h3>
+<p>A process is a running program with a PID. A service is typically a long-running process managed by a service manager, often systemd. CPU, memory and disk capacity affect reliability. Linux tools such as ps, top, free, df and du help distinguish saturation from errors.</p>
+<h3>Hands-on</h3>
+<pre><code>ps -p &quot;$$&quot; -o pid,comm
+free -h
+df -h &quot;$HOME&quot;
+du -sh &quot;$HOME&quot; 2&gt;/dev/null
+sleep 60 &amp;
+demo_pid=$!
+ps -p &quot;$demo_pid&quot; -o pid,comm
+kill &quot;$demo_pid&quot;
+wait &quot;$demo_pid&quot; 2&gt;/dev/null
+ps -p &quot;$demo_pid&quot; -o pid,comm</code></pre>
+<p>Expected: a sleep process appears while running and is absent after termination. Only use kill on the exact PID captured by this demo. <code>wait</code> may report a nonzero signal-related status. If your home directory is large, du can take time; press Ctrl+C to interrupt.</p>
+<pre><code>ps -p 1 -o comm=
+systemctl --no-pager list-units --type=service --state=running</code></pre>
+<p>If PID 1 is not systemd, the latter command may fail in WSL. Record that result; no configuration change is necessary for this lesson. An operator would inspect status and logs before restarting a production service. Do not start or stop real services here.</p>
+<p><strong>Resource:</strong> <a href="https://learn.microsoft.com/en-us/windows/wsl/systemd" target="_blank" rel="noopener noreferrer">Microsoft WSL systemd guide</a>.</p></article><article><h2>Day 12: Package management with apt</h2><h3>Objectives and concepts</h3>
+<p>A package groups program files, metadata and dependency requirements. A repository is a published collection of packages. apt reads metadata, resolves dependencies and installs or upgrades software. Refreshing package indexes is a separate activity from upgrading installed software. On managed systems changes should be reviewed and approved.</p>
+<h3>Hands-on</h3>
+<pre><code>command -v apt
+apt --version
+apt-cache policy bash
+apt list --installed bash
+apt search &#x27;^tree$&#x27;
+apt-get -s install tree</code></pre>
+<p>Expected: apt version, bash&#x27;s installed version and a simulated installation plan. The tree package is an optional example; no installation is required. If package lists are stale or tree is missing from the index, read the simulation error and note that an actual package-index refresh would require trusted repository access.</p>
+<p>Before installing real software, review package source, dependencies, disk needs and privileges. Avoid copying installation commands from unknown websites. APT commands may vary by Ubuntu release. This lab uses simulation and leaves installed packages unchanged.</p>
+<p><strong>Resource:</strong> <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" target="_blank" rel="noopener noreferrer">Ubuntu package management</a>.</p></article><article><h2>Practice assessment</h2><ol><li>Day 9: What does chmod 640 grant the owner?<ol type='A'><li>Read and write</li><li>Execute only</li><li>No access</li></ol></li><li>Day 9: What does x on a directory normally allow?<ol type='A'><li>Traversal</li><li>Changing ownership</li><li>Automatic copying</li></ol></li><li>Day 10: Which command reports group membership and UID?<ol type='A'><li>id</li><li>mkdir</li><li>curl</li></ol></li><li>Day 10: Why use a service account with limited permissions?<ol type='A'><li>To reduce blast radius</li><li>To make all files public</li><li>To bypass security</li></ol></li><li>Day 11: What does a PID identify?<ol type='A'><li>A running process</li><li>An EBS volume</li><li>A file mode</li></ol></li><li>Day 11: Which process should the lab terminate?<ol type='A'><li>Every sleep process</li><li>The exact demo PID captured from $!</li><li>PID 1</li></ol></li><li>Day 12: What does apt-get -s install tree do?<ol type='A'><li>Simulates an install</li><li>Always installs tree</li><li>Deletes tree</li></ol></li><li>Day 12: What does refreshing package indexes do?<ol type='A'><li>Updates repository metadata</li><li>Upgrades every program immediately</li><li>Changes the Linux username</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Read and write - 6 is read (4) plus write (2).</li><li>Traversal - Execute permission on a directory allows traversal, subject to other permissions.</li><li>id - id displays identity and group information.</li><li>To reduce blast radius - Limited permissions reduce damage if the service is compromised.</li><li>A running process - A PID identifies a running process in its process namespace.</li><li>The exact demo PID captured from $! - Capture and target only the process started for the exercise.</li><li>Simulates an install - -s simulates the requested change.</li><li>Updates repository metadata - Refreshing indexes updates available-package information.</li></ol></article></body></html>

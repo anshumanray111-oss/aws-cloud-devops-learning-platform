@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 6: S3, CloudFront and VPC</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 6: S3, CloudFront and VPC</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 36 - S3 fundamentals: buckets and objects</li><li>Day 37 - S3 security, versioning and lifecycle</li><li>Day 38 - S3 lab: static website hosting</li><li>Day 39 - CloudFront: CDN basics</li><li>Day 40 - VPC concepts: CIDR, subnets, route tables</li><li>Day 41 - VPC components: internet gateway, security groups, NACLs, NAT warning</li><li>Day 42 - VPC lab and Week 6 review</li></ul></section><article><h2>Day 36: S3 fundamentals: buckets and objects</h2><h3>Learning objectives</h3>
+<p>Explain bucket, object, key and object metadata.</p>
+<h3>Concepts</h3>
+<p>S3 stores objects inside buckets. A key identifies an object; slash-delimited names create a logical hierarchy rather than traditional directories. Buckets have Region and naming rules. Storage class, request volume, retrieval and transfer may incur costs.</p>
+<h3>Real-world example</h3>
+<p>A web asset might have key assets/logo.png; two keys can share a prefix without a real directory.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Make a local sample object catalog. 2. Record bucket name as an imaginary label, key, content type and bytes. 3. Use Python to filter the assets/ prefix. 4. Describe how a client would retrieve an authorized object.</li></ol>
+<pre><code>python3 -c &quot;keys=[&#x27;index.html&#x27;,&#x27;assets/logo.png&#x27;,&#x27;assets/site.css&#x27;,&#x27;logs/one.txt&#x27;]; print([k for k in keys if k.startswith(&#x27;assets/&#x27;)])&quot;</code></pre>
+<h3>Expected result</h3>
+<p>Two keys under assets/. No AWS API call is made.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Bucket names must satisfy AWS rules, and names in the shared global namespace must be unique. Do not create a bucket for this lab.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What identifies an object inside a bucket?</p>
+<p>Do slash prefixes require real directories?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 37: S3 security, versioning and lifecycle</h2><h3>Learning objectives</h3>
+<p>Design private access, versions and object lifecycle.</p>
+<h3>Concepts</h3>
+<p>Block Public Access protects against accidental public exposure. IAM and bucket policies govern authorized access. Versioning retains previous versions; lifecycle rules transition or expire objects under configured conditions. Old versions, delete markers and incomplete uploads can affect storage costs.</p>
+<h3>Real-world example</h3>
+<p>A backup workflow keeps recent versions, archives eligible older data, and removes expired versions only under approved retention rules.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create an illustrative rule table for public access blocked, read-only app access, versioning and expiry. 2. Track versions v1/v2 and a delete marker for a sample key on paper. 3. Identify restoration and cleanup steps, including all retained versions and multipart uploads.</li></ol>
+<h3>Expected result</h3>
+<p>A policy matrix and retention diagram; explain why deleting current key may not remove all stored versions.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not weaken real public access settings. Review data-retention requirements and costs before using versioning or lifecycle.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What helps prevent accidental public access?</p>
+<p>What can versioning retain?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 38: S3 lab: static website hosting</h2><h3>Learning objectives</h3>
+<p>Publish and verify a static page locally; describe safe S3 hosting.</p>
+<h3>Concepts</h3>
+<p>Static websites serve files without server-side computation. S3 has a website endpoint, which typically requires public-readable objects; for private S3 origins, CloudFront with OAC can serve authorized content over HTTPS. Do not relax account-level public access for beginner practice.</p>
+<h3>Real-world example</h3>
+<p>A simple index.html and stylesheet can be tested locally before cloud design.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Make a practice directory, create index.html, start loopback server. 2. Open the URL locally or curl it. 3. Plan S3 object key, content type and permissions. 4. Stop server. The optional private S3 + CloudFront route is explained on Days 53–55.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/s3-site.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;&lt;h1&gt;My cloud portfolio&lt;/h1&gt;\n&#x27; &gt; index.html
+python3 -m http.server 8104 --bind 127.0.0.1
+# terminal B: curl http://127.0.0.1:8104/</code></pre>
+<h3>Expected result</h3>
+<p>Local page displays heading. No S3 resource created.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If port busy choose another; stop with Ctrl+C. Live website deployment is optional and may cost money.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What can host static content?</p>
+<p>Why keep bucket private with an authorized CDN origin?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 39: CloudFront: CDN basics</h2><h3>Learning objectives</h3>
+<p>Explain cache, origin, edge and DNS; distinguish Route 53 costs.</p>
+<h3>Concepts</h3>
+<p>A CDN caches copies near customers. A cache hit can avoid origin retrieval; a miss fetches origin content. TTL controls freshness; invalidation removes cached copies. Route 53 provides DNS routing and hosted zones, which can incur charges even without a domain registration.</p>
+<h3>Real-world example</h3>
+<p>A viewer resolves the CDN hostname, connects to an edge and obtains an image from cache or the private origin.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw DNS -&gt; viewer -&gt; CloudFront edge -&gt; S3 origin. 2. For TTL 60s and version change at second 20, explain when stale content might appear. 3. Run a local DNS lookup if online; diagram a sample CNAME instead of creating a hosted zone.</li></ol>
+<pre><code>getent ahosts example.com</code></pre>
+<h3>Expected result</h3>
+<p>Correct request path and caching explanation. No DNS purchase needed.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Use unique versioned asset names for changes. If live CDN planned, estimate requests, transfer and invalidations; cleanup the distribution and any lab hosted zone.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a cache miss?</p>
+<p>What can DNS hosted zones incur?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 40: VPC concepts: CIDR, subnets, route tables</h2><h3>Learning objectives</h3>
+<p>Plan VPC address space, subnets and route decisions.</p>
+<h3>Concepts</h3>
+<p>A VPC is an isolated virtual network. Subnets divide its CIDR and each subnet lies in one Availability Zone. Route tables map destination prefixes to targets; most specific matching routes take precedence. A public subnet typically has a route to an internet gateway, but a resource also needs suitable addressing and filtering.</p>
+<h3>Real-world example</h3>
+<p>10.0.0.0/16 may contain public 10.0.1.0/24 and private 10.0.2.0/24 subnets.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw a VPC and two nonoverlapping subnets. 2. Make public route table local plus 0.0.0.0/0 -&gt; internet gateway, private route table local only. 3. Use Python ipaddress to check membership.</li></ol>
+<pre><code>python3 -c &quot;import ipaddress as i; v=i.ip_network(&#x27;10.0.0.0/16&#x27;); a=i.ip_network(&#x27;10.0.1.0/24&#x27;); b=i.ip_network(&#x27;10.0.2.0/24&#x27;); print(a.subnet_of(v),b.subnet_of(v),a.overlaps(b))&quot;</code></pre>
+<h3>Expected result</h3>
+<p>True True False; diagram has two routes.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not choose overlapping CIDRs. Public route alone does not make an instance reachable.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Where is a subnet located?</p>
+<p>Which route wins, /24 or /0, for a matching address?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 41: VPC components: internet gateway, security groups, NACLs, NAT warning</h2><h3>Learning objectives</h3>
+<p>Compare internet gateways, security groups, ACLs and NAT costs.</p>
+<h3>Concepts</h3>
+<p>An internet gateway attaches to a VPC and supports internet routing for appropriately addressed resources. Security groups are stateful and allow rules apply to interfaces. Network ACLs are stateless subnet filters with allow/deny rules; return traffic must be allowed. NAT gateways can incur hourly and data charges.</p>
+<h3>Real-world example</h3>
+<p>Public web tier allows TCP 443; private app accepts traffic only from web tier&#x27;s security group. NAT egress is optional and paid-risk.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Make a matrix of incoming HTTPS, SSH, app traffic and reply traffic for two tiers. 2. Trace return packets through SG and ACL. 3. Mark NAT as omitted in zero-spend diagram. 4. Compare internet gateway, NAT and VPC endpoint choices conceptually.</li></ol>
+<h3>Expected result</h3>
+<p>A traffic rule table with scoped access and explanation of statefulness.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid broad inbound or NAT gateway creation. Network services and public IPv4 can cost money.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which filter is stateful?</p>
+<p>Why omit NAT gateway in a zero-spend lab?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 42: VPC lab and Week 6 review</h2><h3>Learning objectives</h3>
+<p>Validate a VPC design against reachability and cost constraints.</p>
+<h3>Concepts</h3>
+<p>A network design is correct when the route, address, source/destination filtering and application listeners agree. Public/private placement is an intentional boundary. A network diagram can be verified without provisioning anything.</p>
+<h3>Real-world example</h3>
+<p>A public application sends a request to a private database; the database has no direct internet route and only accepts the app role&#x27;s network security group.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw two AZs with public/private subnets. 2. Label route tables, IGW, app and DB security groups and TCP ports. 3. Trace internet -&gt; web, web -&gt; DB, and an unauthorized internet -&gt; DB. 4. Write an inventory and teardown order for a hypothetical VPC. Optional console read-only inspection of default VPC; do not create NAT or endpoints.</li></ol>
+<h3>Expected result</h3>
+<p>Two permitted journeys and one denied journey; documented cleanup order.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If a route or SG is missing, mark the result as blocked and revise. No live VPC lab required.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario2.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Can a private DB accept traffic from an allowed app within the VPC?</p>
+<p>Why draw return traffic?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 36: What identifies an object inside a bucket?<ol type='A'><li>Key</li><li>Subnet</li><li>CPU size</li></ol></li><li>Day 36: Do slash prefixes require real directories?<ol type='A'><li>Yes, always</li><li>Only when encrypted</li><li>No</li></ol></li><li>Day 37: What helps prevent accidental public access?<ol type='A'><li>An extra EC2 CPU</li><li>A larger CIDR</li><li>Block Public Access</li></ol></li><li>Day 37: What can versioning retain?<ol type='A'><li>No objects</li><li>Older object versions</li><li>Only current DNS records</li></ol></li><li>Day 38: What can host static content?<ol type='A'><li>A route table alone</li><li>Object storage or a local file server</li><li>An IAM group alone</li></ol></li><li>Day 38: Why keep bucket private with an authorized CDN origin?<ol type='A'><li>Reduce direct public exposure</li><li>Make DNS unnecessary</li><li>Disable HTTPS</li></ol></li><li>Day 39: What is a cache miss?<ol type='A'><li>The edge fetches from the origin</li><li>The origin is always deleted</li><li>A missing password</li></ol></li><li>Day 39: What can DNS hosted zones incur?<ol type='A'><li>Infinite free storage</li><li>Default root credentials</li><li>Charges</li></ol></li><li>Day 40: Where is a subnet located?<ol type='A'><li>All AWS Regions</li><li>One S3 object</li><li>One Availability Zone</li></ol></li><li>Day 40: Which route wins, /24 or /0, for a matching address?<ol type='A'><li>Random choice</li><li>/24</li><li>/0</li></ol></li><li>Day 41: Which filter is stateful?<ol type='A'><li>DNS cache</li><li>Security group</li><li>Network ACL</li></ol></li><li>Day 41: Why omit NAT gateway in a zero-spend lab?<ol type='A'><li>It may accrue hourly/data fees</li><li>It is an IAM user</li><li>It stores all objects</li></ol></li><li>Day 42: Can a private DB accept traffic from an allowed app within the VPC?<ol type='A'><li>Yes, with appropriate routes and filtering</li><li>Only through public IP</li><li>Only through S3</li></ol></li><li>Day 42: Why draw return traffic?<ol type='A'><li>It changes storage size</li><li>It encrypts credentials</li><li>Stateless filters may require matching rules</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Key - The object key is its name in the bucket.</li><li>No - S3 organizes keys by prefix.</li><li>Block Public Access - It restricts public grants.</li><li>Older object versions - Versioned writes retain earlier versions.</li><li>Object storage or a local file server - Static content requires file delivery.</li><li>Reduce direct public exposure - The CDN can access the origin through controlled authorization.</li><li>The edge fetches from the origin - The needed object is absent from cache.</li><li>Charges - Hosted zones and queries may be billed.</li><li>One Availability Zone - A subnet belongs to an AZ.</li><li>/24 - Longest prefix wins.</li><li>Security group - Security groups track connection return traffic.</li><li>It may accrue hourly/data fees - NAT is a billable managed network service.</li><li>Yes, with appropriate routes and filtering - Local VPC routing can connect tiers.</li><li>Stateless filters may require matching rules - Check both directions for complete communication.</li></ol></article></body></html>

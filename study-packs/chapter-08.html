@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 8: AWS Foundations: Account, Global Infrastructure, IAM</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 8: AWS Foundations: Account, Global Infrastructure, IAM</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 29 - Cloud concepts revisited; create a safe AWS account; budgets and MFA</li><li>Day 30 - AWS global infrastructure: Regions, AZs, edge locations</li><li>Day 31 - IAM: users, groups and policies</li><li>Day 32 - IAM: roles, least privilege and credentials</li></ul></section><article><h2>Day 29: Cloud concepts revisited; create a safe AWS account; budgets and MFA</h2><h3>Learning objectives</h3>
+<p>Choose a safe account setup and identify cost controls before deployment.</p>
+<h3>Concepts</h3>
+<p>An AWS account is a billing and security boundary. Root identity is powerful; use MFA, avoid root access keys, and use a delegated identity for daily work. Free-plan eligibility and service availability depend on your account; a budget notification may arrive after charges.</p>
+<h3>Real-world example</h3>
+<p>A learning account with a small budget alert can still accrue costs before the alert arrives; the safest default is no deployed resources.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Read AWS Free Tier documentation and the Pricing Calculator. 2. On paper record account plan, allowed Region, proposed services, maximum spend (zero if required) and teardown. 3. Optional: if you already have an account, inspect Billing, enable MFA, configure a budget notification only after reviewing any associated cost, and verify recipient. No cloud resource is required.</li></ol>
+<h3>Expected result</h3>
+<p>A one-page cost guardrail checklist and account protection plan.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never paste passwords or keys into notes. If account eligibility is unclear, stay with local labs. Review billing after cleanup.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Does a budget alert cap spending?</p>
+<p>Which identity should be reserved for necessary account tasks?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 30: AWS global infrastructure: Regions, AZs, edge locations</h2><h3>Learning objectives</h3>
+<p>Distinguish Regions, Availability Zones and edge locations.</p>
+<h3>Concepts</h3>
+<p>A Region is a geographic service area; Availability Zones are isolated locations within a Region connected by low-latency links. Edge locations serve content near users. Resources may be regional, zonal or global. Region selection depends on latency, residency, availability and pricing.</p>
+<h3>Real-world example</h3>
+<p>An app serves India users from Mumbai Region with two Availability Zones, while a CDN caches content near viewers.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw two AZ boxes inside a Region and a CDN edge outside. 2. Add a web server in each AZ and a regional storage service. 3. Simulate failure of one AZ; explain how traffic reaches the other. 4. Compare two Regions on service availability and pricing using official pages.</li></ol>
+<h3>Expected result</h3>
+<p>A diagram and a short justification for region and multi-AZ placement.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not assume a Region has every service or same price. No live deployment.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which contains Availability Zones?</p>
+<p>What can edge caching improve?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 31: IAM: users, groups and policies</h2><h3>Learning objectives</h3>
+<p>Interpret IAM policy statements, action, resource and condition.</p>
+<h3>Concepts</h3>
+<p>IAM policies describe allowed or denied API actions. An implicit deny applies without an applicable allow. Explicit deny overrides allow. A policy attached to an identity can grant limited access; groups organize permissions for IAM users. Resource policies and other policy layers also affect effective access.</p>
+<h3>Real-world example</h3>
+<p>Allow s3:GetObject on arn:aws:s3:::example-training/readme.txt does not permit s3:PutObject or reading unrelated objects.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write the policy example on paper or in a local JSON file. 2. Decide whether GetObject on readme.txt, PutObject on readme.txt and GetObject on other.txt should pass, assuming no other policies. 3. Add an explicit deny for the example object and reevaluate.</li></ol>
+<pre><code>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:&quot;s3:GetObject&quot;,&quot;Resource&quot;:&quot;arn:aws:s3:::example-training/readme.txt&quot;}]}</code></pre>
+<h3>Expected result</h3>
+<p>Only the first request is allowed before adding the deny. No real policy was attached.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Policy simulation assumes the listed policies are the only ones. Real access may depend on resource policy, boundary, organization and session policies.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What overrides an applicable allow?</p>
+<p>What does Resource identify?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 32: IAM: roles, least privilege and credentials</h2><h3>Learning objectives</h3>
+<p>Explain role assumption, temporary credentials and least privilege.</p>
+<h3>Concepts</h3>
+<p>Roles are assumable identities with permission and trust policies. A workload can obtain temporary credentials through a role rather than store keys in files. The trust policy limits who can assume the role; permissions limit what the resulting session can do. Secrets Manager stores secrets and supports rotation patterns but the service can incur charges.</p>
+<h3>Real-world example</h3>
+<p>An EC2 app can receive an instance role permitted to read a specific S3 object, avoiding permanent access keys.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw caller -&gt; role trust check -&gt; temporary session -&gt; S3. 2. List permitted actions and exact resource. 3. Compare a hard-coded secret with a role-based approach. 4. Draft a credential review checklist: MFA, scope, expiration, location and removal.</li></ol>
+<h3>Expected result</h3>
+<p>A least-privilege role design with no real credentials.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never run cloud actions with root credentials or commit .aws files. No role or secret creation is required.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What establishes who may assume a role?</p>
+<p>What should a workload prefer?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 29: Does a budget alert cap spending?<ol type='A'><li>It deletes all resources</li><li>No, it is a notification</li><li>Yes, always</li></ol></li><li>Day 29: Which identity should be reserved for necessary account tasks?<ol type='A'><li>Root user</li><li>Every developer</li><li>Public anonymous user</li></ol></li><li>Day 30: Which contains Availability Zones?<ol type='A'><li>A Region</li><li>A single security group</li><li>A Git repository</li></ol></li><li>Day 30: What can edge caching improve?<ol type='A'><li>IAM permissions</li><li>EBS encryption keys</li><li>Client latency</li></ol></li><li>Day 31: What overrides an applicable allow?<ol type='A'><li>A different Region</li><li>A larger instance</li><li>Explicit deny</li></ol></li><li>Day 31: What does Resource identify?<ol type='A'><li>A network packet</li><li>Target of a permission</li><li>A user&#x27;s password</li></ol></li><li>Day 32: What establishes who may assume a role?<ol type='A'><li>A Docker image</li><li>Trust policy</li><li>A subnet mask</li></ol></li><li>Day 32: What should a workload prefer?<ol type='A'><li>Temporary role credentials</li><li>Root access keys</li><li>Hard-coded secrets</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>No, it is a notification - Costs can accrue before notification.</li><li>Root user - Root has broad account privileges.</li><li>A Region - Availability Zones are within a Region.</li><li>Client latency - Cached content can be served closer to clients.</li><li>Explicit deny - Explicit denial takes precedence.</li><li>Target of a permission - Resource limits the objects that actions apply to.</li><li>Trust policy - The trust policy specifies trusted principals/conditions.</li><li>Temporary role credentials - Role sessions limit credential lifetime.</li></ol></article></body></html>

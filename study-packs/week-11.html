@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 11: Docker</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 11: Docker</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 71 - Containers vs virtual machines</li><li>Day 72 - Docker Engine installation and first container</li><li>Day 73 - Docker images and container commands</li><li>Day 74 - Writing a Dockerfile</li><li>Day 75 - Docker volumes and networking</li><li>Day 76 - Docker Compose</li><li>Day 77 - Docker review and Project 2 start</li></ul></section><article><h2>Day 71: Containers vs virtual machines</h2><h3>Learning objectives</h3>
+<p>Explain container isolation, image layers and virtual machines.</p>
+<h3>Concepts</h3>
+<p>VMs virtualize hardware and run guest operating systems. Containers use operating-system isolation and package an application with dependencies; they normally share a kernel. An image is an immutable template; a container is a running or stopped instance with its own writable layer.</p>
+<h3>Real-world example</h3>
+<p>A Python web service plus dependencies can be packaged once and run consistently in compatible environments.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw two VMs with their guest OS and two containers sharing an engine. 2. List app files, dependencies, ports, data and config separately. 3. Inspect your local Python script from Day 28; identify what must go into its image.</li></ol>
+<h3>Expected result</h3>
+<p>A diagram and packaging worksheet. No Docker installation needed today.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Containers are not automatically secure. Avoid privileged mode, unnecessary mounts and exposing engine sockets.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a container typically share with its host?</p>
+<p>What is an image?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 72: Docker Engine installation and first container</h2><h3>Learning objectives</h3>
+<p>Verify Docker Engine and explain client, daemon and registry.</p>
+<h3>Concepts</h3>
+<p>The Docker CLI sends requests to a running engine. Images can be downloaded from a registry, built locally and run as containers. Docker Desktop and Engine setup vary by platform and licensing. Use the official Ubuntu/WSL guidance and review access requirements rather than changing system configuration automatically.</p>
+<h3>Real-world example</h3>
+<p>hello-world is a small example to check whether the engine can pull and execute an image.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Check docker --version and docker info if installed. 2. If absent, read official Ubuntu installation guide; choose your own approved installation. 3. If engine is working and internet is permitted, pull/run hello-world using --rm, then inspect local images. Remove the demo image only if desired and not used elsewhere.</li></ol>
+<pre><code>docker --version
+docker info
+docker run --rm hello-world
+docker image ls</code></pre>
+<h3>Expected result</h3>
+<p>Hello from Docker message, or documented setup blocker. No AWS resources.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If the daemon is unavailable, check whether it is running and your approved access setup. Docker socket access is powerful; avoid making it world-writable.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does docker info inspect?</p>
+<p>Why use --rm for a disposable container?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 73: Docker images and container commands</h2><h3>Learning objectives</h3>
+<p>Manage image tags, container lifecycle and logs.</p>
+<h3>Concepts</h3>
+<p>Pull fetches an image, run creates/starts a container, ps lists containers, logs retrieves output, and stop ends a running container. Tags are human-friendly but mutable; digests identify exact image content. Prefer trusted images, pinned releases and least privilege.</p>
+<h3>Real-world example</h3>
+<p>A local web container maps host port 8112 to server port 80 only on loopback.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>With Docker ready, run a named disposable nginx container bound to 127.0.0.1. 2. Request it from another terminal and inspect logs. 3. Stop that named container and confirm it is gone. If Docker unavailable, use Day 18 loopback server and describe equivalent lifecycle.</li></ol>
+<pre><code>docker run --rm -d --name course-web73 -p 127.0.0.1:8112:80 nginx:alpine
+curl -I http://127.0.0.1:8112/
+docker logs course-web73
+docker stop course-web73
+docker ps -a --filter name=course-web73</code></pre>
+<h3>Expected result</h3>
+<p>HTTP 200, request log, no matching container after stop.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If the name or port is already in use, choose another unique lab name/port. Do not run docker system prune on shared systems. Image cache may remain.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a digest identify?</p>
+<p>Why bind 127.0.0.1 on host?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 74: Writing a Dockerfile</h2><h3>Learning objectives</h3>
+<p>Build a Dockerfile and understand its instructions.</p>
+<h3>Concepts</h3>
+<p>FROM selects the base image, WORKDIR selects working directory, COPY includes files, RUN executes build steps, USER sets runtime identity, and CMD supplies default execution. Keep build context small, exclude secrets with .dockerignore, and use a non-root user where practical.</p>
+<h3>Real-world example</h3>
+<p>The provided container app uses Python standard library; no dependency install step is needed inside its image.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/container-app. 2. Inspect Dockerfile and .dockerignore. 3. If Docker is ready, build and run it on a loopback port. 4. Check /health and stop container. Otherwise run python app.py locally and review image instructions.</li></ol>
+<pre><code>docker build -t course-app:local .
+docker run --rm --name course-app74 -p 127.0.0.1:8113:8080 course-app:local
+# terminal B: curl http://127.0.0.1:8113/health</code></pre>
+<h3>Expected result</h3>
+<p>Health response contains status ok. Stop with Ctrl+C in terminal A; image can be retained for later days.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If COPY fails check build context and .dockerignore. A relative Dockerfile path requires running from correct directory. Review current base image security updates.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/reference/dockerfile/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which instruction copies project files?</p>
+<p>Why use a non-root runtime user?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 75: Docker volumes and networking</h2><h3>Learning objectives</h3>
+<p>Distinguish named volumes, bind mounts and Docker networks.</p>
+<h3>Concepts</h3>
+<p>A container writable layer is disposable. A named volume persists across container removal and can hold application data; a bind mount maps a host path. User-defined bridge networks let containers communicate by name. Review mounts and permissions before exposing host files.</p>
+<h3>Real-world example</h3>
+<p>A disposable container writes a local marker to a volume; a second container confirms the marker persisted.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a uniquely named lab volume. 2. Use small Alpine containers to write and read a marker. 3. Remove only that lab volume after verifying content. 4. Draw service-to-service connectivity using an isolated bridge. If Docker unavailable, simulate using a shared directory.</li></ol>
+<pre><code>docker volume create course-vol75
+docker run --rm -v course-vol75:/data alpine sh -c &#x27;echo hello &gt; /data/marker&#x27;
+docker run --rm -v course-vol75:/data:ro alpine cat /data/marker
+docker volume rm course-vol75</code></pre>
+<h3>Expected result</h3>
+<p>hello prints after the first container has exited.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Ensure volume name is new and owned by this lab. Never remove a volume containing real data; read-only mounts help limit writes.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What persists after removing a container?</p>
+<p>What does :ro indicate on a mount?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 76: Docker Compose</h2><h3>Learning objectives</h3>
+<p>Use Compose to define and inspect a local service stack.</p>
+<h3>Concepts</h3>
+<p>Compose describes services, networks and volumes declaratively in YAML. It can build images, start services together and report logs, status or health. Explicit port mapping controls accessibility. Compose down removes the stack&#x27;s containers and default network; named volumes need separate deliberate removal.</p>
+<h3>Real-world example</h3>
+<p>A one-service application with a health check can be reproducibly started from its compose.yaml.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/container-app. 2. Review compose.yaml, validate with docker compose config. 3. Start with docker compose up --build -d. 4. Check ps, logs and local /health. 5. Run docker compose down from that same folder. If Docker unavailable, run app locally and interpret YAML.</li></ol>
+<pre><code>docker compose config
+docker compose up --build -d
+docker compose ps
+curl http://127.0.0.1:8114/health
+docker compose logs --tail 10
+docker compose down</code></pre>
+<h3>Expected result</h3>
+<p>Healthy app and status ok; stack stopped.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Compose plugin may be missing or port occupied. Review config before starting. Do not use down -v on a stack with valuable volumes.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/compose/gettingstarted/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does compose config do?</p>
+<p>Why avoid indiscriminate down -v?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 77: Docker review and Project 2 start</h2><h3>Learning objectives</h3>
+<p>Prepare the containerized portfolio application and test it.</p>
+<h3>Concepts</h3>
+<p>A portfolio container should be reproducible, secure by default and testable. A health endpoint lets a checker determine service availability. A local unit test should exercise response logic without a network. Build tests and runtime smoke tests cover different risks.</p>
+<h3>Real-world example</h3>
+<p>The provided app returns health and a simple portfolio message without credentials or external services.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In projects/container-app run python3 -m unittest -v. 2. Run app locally, verify /health, then stop; optional Docker run/Compose from Days 74–76. 3. Record image/version, test output and cleanup. 4. Review the Week 11 assessment. Week 13 adds GitHub Actions.</li></ol>
+<pre><code>python3 -m unittest -v
+python3 app.py
+# terminal B: curl http://127.0.0.1:8080/health</code></pre>
+<h3>Expected result</h3>
+<p>Unit tests pass; health JSON status ok. Stop local process after checking.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If the port is busy set PORT to another local port. Do not commit runtime credentials or generated files.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a health endpoint support?</p>
+<p>Why run both unit and smoke tests?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 71: What does a container typically share with its host?<ol type='A'><li>The entire root filesystem by default</li><li>Kernel</li><li>Every user&#x27;s password</li></ol></li><li>Day 71: What is an image?<ol type='A'><li>Template used to create containers</li><li>A live VM always</li><li>A network rule</li></ol></li><li>Day 72: What does docker info inspect?<ol type='A'><li>The running engine and environment</li><li>AWS billing</li><li>DNS hosted zones</li></ol></li><li>Day 72: Why use --rm for a disposable container?<ol type='A'><li>Delete all images</li><li>Open every port</li><li>Remove the stopped container after exit</li></ol></li><li>Day 73: What does a digest identify?<ol type='A'><li>A changing tag only</li><li>A security group</li><li>Specific image content</li></ol></li><li>Day 73: Why bind 127.0.0.1 on host?<ol type='A'><li>Skip authentication</li><li>Limit exposure to local access</li><li>Enable global internet access</li></ol></li><li>Day 74: Which instruction copies project files?<ol type='A'><li>USER</li><li>COPY</li><li>EXPOSE alone</li></ol></li><li>Day 74: Why use a non-root runtime user?<ol type='A'><li>Limit privileges if compromised</li><li>Guarantee zero charges</li><li>Avoid testing</li></ol></li><li>Day 75: What persists after removing a container?<ol type='A'><li>Named volume data</li><li>Every container process</li><li>All temporary ports</li></ol></li><li>Day 75: What does :ro indicate on a mount?<ol type='A'><li>Rotate credentials</li><li>Restart only</li><li>Read-only</li></ol></li><li>Day 76: What does compose config do?<ol type='A'><li>Delete AWS accounts</li><li>Run deployment automatically</li><li>Render and validate resolved configuration</li></ol></li><li>Day 76: Why avoid indiscriminate down -v?<ol type='A'><li>It always costs money</li><li>It can delete persistent volumes</li><li>It changes DNS only</li></ol></li><li>Day 77: What does a health endpoint support?<ol type='A'><li>Git merge conflicts</li><li>Service readiness/health checks</li><li>AWS root login</li></ol></li><li>Day 77: Why run both unit and smoke tests?<ol type='A'><li>They verify logic and running application behavior</li><li>They always create paid resources</li><li>They are the same test</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Kernel - Containers isolate processes while sharing a kernel.</li><li>Template used to create containers - Images provide the base filesystem and metadata.</li><li>The running engine and environment - It reports daemon/system details.</li><li>Remove the stopped container after exit - It cleans up that container&#x27;s writable layer.</li><li>Specific image content - Digests are content-addressed.</li><li>Limit exposure to local access - Loopback minimizes unintended network exposure.</li><li>COPY - COPY adds selected build-context files.</li><li>Limit privileges if compromised - Reduced privilege helps contain damage.</li><li>Named volume data - Volumes have independent lifecycle.</li><li>Read-only - Read-only prevents writes through the mount.</li><li>Render and validate resolved configuration - It helps inspect merged configuration.</li><li>It can delete persistent volumes - Volumes may contain durable data.</li><li>Service readiness/health checks - Health responses let systems test availability.</li><li>They verify logic and running application behavior - Different layers catch distinct failures.</li></ol></article></body></html>

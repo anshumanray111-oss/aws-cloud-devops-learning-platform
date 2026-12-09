@@ -1,0 +1,177 @@
+[
+ [
+  43,
+  "Explain managed relational databases, tables and transactions.",
+  "RDS manages much of the database infrastructure, backups and maintenance while customers still design schemas, access and queries. Relational tables have rows and columns; primary keys identify rows, foreign keys relate tables. A transaction groups changes into a unit.",
+  "An order record references a customer ID. The database can join customers and orders without copying names into every order.",
+  "1. Create a fresh folder. 2. Save and execute the Python SQLite demonstration below. 3. Change the order amount and rerun. 4. Explain which work is handled by a managed database service.",
+  "import sqlite3\nwith sqlite3.connect(':memory:') as db:\n    db.execute('create table users(id integer primary key, name text)')\n    db.execute('create table orders(user_id integer, amount integer)')\n    db.execute('insert into users values(1,?)',('Asha',))\n    db.execute('insert into orders values(1,250)')\n    print(db.execute('select name,amount from users join orders on users.id=orders.user_id').fetchall())",
+  "[('Asha', 250)]. This is local relational practice, not RDS.",
+  "SQL placeholders protect data values from injection. Review instance, storage, backup and connectivity costs before any live RDS exercise.",
+  "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+  [
+   "What does a primary key do?",
+   "Identifies a row uniquely",
+   "Authorizes IAM access",
+   "Reserves an IP",
+   "Keys distinguish records."
+  ],
+  [
+   "Who designs the application schema on RDS?",
+   "The customer",
+   "Only AWS",
+   "The DNS resolver",
+   "Managed infrastructure does not design your data model."
+  ]
+ ],
+ [
+  44,
+  "Test database connectivity locally and plan a safe RDS lifecycle.",
+  "Database clients connect to an endpoint and port with an authenticated identity. Security group rules should permit the app source rather than the entire internet. RDS instances, storage and retained snapshots may accrue charges.",
+  "A database error can result from wrong endpoint, blocked port, or invalid credentials. A timeout and authentication error are different.",
+  "Free route: 1. In a fresh folder create a SQLite file with Python. 2. Reopen it and verify a query. 3. Write an RDS connection worksheet with fictional endpoint, port 5432 and app security group. Optional live: in RDS console review all pricing and eligibility, choose minimal eligible configuration, private accessibility and a unique tag; connect only from an approved private client. Delete the lab DB after verification, choose retained/final snapshot only if justified and priced, inspect backups/snapshots/security group and billing.",
+  "import sqlite3\nwith sqlite3.connect('demo.db') as c:\n    c.execute('create table if not exists sample(value text)')\n    c.execute('delete from sample')\n    c.execute('insert into sample values(?)',('ok',))\nwith sqlite3.connect('demo.db') as c:\n    print(c.execute('select value from sample').fetchall())",
+  "[('ok',)]; database persists in demo.db. Delete only this sample file when no longer needed.",
+  "Never expose RDS publicly or commit passwords. If private connectivity is impractical, keep the local exercise.",
+  "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html",
+  [
+   "Why use a private database?",
+   "Limit direct internet exposure",
+   "Remove all authentication",
+   "Avoid every charge",
+   "Restricting network access reduces attack surface."
+  ],
+  [
+   "What may survive instance deletion?",
+   "Retained snapshots/backups",
+   "Only login history",
+   "All charges necessarily stop",
+   "Retained backups can continue billing."
+  ]
+ ],
+ [
+  45,
+  "Explain event-driven Lambda invocation and responsibilities.",
+  "Lambda runs handler code in response to an invocation; events are inputs and the handler returns output or performs effects. AWS manages runtime infrastructure, while the customer manages code, dependencies, IAM, timeouts and error handling. Invocation duration, requests, logs and related services can cost money.",
+  "An uploaded-object event can invoke code that records its key. Duplicate events are possible in event-driven systems, so design idempotent processing.",
+  "1. Write lambda_function.py locally using the handler below. 2. Import and call it with a sample event. 3. Test an empty event. 4. Explain why the local call does not validate AWS permissions.",
+  "def handler(event, context):\n    return {'message':'Hello, '+event.get('name','learner')}\n\nprint(handler({'name':'DevOps'},None))\nprint(handler({},None))",
+  "Hello, DevOps and Hello, learner in dictionaries.",
+  "A missing field should have a controlled default or explicit validation. No function is deployed today.",
+  "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+  [
+   "What is a handler?",
+   "The function entry point receiving an event",
+   "A VPC CIDR",
+   "A storage bucket",
+   "The runtime invokes the named handler."
+  ],
+  [
+   "Why design for duplicate events?",
+   "Retries or event delivery may repeat work",
+   "DNS always deletes code",
+   "IAM denies all invocations",
+   "Idempotency makes repeat processing safe."
+  ]
+ ],
+ [
+  46,
+  "Test a Lambda handler and identify error paths.",
+  "A handler should validate inputs, return clear results and avoid logging secrets. Testing with a fixture is fast and repeatable. AWS executions require a runtime, matching handler name and permission policy.",
+  "A tally function expects a list of numeric measurements and rejects other types.",
+  "1. Save the handler below; test valid and invalid events locally. Optional live: check current pricing and eligibility, create a uniquely tagged function with a supported Python runtime and least-privilege execution role, paste the handler, configure entry point and test event. Verify output. Delete lab function and any lab log group/role after reviewing ownership, then recheck billing.",
+  "def handler(event, context):\n    values=event.get('values',[])\n    if not isinstance(values,list) or not all(isinstance(v,(int,float)) for v in values):\n        raise ValueError('Expected numeric list')\n    return {'count':len(values),'total':sum(values)}\n\nif __name__=='__main__':\n    print(handler({'values':[3,4]},None))",
+  "{'count': 2, 'total': 7}; invalid input raises ValueError.",
+  "Check handler name module.function and event format if invocation fails. Avoid a broad role for convenience.",
+  "https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html",
+  [
+   "What should a handler do with invalid input?",
+   "Validate and fail clearly",
+   "Expose credentials",
+   "Retry forever",
+   "Clear validation prevents obscure failures."
+  ],
+  [
+   "Why inspect log groups after deleting a function?",
+   "They may remain and incur retention costs",
+   "They always vanish with code",
+   "They control DNS",
+   "Logs can have separate lifecycle."
+  ]
+ ],
+ [
+  47,
+  "Parse S3 notification events and prevent recursive triggers.",
+  "S3 object events may deliver one or more Records. Keys in notification payloads can be URL encoded. A function triggered by writes should avoid writing to its own input prefix; repeated delivery calls for idempotency.",
+  "Incoming objects under input/ generate an event; function records only their keys and writes output elsewhere.",
+  "1. Save the local sample parser as events.py. 2. Run it, then add another record. 3. Draw S3 input prefix -> Lambda -> output prefix and permission arrows. 4. Explain how to filter events and prevent recursion.",
+  "from urllib.parse import unquote_plus\nevent={'Records':[{'s3':{'object':{'key':'input/hello+world.txt'}}}]}\nfor record in event['Records']:\n    key=unquote_plus(record['s3']['object']['key'])\n    if key.startswith('input/'):\n        print(key)",
+  "input/hello world.txt; second record can be processed independently.",
+  "Actual event shapes can differ; validate presence of Records and keys. Do not subscribe a live trigger for the zero-spend lab; if later deployed, remove event notifications before deleting function and bucket.",
+  "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+  [
+   "Why filter event prefixes?",
+   "Prevent processing unintended objects and recursion",
+   "Increase SSH ports",
+   "Disable S3 permissions",
+   "Filters narrow triggering events."
+  ],
+  [
+   "Why decode notification keys?",
+   "Object keys may be URL encoded",
+   "They are always binary passwords",
+   "They are IP addresses",
+   "Decoding recovers the original object key."
+  ]
+ ],
+ [
+  48,
+  "Distinguish metrics, dimensions, thresholds and alarm states.",
+  "A metric is numeric data over time. Dimensions identify a resource or category. An alarm evaluates a metric against a threshold across configured periods; it may be OK, ALARM or insufficient data. Monitoring and notifications can incur costs.",
+  "A CPU alarm with threshold 80% and two consecutive 1-minute breaches ignores an isolated spike.",
+  "1. Run a simple local alarm evaluator. 2. Change the sequence to one isolated high sample. 3. Draw a CloudWatch metric and alarm flow. 4. Record metric name, dimension, period, statistic and threshold.",
+  "values=[45,82,87,40]\nprint('ALARM' if any(a>80 and b>80 for a,b in zip(values,values[1:])) else 'OK')",
+  "ALARM for 82/87; isolated high sample yields OK. This simplified model is illustrative.",
+  "Real CloudWatch alarms include missing-data treatment and evaluation settings. Avoid creating unnecessary metrics/alarms/SNS subscriptions.",
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+  [
+   "What does a metric measure?",
+   "Numeric samples over time",
+   "A Git branch",
+   "A private key",
+   "Metrics quantify system behavior."
+  ],
+  [
+   "What helps avoid reacting to a single spike?",
+   "Multiple evaluation periods",
+   "Open SSH globally",
+   "Delete all logs",
+   "Repeated breaches can reduce noise."
+  ]
+ ],
+ [
+  49,
+  "Filter logs and relate application events to metrics.",
+  "Logs capture events and context; metrics summarize counts/latency. CloudWatch Logs organizes streams inside log groups and retention can limit stored history. CloudTrail records supported AWS account and API activities, useful for security investigation. Never log sensitive inputs.",
+  "A spike in failed requests can be investigated by filtering ERROR and comparing timestamps with a deployment.",
+  "1. Create a synthetic log in a unique practice folder. 2. Count errors and identify last failure. 3. Write a query plan for a log group and CloudTrail event lookup; specify retention and redaction.",
+  "lab=$(mktemp -d \"$HOME/log49.XXXXXX\")\ncd \"$lab\"\nprintf '%s\\n' '10:00 INFO ready' '10:02 ERROR timeout' '10:03 INFO retry' '10:04 ERROR denied' > app.log\ngrep ERROR app.log | wc -l\ngrep ERROR app.log | tail -n 1",
+  "2 and 10:04 ERROR denied. No live ingestion.",
+  "Time ranges and dimensions must match. Before live logging inspect ingest, retention and query charges; remove only lab log groups after review.",
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+  [
+   "What does CloudTrail help answer?",
+   "Who made supported AWS API calls and when",
+   "Which Python type is an int",
+   "Which HTML tag is bold",
+   "Audit events provide API activity evidence."
+  ],
+  [
+   "Why set log retention?",
+   "Manage storage and retention requirements",
+   "Grant every permission",
+   "Remove need for monitoring",
+   "Retention controls stored history."
+  ]
+ ]
+]

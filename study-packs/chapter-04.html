@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 4: Bash Scripting</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 4: Bash Scripting</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 13 - Bash scripting basics: variables, input, conditions</li><li>Day 14 - Bash scripting: loops, functions and Weeks 1-2 review project</li></ul></section><article><h2>Day 13: Bash scripting basics: variables, input, conditions</h2><h3>Objectives and concepts</h3>
+<p>A script is a repeatable sequence of commands. A variable can hold a string, and command substitution captures program output. A condition tests a value or file, then chooses a branch. &quot;$1&quot; reads the first positional argument. Quote variable expansions to preserve names containing spaces. An exit status is how a calling program learns success or failure.</p>
+<h3>Hands-on</h3>
+<pre><code>lab=$(mktemp -d &quot;$HOME/aws-day13.XXXXXX&quot;)
+cd &quot;$lab&quot;
+cat &gt; check-file.sh &lt;&lt;&#x27;SCRIPT&#x27;
+#!/usr/bin/env bash
+target=${1:-}
+if [ -z &quot;$target&quot; ]; then
+  echo &#x27;Usage: bash check-file.sh FILE&#x27;
+  exit 2
+fi
+if [ -f &quot;$target&quot; ]; then
+  printf &#x27;Found: %s\n&#x27; &quot;$target&quot;
+else
+  printf &#x27;Missing: %s\n&#x27; &quot;$target&quot;
+  exit 1
+fi
+SCRIPT
+printf &#x27;%s\n&#x27; &#x27;practice&#x27; &gt; &#x27;report test.txt&#x27;
+bash -n check-file.sh
+bash check-file.sh &#x27;report test.txt&#x27;
+echo $?
+bash check-file.sh absent.txt
+echo $?</code></pre>
+<p>Expected: Found with exit 0, then Missing with exit 1. bash -n validates syntax without running commands. No arguments should return usage and status 2.</p>
+<p><strong>Troubleshooting:</strong> If you see an unexpected EOF, inspect the closing SCRIPT delimiter (left aligned, on a line by itself). A shell test needs spaces around brackets. Use bash -n before running revised scripts. Never insert access keys into scripts.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html" target="_blank" rel="noopener noreferrer">GNU Bash conditional constructs</a>.</p></article><article><h2>Day 14: Bash scripting: loops, functions and Weeks 1-2 review project</h2><h3>Objectives and concepts</h3>
+<p>A loop repeats a command across items. A function groups related commands. A scheduled job can run a script at a specific time. Cron has five time fields followed by its command: minute, hour, day of month, month and day of week. WSL may not be running continuously, so a scheduled task cannot be assumed to run. Practice by manually invoking a script before considering a schedule.</p>
+<h3>Mini-project: system report and backup</h3>
+<pre><code>lab=$(mktemp -d &quot;$HOME/aws-day14.XXXXXX&quot;)
+cd &quot;$lab&quot;
+cat &gt; report.sh &lt;&lt;&#x27;SCRIPT&#x27;
+#!/usr/bin/env bash
+set -eu
+section() { printf &#x27;\n[%s]\n&#x27; &quot;$1&quot;; }
+{
+  section &#x27;System&#x27;
+  uname -s
+  section &#x27;Memory&#x27;
+  free -h
+  section &#x27;Disk&#x27;
+  df -h &quot;$HOME&quot;
+} &gt; system-report.txt
+mkdir -p backups
+for file in system-report.txt; do
+  cp &quot;$file&quot; &quot;backups/$file&quot;
+done
+cmp system-report.txt backups/system-report.txt
+printf &#x27;Report and backup verified\n&#x27;
+SCRIPT
+bash -n report.sh
+bash report.sh
+cat system-report.txt
+ls -l backups</code></pre>
+<p>Expected: the script prints successful verification and produces matching report and backup files. Their numbers vary by machine. Run it twice inside the unique folder and observe how the report is replaced while the backup matches. Think about how dated backups would retain earlier versions.</p>
+<p>A possible schedule for a report each day at 09:00 is <code>0 9 * * * /absolute/path/to/report.sh</code>, but this sample script depends on the current working directory. To schedule it safely in future, modify it to select an explicit directory and log output, and verify the scheduler is available. Do not install a scheduled job during this exercise.</p>
+<p><strong>Troubleshooting:</strong> If free or df fails, record which command failed. If cmp fails, check copy paths. Ensure a script with set -e can fail clearly before accepting its evidence.</p>
+<p><strong>Week 2 revision:</strong> Explain a 640 mode, inspect your user and a process, describe apt simulation, and demonstrate the report and backup. Take the weekly assessment in the app. Keep only safe practice evidence.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html" target="_blank" rel="noopener noreferrer">GNU Bash shell functions</a>.</p></article><article><h2>Practice assessment</h2><ol><li>Day 13: What does bash -n script.sh do?<ol type='A'><li>Checks syntax without running commands</li><li>Runs in background</li><li>Adds sudo</li></ol></li><li>Day 13: Why quote &quot;$target&quot;?<ol type='A'><li>It prevents word splitting of a path containing spaces</li><li>It always hides the contents</li><li>It runs the target</li></ol></li><li>Day 14: What does cmp returning 0 prove about two reports?<ol type='A'><li>Their content is identical</li><li>They will never change</li><li>They have the same name</li></ol></li><li>Day 14: Why test a script manually before scheduling it?<ol type='A'><li>To verify behavior and dependencies</li><li>To turn off logs</li><li>To avoid needing a path</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Checks syntax without running commands - Bash can parse syntax without executing the script.</li><li>It prevents word splitting of a path containing spaces - Quoting preserves the expanded path as a single argument.</li><li>Their content is identical - cmp checks byte equality at that moment.</li><li>To verify behavior and dependencies - Manual verification catches failures before automating execution.</li></ol></article></body></html>

@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 7: Managed databases, Lambda and CloudWatch</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 7: Managed databases, Lambda and CloudWatch</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 43 - RDS concepts: managed databases</li><li>Day 44 - RDS lab (optional, paid-risk): launch and delete</li><li>Day 45 - Lambda concepts: serverless functions</li><li>Day 46 - Lambda lab: first function</li><li>Day 47 - Lambda triggers: S3 events</li><li>Day 48 - CloudWatch metrics and alarms</li><li>Day 49 - CloudWatch Logs and Week 7 review</li></ul></section><article><h2>Day 43: RDS concepts: managed databases</h2><h3>Learning objectives</h3>
+<p>Explain managed relational databases, tables and transactions.</p>
+<h3>Concepts</h3>
+<p>RDS manages much of the database infrastructure, backups and maintenance while customers still design schemas, access and queries. Relational tables have rows and columns; primary keys identify rows, foreign keys relate tables. A transaction groups changes into a unit.</p>
+<h3>Real-world example</h3>
+<p>An order record references a customer ID. The database can join customers and orders without copying names into every order.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a fresh folder. 2. Save and execute the Python SQLite demonstration below. 3. Change the order amount and rerun. 4. Explain which work is handled by a managed database service.</li></ol>
+<pre><code>import sqlite3
+with sqlite3.connect(&#x27;:memory:&#x27;) as db:
+    db.execute(&#x27;create table users(id integer primary key, name text)&#x27;)
+    db.execute(&#x27;create table orders(user_id integer, amount integer)&#x27;)
+    db.execute(&#x27;insert into users values(1,?)&#x27;,(&#x27;Asha&#x27;,))
+    db.execute(&#x27;insert into orders values(1,250)&#x27;)
+    print(db.execute(&#x27;select name,amount from users join orders on users.id=orders.user_id&#x27;).fetchall())</code></pre>
+<h3>Expected result</h3>
+<p>[(&#x27;Asha&#x27;, 250)]. This is local relational practice, not RDS.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>SQL placeholders protect data values from injection. Review instance, storage, backup and connectivity costs before any live RDS exercise.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a primary key do?</p>
+<p>Who designs the application schema on RDS?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 44: RDS lab (optional, paid-risk): launch and delete</h2><h3>Learning objectives</h3>
+<p>Test database connectivity locally and plan a safe RDS lifecycle.</p>
+<h3>Concepts</h3>
+<p>Database clients connect to an endpoint and port with an authenticated identity. Security group rules should permit the app source rather than the entire internet. RDS instances, storage and retained snapshots may accrue charges.</p>
+<h3>Real-world example</h3>
+<p>A database error can result from wrong endpoint, blocked port, or invalid credentials. A timeout and authentication error are different.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<p>Free route: 1. In a fresh folder create a SQLite file with Python. 2. Reopen it and verify a query. 3. Write an RDS connection worksheet with fictional endpoint, port 5432 and app security group. Optional live: in RDS console review all pricing and eligibility, choose minimal eligible configuration, private accessibility and a unique tag; connect only from an approved private client. Delete the lab DB after verification, choose retained/final snapshot only if justified and priced, inspect backups/snapshots/security group and billing.</p>
+<pre><code>import sqlite3
+with sqlite3.connect(&#x27;demo.db&#x27;) as c:
+    c.execute(&#x27;create table if not exists sample(value text)&#x27;)
+    c.execute(&#x27;delete from sample&#x27;)
+    c.execute(&#x27;insert into sample values(?)&#x27;,(&#x27;ok&#x27;,))
+with sqlite3.connect(&#x27;demo.db&#x27;) as c:
+    print(c.execute(&#x27;select value from sample&#x27;).fetchall())</code></pre>
+<h3>Expected result</h3>
+<p>[(&#x27;ok&#x27;,)]; database persists in demo.db. Delete only this sample file when no longer needed.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never expose RDS publicly or commit passwords. If private connectivity is impractical, keep the local exercise.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why use a private database?</p>
+<p>What may survive instance deletion?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 45: Lambda concepts: serverless functions</h2><h3>Learning objectives</h3>
+<p>Explain event-driven Lambda invocation and responsibilities.</p>
+<h3>Concepts</h3>
+<p>Lambda runs handler code in response to an invocation; events are inputs and the handler returns output or performs effects. AWS manages runtime infrastructure, while the customer manages code, dependencies, IAM, timeouts and error handling. Invocation duration, requests, logs and related services can cost money.</p>
+<h3>Real-world example</h3>
+<p>An uploaded-object event can invoke code that records its key. Duplicate events are possible in event-driven systems, so design idempotent processing.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write lambda_function.py locally using the handler below. 2. Import and call it with a sample event. 3. Test an empty event. 4. Explain why the local call does not validate AWS permissions.</li></ol>
+<pre><code>def handler(event, context):
+    return {&#x27;message&#x27;:&#x27;Hello, &#x27;+event.get(&#x27;name&#x27;,&#x27;learner&#x27;)}
+
+print(handler({&#x27;name&#x27;:&#x27;DevOps&#x27;},None))
+print(handler({},None))</code></pre>
+<h3>Expected result</h3>
+<p>Hello, DevOps and Hello, learner in dictionaries.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>A missing field should have a controlled default or explicit validation. No function is deployed today.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a handler?</p>
+<p>Why design for duplicate events?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 46: Lambda lab: first function</h2><h3>Learning objectives</h3>
+<p>Test a Lambda handler and identify error paths.</p>
+<h3>Concepts</h3>
+<p>A handler should validate inputs, return clear results and avoid logging secrets. Testing with a fixture is fast and repeatable. AWS executions require a runtime, matching handler name and permission policy.</p>
+<h3>Real-world example</h3>
+<p>A tally function expects a list of numeric measurements and rejects other types.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Save the handler below; test valid and invalid events locally. Optional live: check current pricing and eligibility, create a uniquely tagged function with a supported Python runtime and least-privilege execution role, paste the handler, configure entry point and test event. Verify output. Delete lab function and any lab log group/role after reviewing ownership, then recheck billing.</li></ol>
+<pre><code>def handler(event, context):
+    values=event.get(&#x27;values&#x27;,[])
+    if not isinstance(values,list) or not all(isinstance(v,(int,float)) for v in values):
+        raise ValueError(&#x27;Expected numeric list&#x27;)
+    return {&#x27;count&#x27;:len(values),&#x27;total&#x27;:sum(values)}
+
+if __name__==&#x27;__main__&#x27;:
+    print(handler({&#x27;values&#x27;:[3,4]},None))</code></pre>
+<h3>Expected result</h3>
+<p>{&#x27;count&#x27;: 2, &#x27;total&#x27;: 7}; invalid input raises ValueError.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Check handler name module.function and event format if invocation fails. Avoid a broad role for convenience.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a handler do with invalid input?</p>
+<p>Why inspect log groups after deleting a function?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 47: Lambda triggers: S3 events</h2><h3>Learning objectives</h3>
+<p>Parse S3 notification events and prevent recursive triggers.</p>
+<h3>Concepts</h3>
+<p>S3 object events may deliver one or more Records. Keys in notification payloads can be URL encoded. A function triggered by writes should avoid writing to its own input prefix; repeated delivery calls for idempotency.</p>
+<h3>Real-world example</h3>
+<p>Incoming objects under input/ generate an event; function records only their keys and writes output elsewhere.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Save the local sample parser as events.py. 2. Run it, then add another record. 3. Draw S3 input prefix -&gt; Lambda -&gt; output prefix and permission arrows. 4. Explain how to filter events and prevent recursion.</li></ol>
+<pre><code>from urllib.parse import unquote_plus
+event={&#x27;Records&#x27;:[{&#x27;s3&#x27;:{&#x27;object&#x27;:{&#x27;key&#x27;:&#x27;input/hello+world.txt&#x27;}}}]}
+for record in event[&#x27;Records&#x27;]:
+    key=unquote_plus(record[&#x27;s3&#x27;][&#x27;object&#x27;][&#x27;key&#x27;])
+    if key.startswith(&#x27;input/&#x27;):
+        print(key)</code></pre>
+<h3>Expected result</h3>
+<p>input/hello world.txt; second record can be processed independently.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Actual event shapes can differ; validate presence of Records and keys. Do not subscribe a live trigger for the zero-spend lab; if later deployed, remove event notifications before deleting function and bucket.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why filter event prefixes?</p>
+<p>Why decode notification keys?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 48: CloudWatch metrics and alarms</h2><h3>Learning objectives</h3>
+<p>Distinguish metrics, dimensions, thresholds and alarm states.</p>
+<h3>Concepts</h3>
+<p>A metric is numeric data over time. Dimensions identify a resource or category. An alarm evaluates a metric against a threshold across configured periods; it may be OK, ALARM or insufficient data. Monitoring and notifications can incur costs.</p>
+<h3>Real-world example</h3>
+<p>A CPU alarm with threshold 80% and two consecutive 1-minute breaches ignores an isolated spike.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run a simple local alarm evaluator. 2. Change the sequence to one isolated high sample. 3. Draw a CloudWatch metric and alarm flow. 4. Record metric name, dimension, period, statistic and threshold.</li></ol>
+<pre><code>values=[45,82,87,40]
+print(&#x27;ALARM&#x27; if any(a&gt;80 and b&gt;80 for a,b in zip(values,values[1:])) else &#x27;OK&#x27;)</code></pre>
+<h3>Expected result</h3>
+<p>ALARM for 82/87; isolated high sample yields OK. This simplified model is illustrative.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Real CloudWatch alarms include missing-data treatment and evaluation settings. Avoid creating unnecessary metrics/alarms/SNS subscriptions.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a metric measure?</p>
+<p>What helps avoid reacting to a single spike?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 49: CloudWatch Logs and Week 7 review</h2><h3>Learning objectives</h3>
+<p>Filter logs and relate application events to metrics.</p>
+<h3>Concepts</h3>
+<p>Logs capture events and context; metrics summarize counts/latency. CloudWatch Logs organizes streams inside log groups and retention can limit stored history. CloudTrail records supported AWS account and API activities, useful for security investigation. Never log sensitive inputs.</p>
+<h3>Real-world example</h3>
+<p>A spike in failed requests can be investigated by filtering ERROR and comparing timestamps with a deployment.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a synthetic log in a unique practice folder. 2. Count errors and identify last failure. 3. Write a query plan for a log group and CloudTrail event lookup; specify retention and redaction.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/log49.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;%s\n&#x27; &#x27;10:00 INFO ready&#x27; &#x27;10:02 ERROR timeout&#x27; &#x27;10:03 INFO retry&#x27; &#x27;10:04 ERROR denied&#x27; &gt; app.log
+grep ERROR app.log | wc -l
+grep ERROR app.log | tail -n 1</code></pre>
+<h3>Expected result</h3>
+<p>2 and 10:04 ERROR denied. No live ingestion.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Time ranges and dimensions must match. Before live logging inspect ingest, retention and query charges; remove only lab log groups after review.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does CloudTrail help answer?</p>
+<p>Why set log retention?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 43: What does a primary key do?<ol type='A'><li>Authorizes IAM access</li><li>Reserves an IP</li><li>Identifies a row uniquely</li></ol></li><li>Day 43: Who designs the application schema on RDS?<ol type='A'><li>The DNS resolver</li><li>The customer</li><li>Only AWS</li></ol></li><li>Day 44: Why use a private database?<ol type='A'><li>Avoid every charge</li><li>Limit direct internet exposure</li><li>Remove all authentication</li></ol></li><li>Day 44: What may survive instance deletion?<ol type='A'><li>Retained snapshots/backups</li><li>Only login history</li><li>All charges necessarily stop</li></ol></li><li>Day 45: What is a handler?<ol type='A'><li>The function entry point receiving an event</li><li>A VPC CIDR</li><li>A storage bucket</li></ol></li><li>Day 45: Why design for duplicate events?<ol type='A'><li>DNS always deletes code</li><li>IAM denies all invocations</li><li>Retries or event delivery may repeat work</li></ol></li><li>Day 46: What should a handler do with invalid input?<ol type='A'><li>Expose credentials</li><li>Retry forever</li><li>Validate and fail clearly</li></ol></li><li>Day 46: Why inspect log groups after deleting a function?<ol type='A'><li>They control DNS</li><li>They may remain and incur retention costs</li><li>They always vanish with code</li></ol></li><li>Day 47: Why filter event prefixes?<ol type='A'><li>Disable S3 permissions</li><li>Prevent processing unintended objects and recursion</li><li>Increase SSH ports</li></ol></li><li>Day 47: Why decode notification keys?<ol type='A'><li>Object keys may be URL encoded</li><li>They are always binary passwords</li><li>They are IP addresses</li></ol></li><li>Day 48: What does a metric measure?<ol type='A'><li>Numeric samples over time</li><li>A Git branch</li><li>A private key</li></ol></li><li>Day 48: What helps avoid reacting to a single spike?<ol type='A'><li>Open SSH globally</li><li>Delete all logs</li><li>Multiple evaluation periods</li></ol></li><li>Day 49: What does CloudTrail help answer?<ol type='A'><li>Which Python type is an int</li><li>Which HTML tag is bold</li><li>Who made supported AWS API calls and when</li></ol></li><li>Day 49: Why set log retention?<ol type='A'><li>Remove need for monitoring</li><li>Manage storage and retention requirements</li><li>Grant every permission</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Identifies a row uniquely - Keys distinguish records.</li><li>The customer - Managed infrastructure does not design your data model.</li><li>Limit direct internet exposure - Restricting network access reduces attack surface.</li><li>Retained snapshots/backups - Retained backups can continue billing.</li><li>The function entry point receiving an event - The runtime invokes the named handler.</li><li>Retries or event delivery may repeat work - Idempotency makes repeat processing safe.</li><li>Validate and fail clearly - Clear validation prevents obscure failures.</li><li>They may remain and incur retention costs - Logs can have separate lifecycle.</li><li>Prevent processing unintended objects and recursion - Filters narrow triggering events.</li><li>Object keys may be URL encoded - Decoding recovers the original object key.</li><li>Numeric samples over time - Metrics quantify system behavior.</li><li>Multiple evaluation periods - Repeated breaches can reduce noise.</li><li>Who made supported AWS API calls and when - Audit events provide API activity evidence.</li><li>Manage storage and retention requirements - Retention controls stored history.</li></ol></article></body></html>

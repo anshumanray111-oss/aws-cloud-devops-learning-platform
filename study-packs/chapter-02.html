@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 2: The Linux Shell, File System and File Management</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 2: The Linux Shell, File System and File Management</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 5 - The terminal and the shell</li><li>Day 6 - File system layout and navigation</li><li>Day 7 - Creating, copying, moving and deleting files and directories</li><li>Day 8 - Viewing and searching text, pipes and redirection</li></ul></section><article><h2>Day 5: The terminal and the shell</h2><h3>Learning objectives</h3>
+<ul><li>Distinguish the terminal window, shell and operating system.</li><li>Interpret command, options, arguments and exit status.</li><li>Use help and understand variables and quoting.</li></ul>
+<h3>Concepts and example</h3>
+<p>A terminal displays text and sends keystrokes. Bash is the shell that interprets a command and starts programs. Linux manages their execution. In <code>ls -l /tmp</code>, <code>ls</code> is the program, <code>-l</code> selects detailed output and <code>/tmp</code> is the directory argument. Options usually start with a hyphen. Arguments containing spaces need quotes so Bash treats the path as one argument.</p>
+<p>A variable stores a shell value. Environment variables are values inherited by child processes after export. A cloud engineer uses them for settings such as a deployment region. Never print or store real secrets in course notes.</p>
+<pre><code>echo &quot;$SHELL&quot;
+printf &#x27;%s\n&#x27; &quot;$HOME&quot;
+type cd
+ls --help | head -n 8
+help cd
+COURSE_REGION=example-region
+export COURSE_REGION
+printf &#x27;%s\n&#x27; &quot;$COURSE_REGION&quot;</code></pre>
+<p><code>type</code> distinguishes built-ins from external commands. <code>help</code> documents built-ins, while many external tools support <code>--help</code>. <code>head</code> limits the first eight lines. An exit status of 0 normally indicates successful execution. Inspect it immediately after a command using <code>echo $?</code>.</p>
+<h3>Practical lab</h3>
+<p>Run the commands above. Then try <code>ls /path-that-does-not-exist</code> and immediately run <code>echo $?</code>. Expect a &quot;No such file or directory&quot; message and a nonzero status. Run <code>pwd</code> and then <code>echo $?</code>, expecting 0.</p>
+<p>Compare <code>printf &#x27;%s\n&#x27; &quot;$HOME&quot;</code> with <code>printf &#x27;%s\n&#x27; &#x27;$HOME&#x27;</code>. Double quotes expand the value, single quotes preserve the literal text.</p>
+<p><strong>Troubleshooting:</strong> If Bash reports &quot;command not found&quot;, confirm spelling and <code>type command</code>. If your prompt starts with PS, open Ubuntu first. Do not use sudo to fix a missing command blindly.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener noreferrer">GNU Bash manual</a> (shell operation and quoting).</p>
+<p><strong>Revision:</strong> Explain shell vs terminal, why quotes matter and what an exit status tells an automation script.</p></article><article><h2>Day 6: File system layout and navigation</h2><h3>Learning objectives</h3>
+<ul><li>Explain root, home and common Linux directories.</li><li>Navigate using absolute and relative paths.</li><li>Identify hidden files and distinguish WSL&#x27;s Linux home from Windows drives.</li></ul>
+<h3>Concepts and example</h3>
+<p>Linux organizes files as a tree rooted at <code>/</code>. Your home directory is usually under <code>/home</code>. <code>/etc</code> holds configuration, <code>/var/log</code> commonly holds logs, and <code>/tmp</code> is for temporary data. Use <code>~</code> for your home. In WSL the Windows C drive is often mounted at <code>/mnt/c</code>. For Linux tool practice use your Linux home to avoid mixing Windows and Linux file permissions.</p>
+<p>An absolute path begins with / and uniquely describes a location. A relative path starts from your current working directory. <code>.</code> means current directory, <code>..</code> means parent. Hidden filenames begin with a dot. <code>ls -a</code> includes them.</p>
+<h3>Practical lab</h3>
+<p>Create a unique private practice directory and display its path. A fresh directory avoids accidentally overwriting earlier study files.</p>
+<pre><code>cd &quot;$HOME&quot;
+lab=$(mktemp -d &quot;$HOME/aws-day06.XXXXXX&quot;)
+mkdir &quot;$lab/notes&quot; &quot;$lab/labs&quot;
+touch &quot;$lab/.practice&quot;
+cd &quot;$lab&quot;
+pwd
+ls -a
+cd notes
+pwd
+cd ..
+cd labs
+pwd</code></pre>
+<p>Expected: three paths under your unique <code>aws-day06</code> directory, with <code>.practice</code>, <code>notes</code>, and <code>labs</code> visible in the listing. Write down the path shown by <code>pwd</code> so you can return later.</p>
+<p><strong>Troubleshooting:</strong> A space in a path requires quotes. If a relative path fails, run <code>pwd</code> and <code>ls -a</code> first. If you cannot create a directory in a system location, return home rather than escalating privileges.</p>
+<p><strong>Cleanup:</strong> Keep the folder as evidence or remove only the empty practice directories and known marker after confirming <code>pwd</code>. No AWS resources are created.</p>
+<p><strong>Resource:</strong> <a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" rel="noopener noreferrer">Ubuntu command-line tutorial</a>.</p>
+<p><strong>Revision:</strong> Explain why <code>cd /etc</code> works from anywhere and <code>cd notes</code> depends on the current location.</p></article><article><h2>Day 7: Creating, copying, moving and deleting files and directories</h2><h3>Learning objectives</h3>
+<ul><li>Create empty directories and files, copy a file and rename it.</li><li>Understand source and destination order.</li><li>Remove only known practice files and verify results.</li></ul>
+<h3>Concepts and example</h3>
+<p>Cloud engineers organize deployment configuration, reports and application files. <code>mkdir</code> makes a directory, <code>touch</code> creates an empty file (or updates an existing timestamp), <code>cp</code> copies, and <code>mv</code> moves or renames. Copying a configuration before editing preserves the original. The shell does not provide a universal recycle bin for <code>rm</code>. Confirm the target with <code>ls</code>; do not use recursive forced deletion for this activity.</p>
+<h3>Practical lab</h3>
+<pre><code>cd &quot;$HOME&quot;
+lab=$(mktemp -d &quot;$HOME/aws-day07.XXXXXX&quot;)
+cd &quot;$lab&quot;
+mkdir notes backups
+printf &#x27;%s\n&#x27; &#x27;Linux practice report&#x27; &gt; notes/report.txt
+cp -i notes/report.txt backups/report-copy.txt
+mv -i notes/report.txt notes/today.txt
+ls -l notes backups
+cmp notes/today.txt backups/report-copy.txt
+echo $?
+touch scratch.txt
+ls -l scratch.txt
+rm -i scratch.txt
+ls -a</code></pre>
+<p>Expected: <code>notes/today.txt</code> and <code>backups/report-copy.txt</code> contain identical text; <code>cmp</code> exits 0. When asked to delete scratch.txt, inspect the name and answer yes. The listing no longer shows that file. Keep the two reports as evidence.</p>
+<p><strong>Troubleshooting:</strong> If a destination exists, answer no to the overwrite prompt and inspect the file. If <code>cmp</code> returns 1, compare contents. <code>rmdir</code> removes only an empty directory.</p>
+<h3>Week 1 revision</h3>
+<p>Draw a cloud service example and label provider vs customer responsibilities. In Ubuntu, show the current directory, create a working folder, make a copy of a report and explain how you verified equality. If Ubuntu is unavailable, review the steps on paper and complete verification after setup. Take the Week 1 assessment in the app.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/coreutils/manual/html_node/" target="_blank" rel="noopener noreferrer">GNU coreutils manual</a>.</p></article><article><h2>Day 8: Viewing and searching text, pipes and redirection</h2><h3>Learning objectives</h3>
+<ul><li>View selected parts of a text file with cat, less, head and tail.</li><li>Filter content with grep and locate files using find.</li><li>Explain pipes, overwrite redirection and append redirection.</li></ul>
+<h3>Concepts and example</h3>
+<p>A service log may contain thousands of entries. <code>tail</code> shows recent lines, <code>head</code> shows the beginning, <code>grep</code> selects text matching a pattern and <code>find</code> searches paths. A pipe sends standard output of one process into the next. <code>&gt;</code> overwrites a file, <code>&gt;&gt;</code> appends to it. They are shell syntax, so take special care not to redirect into the input file.</p>
+<h3>Practical lab</h3>
+<pre><code>lab=$(mktemp -d &quot;$HOME/aws-day08.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;%s\n&#x27; &#x27;INFO started&#x27; &#x27;ERROR timeout&#x27; &#x27;INFO retry&#x27; &#x27;ERROR denied&#x27; &gt; app.log
+cat app.log
+head -n 1 app.log
+tail -n 2 app.log
+grep -n ERROR app.log
+grep ERROR app.log | wc -l
+find . -type f -name &#x27;*.log&#x27;
+grep ERROR app.log &gt; errors.txt
+printf &#x27;%s\n&#x27; &#x27;Review complete&#x27; &gt;&gt; errors.txt
+cat errors.txt</code></pre>
+<p>Expected: the error count is 2, find shows ./app.log, and errors.txt contains two errors followed by Review complete. For an interactive reader run <code>less app.log</code>, press q to quit.</p>
+<p><strong>Troubleshooting:</strong> grep exit status 1 means no match, while status 2 indicates an error. Quote wildcard arguments to find so Bash does not expand them first. A redirected output file must be different from the input. Retain your local evidence; no cloud resources were used.</p>
+<p><strong>Resource:</strong> <a href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener noreferrer">GNU grep manual</a>.</p></article><article><h2>Practice assessment</h2><ol><li>Day 5: In ls -l /tmp, what is /tmp?<ol type='A'><li>An option</li><li>An argument</li><li>The terminal</li></ol></li><li>Day 5: Which quotes expand $HOME?<ol type='A'><li>Single quotes</li><li>Double quotes</li><li>Neither</li></ol></li><li>Day 6: Which path is absolute?<ol type='A'><li>notes/report.txt</li><li>../notes</li><li>/home/user/notes</li></ol></li><li>Day 6: Which command lists hidden entries?<ol type='A'><li>ls -a</li><li>cd -</li><li>touch</li></ol></li><li>Day 7: How can you check two files contain identical bytes?<ol type='A'><li>cmp first second</li><li>touch first</li><li>rm second</li></ol></li><li>Day 7: What is the safer approach before rm?<ol type='A'><li>Use rm -rf everywhere</li><li>Check the exact target and use rm -i</li><li>Always use sudo</li></ol></li><li>Day 8: What does &gt;&gt; do?<ol type='A'><li>Appends output</li><li>Overwrites input</li><li>Creates a pipe</li></ol></li><li>Day 8: What does grep ERROR app.log | wc -l report?<ol type='A'><li>The number of matching lines</li><li>The size of the log in bytes</li><li>Every system error</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>An argument - The directory is the argument; -l is the option.</li><li>Double quotes - Double quotes preserve spaces while permitting variable expansion.</li><li>/home/user/notes - An absolute Linux path begins with /.</li><li>ls -a - The -a option includes entries beginning with a dot.</li><li>cmp first second - cmp returns 0 for identical content.</li><li>Check the exact target and use rm -i - Inspect the target and use an interactive prompt for the practice file.</li><li>Appends output - Append redirection adds output to the end of a file.</li><li>The number of matching lines - grep emits matching lines and wc -l counts them.</li></ol></article></body></html>

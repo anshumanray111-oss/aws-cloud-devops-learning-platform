@@ -1,0 +1,177 @@
+[
+ [
+  106,
+  "Prepare AWS service and architecture interview answers.",
+  "Use a definition, use case, constraint and verification example. AWS interviews often test distinctions: EC2 vs Lambda, S3 vs EBS, SG vs NACL, IAM roles vs users, and cost safeguards. Explain tradeoffs and your practical experience clearly.",
+  "Question: how would you host a static website securely? Explain S3 object origin, CloudFront delivery, least privilege and cost/cleanup.",
+  "1. Write 60-second answers for EC2, S3, VPC, IAM and CloudWatch. 2. For each give one example from your actual coursework and one tradeoff. 3. Record yourself explaining private access and budget alerts. 4. Take daily quiz.",
+  "",
+  "Five concise answers with correct service purpose and evidence.",
+  "If asked about production, state your training experience accurately. Avoid claiming credentials or professional responsibilities you do not have.",
+  "https://aws.amazon.com/certification/",
+  [
+   "Which AWS service stores files as objects?",
+   "S3",
+   "EBS",
+   "IAM",
+   "S3 is object storage."
+  ],
+  [
+   "Who manages IAM permission choices?",
+   "The customer",
+   "Only AWS",
+   "The network router",
+   "Customer policy choices follow shared responsibility."
+  ]
+ ],
+ [
+  107,
+  "Explain Linux operations and networking troubleshooting verbally.",
+  "Entry-level operations interviews often ask about permissions, processes, disk and networking. Explain command purpose, expected output and next step. An incident answer should gather evidence before changes.",
+  "An app is unreachable. Check listener with ss, hostname with getent, request with curl and then relevant filter/route/logs.",
+  "1. Explain chmod 640, ps, df, grep, IP CIDR, DNS, TCP and HTTP in your own words. 2. Rehearse a local 404 versus connection refused. 3. Record a 90-second incident answer and verify the commands used.",
+  "ss -ltn\nip route\ngetent hosts localhost",
+  "Clear command interpretations and distinct troubleshooting layers.",
+  "If you do not know a command, explain how you would consult docs and test safely rather than guess.",
+  "https://ubuntu.com/tutorials/command-line-for-beginners",
+  [
+   "What does chmod 640 allow group members?",
+   "Read",
+   "Write and execute",
+   "No access",
+   "4 means read for group."
+  ],
+  [
+   "What does a 404 typically indicate?",
+   "Resource missing on reachable HTTP server",
+   "DNS always failed",
+   "CPU necessarily overloaded",
+   "The HTTP response reached the client."
+  ]
+ ],
+ [
+  108,
+  "Prepare Python, Git, Docker, Terraform and CI/CD interview answers.",
+  "For each tool explain its purpose, an example, one failure mode and safe correction. Python automates logic; Git records versions; Docker packages compatible runtimes; Terraform plans infrastructure; CI validates changes and delivery. Discuss state, secrets, rollback and tests.",
+  "If a Terraform plan shows an unexpected delete, stop and inspect configuration/state and identity before applying.",
+  "1. Draft five tool comparisons: Python function vs script, commit vs push, image vs container, plan vs apply, CI vs deployment. 2. Rehearse merge conflict and failed test recovery. 3. Give a precise answer about OIDC and Terraform state. 4. Review actual project evidence.",
+  "",
+  "Five interview-ready explanations and one scenario response.",
+  "Use evidence from local work if live AWS deployment was optional. Never reveal secret values in demonstrations.",
+  "https://developer.hashicorp.com/terraform/language",
+  [
+   "What is the difference between image and container?",
+   "Image is template; container is an instance",
+   "They are unrelated AWS accounts",
+   "Image means a running process only",
+   "An image provides the source for container creation."
+  ],
+  [
+   "What should you do with an unexpected destructive plan?",
+   "Stop and review the change before apply",
+   "Apply blindly",
+   "Delete state first",
+   "Plan review prevents unintended infrastructure changes."
+  ]
+ ],
+ [
+  109,
+  "Present projects using a structured problem-action-result narrative.",
+  "Interviewers need to understand your contribution, design choices, verification and limitations. A project explanation can follow situation, task, actions and results. Describe specific evidence and next improvement; use measured numbers only when recorded.",
+  "For the local capstone, describe the goal, service, unit tests, local health check, IaC design and cleanup. Mention optional AWS deployment only if actually completed.",
+  "1. Pick three delivered projects. 2. Write a 90-second story for each with problem, action, evidence, challenge and lesson. 3. Record audio or rehearse with a friend. 4. Prepare one diagram or README per project.",
+  "",
+  "Three project narratives grounded in actual practice evidence.",
+  "Avoid describing hypothetical results as measured. If tooling was unavailable, discuss design and how you would verify.",
+  "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+  [
+   "What makes a project story credible?",
+   "Specific actual actions and evidence",
+   "Invented metrics",
+   "Unrelated certificates",
+   "Concrete evidence supports claims."
+  ],
+  [
+   "How should you explain a failed test?",
+   "Describe cause, correction and verification",
+   "Hide it",
+   "Invent a success log",
+   "Explaining diagnosis shows practical understanding."
+  ]
+ ],
+ [
+  110,
+  "Build a truthful entry-level cloud/DevOps resume.",
+  "A resume should match role requirements with verified skills and projects. Use action verbs, scope and observable result. Separate employment experience, education, training and personal projects. Quantify only measured outcomes; avoid ATS keyword lists that you cannot explain.",
+  "Example: Built a local Python HTTP service with unit tests and container configuration; verified health endpoint and documented a rollback procedure. Adapt only if performed.",
+  "1. Select one junior job description. 2. Map requirements to actual evidence and gaps. 3. Draft a summary, skills and three project bullets. 4. Remove secrets, private identifiers and unsupported claims. 5. Keep a plain-text-friendly version.",
+  "",
+  "A one-page draft with truthful project bullets and targeted keywords.",
+  "Do not claim certification, production deployments or proficiency you have not attained. Revise bullets after completing exercises.",
+  "https://aws.amazon.com/careers/",
+  [
+   "What belongs in a project bullet?",
+   "Action, scope and verified outcome",
+   "Unverified years of experience",
+   "Every unrelated tool",
+   "Specific facts help a reviewer assess skills."
+  ],
+  [
+   "When should you quantify a result?",
+   "When you measured it",
+   "Always invent a percentage",
+   "Never show evidence",
+   "Measurement supports truthful claims."
+  ]
+ ],
+ [
+  111,
+  "Prepare a clean GitHub portfolio and professional profile.",
+  "A portfolio repository should have meaningful names, source, README, architecture, tests and evidence. Remove local environments, state, credentials and private logs. A profile can summarize learning goals and link repositories after review. Publishing is optional and must be authorized by you.",
+  "A README with local run commands and honest validation status makes a beginner project reproducible.",
+  "1. Review three project folders and their ignore rules. 2. Create a checklist of public-safe files and exclude state/keys. 3. Draft repository descriptions and a LinkedIn headline reflecting beginner cloud/DevOps learning. 4. Optional create public repositories and push only reviewed files from your own account.",
+  "git status --short\ngit diff --cached --stat",
+  "Safe repository checklist and prepared profile text. No publication required.",
+  "If a secret entered history, stop publication and rotate/revoke through authorized account procedures; deleting only the latest file is insufficient.",
+  "https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github",
+  [
+   "What should never be uploaded?",
+   "Credentials and sensitive state",
+   "Safe source code",
+   "A sanitized README",
+   "Secret data does not belong in a public repository."
+  ],
+  [
+   "What should your profile claim?",
+   "Skills and projects you can explain and verify",
+   "Unverified production experience",
+   "Every technology in a job posting",
+   "Accurate claims build trust."
+  ]
+ ],
+ [
+  112,
+  "Complete final review, mock interview and next learning plan.",
+  "Interview readiness combines fundamentals, troubleshooting, explanation and reproducibility. Review questions you missed, practice under time limits and track gaps. Build a weekly application plan with realistic roles and continued learning; certification is optional and exams may cost money.",
+  "A mock interview asks one Linux, one network, one AWS and one DevOps scenario, followed by a project walkthrough.",
+  "1. Take Week 16 assessment and review incorrect answers. 2. Rehearse four technical scenarios and a capstone presentation. 3. Audit all day records and explicitly mark only completed work. 4. Export progress backup. 5. List three target roles, five skill gaps and a four-week practice plan.",
+  "",
+  "A truthful study record, exported backup, mock interview score and next-step plan.",
+  "A 112-day roadmap builds foundations; it does not guarantee a job. Continue practice where evidence is weak. No paid certification needed.",
+  "https://aws.amazon.com/training/",
+  [
+   "What should determine a learner's completion status?",
+   "Their explicit verified study activity",
+   "Opening a page automatically",
+   "A generated outline",
+   "The learner decides when requirements are met."
+  ],
+  [
+   "What should you do with missed interview topics?",
+   "Record gaps and schedule focused practice",
+   "Hide them",
+   "Mark all topics mastered",
+   "Deliberate review improves readiness."
+  ]
+ ]
+]

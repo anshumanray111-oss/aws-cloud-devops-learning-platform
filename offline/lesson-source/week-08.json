@@ -1,0 +1,177 @@
+[
+ [
+  50,
+  "Review cloud security controls and audit evidence.",
+  "Shared responsibility means protection differs by service. Apply limited identity permissions, MFA, network boundaries, encryption, patching and logging. CloudTrail event history can support review of changes. Secrets Manager is a managed option with pricing considerations.",
+  "A production bucket should be private, access reviewed and activity investigated when an unexpected policy change appears.",
+  "1. Build a fictitious threat table: stolen key, public bucket, unpatched VM, deleted backup. 2. Match preventive, detective and corrective controls. 3. Draft a CloudTrail event review using actor, action, timestamp, Region and outcome. Never create a public bucket to test exposure.",
+  "",
+  "A security checklist with one control and one evidence item per threat.",
+  "If a real key is exposed, revoke/rotate through authorized procedures; do not paste the key into a report. Live security tools may incur costs.",
+  "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+  [
+   "Which control protects root account sign-in?",
+   "MFA",
+   "Public bucket",
+   "Open SSH",
+   "MFA adds authentication protection."
+  ],
+  [
+   "What should you record from an audit event?",
+   "Actor, action, time and result",
+   "The raw secret key",
+   "Every private file",
+   "These fields support investigation without exposing credentials."
+  ]
+ ],
+ [
+  51,
+  "Estimate cloud costs and understand budget monitoring.",
+  "Cloud charges can depend on region, capacity, duration, requests, data movement and retained resources. Free offers are conditional. Pricing Calculator estimates using chosen assumptions; billing data records actual usage. Budget alerts may be delayed and are not hard spending caps.",
+  "Even after stopping a VM, its disk and allocated address might remain billable.",
+  "1. Use Pricing Calculator or a paper table with rows for compute-hours, storage GB-months, requests and transfer. 2. Compare 10 and 100 compute hours using a hypothetical unit price. 3. Record a budget alert plan and cleanup review.",
+  "python3 -c \"rate=0.02; print(10*rate,100*rate)\"",
+  "0.2 and 2.0 hypothetical currency units; these are arithmetic examples, not current AWS prices.",
+  "Always check official pricing and account eligibility before launching. Never use estimates as a guarantee of zero cost.",
+  "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html",
+  [
+   "What is a budget threshold?",
+   "A notification trigger",
+   "A guaranteed hard spending limit",
+   "A subnet size",
+   "Costs can exceed it before notification."
+  ],
+  [
+   "What should cost estimates include?",
+   "Retained storage and transfer as applicable",
+   "Only the instance name",
+   "Only Git commits",
+   "Total cost includes dependencies and retained resources."
+  ]
+ ],
+ [
+  52,
+  "Apply the six Well-Architected pillars to a small design.",
+  "Operational excellence, security, reliability, performance efficiency, cost optimization and sustainability are review perspectives. They help identify tradeoffs and measurable improvements rather than demand the most expensive design.",
+  "For a static website: automate upload, use private origin, track health, cache appropriately, control transfer and remove unused resources.",
+  "1. Write one question per pillar for the sample website. 2. Propose one improvement and a verification measure for each. 3. Prioritize two actions by impact and cost.",
+  "",
+  "Six review questions and six actionable checks, with no infrastructure deployed.",
+  "Avoid assuming every recommendation requires a managed service. Explain tradeoffs for a zero-spend project.",
+  "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+  [
+   "How many pillars are in the framework?",
+   "Six",
+   "Two",
+   "Ten",
+   "The six perspectives cover architecture tradeoffs."
+  ],
+  [
+   "Which pillar focuses on eliminating unused resources?",
+   "Cost optimization",
+   "DNS alone",
+   "IAM syntax",
+   "Cost optimization tracks resource efficiency."
+  ]
+ ],
+ [
+  53,
+  "Plan a static website portfolio project with measurable acceptance criteria.",
+  "A project needs users, scope, architecture, requirements, budget and acceptance checks. For a static site, files are the deployable artifact. A private S3 origin behind CloudFront can preserve Block Public Access; CloudFront and S3 usage still need pricing checks.",
+  "A personal portfolio displays a project summary and links, with no personal private data or credentials.",
+  "1. Open projects/static-site/README.md in the delivered project. 2. Draw browser -> local web server for free practice and CDN -> private object storage for optional AWS. 3. List acceptance: index 200, CSS 200, no secret files, cleanup inventory. 4. Estimate live service costs before deciding.",
+  "",
+  "A one-page project design and checklist. Use the provided source assets on Day 54.",
+  "Do not buy a domain or create service resources for the free route. Use only sample portfolio text.",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html",
+  [
+   "Which architecture keeps S3 objects private?",
+   "CloudFront with controlled origin access",
+   "Publicly readable everything",
+   "SSH from all IPs",
+   "OAC can authorize CloudFront to access private S3."
+  ],
+  [
+   "What makes an acceptance criterion useful?",
+   "It is observable and testable",
+   "It is vague",
+   "It only names a tool",
+   "Tests show whether a deliverable works."
+  ]
+ ],
+ [
+  54,
+  "Build, inspect and test the static website locally.",
+  "HTML defines structure, CSS controls styling, and a local HTTP server verifies the asset paths. Publishing files to S3 changes the delivery location, not how a browser interprets HTML. Correct content types matter.",
+  "A broken stylesheet path causes plain-looking content even though HTML responds with 200.",
+  "1. Copy the provided projects/static-site files into a fresh WSL folder or navigate to a copy. 2. Run the server from the directory containing index.html. 3. Check the page, stylesheet and a missing path. 4. Stop the server. Optional AWS: after cost review, create a uniquely named private bucket with Block Public Access enabled, upload only index.html and style.css, verify object metadata in console; do not enable public access.",
+  "python3 -m http.server 8110 --bind 127.0.0.1\n# separate terminal:\ncurl -I http://127.0.0.1:8110/\ncurl -I http://127.0.0.1:8110/style.css",
+  "Both return 200 locally; page renders styled. Optional upload is private and not a public URL.",
+  "Run from correct folder; if port in use change it. Remove uploaded objects and the tagged lab bucket if you stop before Day 55, including versions, and recheck costs.",
+  "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html",
+  [
+   "What should you check when CSS is missing?",
+   "Asset URL and HTTP status",
+   "Change root password",
+   "Increase CPU always",
+   "The path and content type help diagnose delivery."
+  ],
+  [
+   "Why upload only expected files?",
+   "Avoid leaking secrets or unrelated data",
+   "Make the bucket public",
+   "Disable encryption",
+   "Selective upload reduces exposure."
+  ]
+ ],
+ [
+  55,
+  "Describe secure CDN delivery, validation and cleanup.",
+  "CloudFront can serve objects from a private S3 REST origin using origin access control and a bucket policy restricted to that distribution. Configure index.html as default root object and HTTPS behavior. Changes may require time to propagate.",
+  "A viewer fetches index.html through the distribution while direct anonymous object access remains denied.",
+  "Free route: 1. Draw request and cache path. 2. Modify local index.html to add a visible version, reload; explain TTL and invalidation. Optional live only after pricing/account review: use the tagged Day 54 bucket, create a CloudFront distribution with S3 REST origin, OAC and restricted bucket policy, default root index.html, HTTPS redirect; wait for deployment, test distribution hostname, confirm bucket stays private. Disable/delete distribution, remove lab policy/OAC if unused, empty all bucket versions and remove bucket. Check billing/other lab resources.",
+  "",
+  "Local page version changes; optional live validation records HTTPS status and private origin. Cleanup inventory is mandatory.",
+  "CloudFront deletion may require waiting for disable to deploy. Do not weaken Block Public Access. Skip live if unable to confirm cost and cleanup.",
+  "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+  [
+   "What does OAC authorize?",
+   "CloudFront access to the S3 origin",
+   "Every anonymous direct S3 request",
+   "SSH login",
+   "Origin access control restricts origin access."
+  ],
+  [
+   "Why wait after disabling a distribution?",
+   "Configuration changes must propagate",
+   "S3 has no objects",
+   "Git needs a commit",
+   "Deployment state must be safe before removal."
+  ]
+ ],
+ [
+  56,
+  "Document Project 1 and evaluate its evidence.",
+  "A portfolio README should identify the problem, architecture, prerequisites, run steps, expected result, troubleshooting and cost/cleanup. Label simulations and live deployment accurately. Evidence can be screenshots or command output with sensitive details removed.",
+  "A local website repository can demonstrate HTML asset delivery plus a cloud deployment design without pretending a cloud service was provisioned.",
+  "1. Fill in the Project 1 README template. 2. Record local command output and architecture diagram. 3. Add a cost table and cleanup checklist. 4. Check git status before any optional public push; redact account IDs and sensitive content. 5. Take Week 8 assessment.",
+  "",
+  "A reproducible README and evidence of local tests or actual optional deployment.",
+  "Never publish keys or false claims about completed AWS deployment. Fix missing steps before marking project verified.",
+  "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+  [
+   "What should a portfolio say about a local simulation?",
+   "Identify it as local practice",
+   "Claim it ran on AWS",
+   "Omit all validation",
+   "Accurate evidence communicates skill honestly."
+  ],
+  [
+   "What is a useful README?",
+   "Reproducible setup, validation and cleanup",
+   "Only screenshots",
+   "Only a service list",
+   "Documentation helps another person reproduce the work."
+  ]
+ ]
+]

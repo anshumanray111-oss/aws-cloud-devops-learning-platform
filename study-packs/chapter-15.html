@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 15: AWS CLI and Boto3</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 15: AWS CLI and Boto3</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 64 - AWS CLI v2 installation on WSL</li><li>Day 65 - AWS CLI configuration, profiles and credential safety</li><li>Day 66 - AWS CLI: S3 and EC2 commands</li><li>Day 67 - Boto3 introduction</li><li>Day 68 - Boto3: S3 automation</li><li>Day 69 - Boto3: EC2 automation</li><li>Day 70 - Project: AWS cleanup and inventory script</li></ul></section><article><h2>Day 64: AWS CLI v2 installation on WSL</h2><h3>Learning objectives</h3>
+<p>Understand AWS CLI command syntax and verify installation safely.</p>
+<h3>Concepts</h3>
+<p>AWS CLI v2 translates service commands into authenticated AWS APIs. Command structure is aws service operation options. Installation depends on operating system and architecture. Running --version or help is local; service API calls require correctly scoped credentials and may have effects.</p>
+<h3>Real-world example</h3>
+<p>aws ec2 describe-instances is a read operation, while run-instances creates compute.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In Ubuntu check uname -m and aws --version. 2. If CLI is absent, read official installation instructions, select your architecture, verify source and signature before installing on your own machine. 3. Practice command syntax with --help. Do not execute a cloud operation today.</li></ol>
+<pre><code>uname -m
+command -v aws &amp;&amp; aws --version
+# If present:
+aws help</code></pre>
+<h3>Expected result</h3>
+<p>Architecture and AWS CLI version, or record that installation is pending. Help may require man support.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If CLI unavailable, complete the paper syntax exercise. Avoid arbitrary installation scripts; check official guidance and paths.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does aws --version require?</p>
+<p>Which operation name is read-only in typical EC2 use?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 65: AWS CLI configuration, profiles and credential safety</h2><h3>Learning objectives</h3>
+<p>Separate profiles, Region selection and credential safety.</p>
+<h3>Concepts</h3>
+<p>A named profile stores configuration choices. IAM Identity Center or approved role federation can provide temporary credentials; access keys must not be embedded in code or shared. Confirm account and Region before service calls. Credential providers have precedence rules.</p>
+<h3>Real-world example</h3>
+<p>An engineer uses a learning profile and read-only permission; a separate production profile is never selected accidentally.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write a mock configuration with profile learning and Region ap-south-1. 2. Run aws configure list-profiles if installed; no secret values needed. 3. Optional approved account: use aws configure sso, sign in through the organization&#x27;s legitimate provider, verify identity with sts get-caller-identity and logout when done. Do not paste identity output into a public portfolio.</li></ol>
+<pre><code>aws configure list-profiles
+# Optional, after authorization only:
+# aws configure sso --profile learning
+# aws sts get-caller-identity --profile learning</code></pre>
+<h3>Expected result</h3>
+<p>Profile names only, or fictional plan if CLI absent. Check Region explicitly.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not use root credentials. Expired session requires reauthentication; AccessDenied calls for permission review, not policy widening.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should be confirmed before service calls?</p>
+<p>What is preferred for daily human access?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 66: AWS CLI: S3 and EC2 commands</h2><h3>Learning objectives</h3>
+<p>Read a CLI JSON inventory and practice filtering commands.</p>
+<h3>Concepts</h3>
+<p>CLI output can be JSON, text or table. JMESPath --query selects nested fields; pagination matters for complete inventories. Read-only list/describe operations are preferable before mutations. A simulated response teaches field navigation with no account.</p>
+<h3>Real-world example</h3>
+<p>An EC2 response contains Reservations, each with Instances and State.Name. Flatten before counting.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the local Python example. 2. Write a hypothetical describe query selecting instance IDs and states. 3. Optional read-only CLI with approved profile: describe-instances and list-buckets. Do not create or delete anything.</li></ol>
+<pre><code>data={&#x27;Reservations&#x27;:[{&#x27;Instances&#x27;:[{&#x27;InstanceId&#x27;:&#x27;i-demo&#x27;,&#x27;State&#x27;:{&#x27;Name&#x27;:&#x27;stopped&#x27;}}]}]}
+for group in data[&#x27;Reservations&#x27;]:
+    for instance in group[&#x27;Instances&#x27;]:
+        print(instance[&#x27;InstanceId&#x27;],instance[&#x27;State&#x27;][&#x27;Name&#x27;])
+# Optional CLI example: aws ec2 describe-instances --profile learning --region ap-south-1 --query &#x27;Reservations[].Instances[].[InstanceId,State.Name]&#x27;</code></pre>
+<h3>Expected result</h3>
+<p>i-demo stopped. A real query should use the approved Region and scope.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Nested response keys differ by operation. Handle empty lists and pagination. Avoid displaying confidential resource identifiers publicly.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does --query do?</p>
+<p>Why handle pagination?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 67: Boto3 introduction</h2><h3>Learning objectives</h3>
+<p>Understand Boto3 sessions, clients and local mock responses.</p>
+<h3>Concepts</h3>
+<p>Boto3 is the AWS SDK for Python. A session discovers configuration and credentials; a client exposes API operations. Use botocore Stubber to test operation responses without network calls. A simple fake object can also model application logic.</p>
+<h3>Real-world example</h3>
+<p>A report calls list_buckets; a fake client&#x27;s response demonstrates sorting bucket names locally.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the fake-client example using standard Python. 2. Inspect official Boto3 installation docs; optional in a venv install boto3 from trusted package index. 3. Compare fake client and boto3.Session(profile_name=&#x27;learning&#x27;).client(&#x27;s3&#x27;). Do not call a real client today.</li></ol>
+<pre><code>class FakeS3:
+    def list_buckets(self):
+        return {&#x27;Buckets&#x27;:[{&#x27;Name&#x27;:&#x27;demo-b&#x27;},{&#x27;Name&#x27;:&#x27;demo-a&#x27;}]}
+def names(client):
+    return sorted(b[&#x27;Name&#x27;] for b in client.list_buckets()[&#x27;Buckets&#x27;])
+print(names(FakeS3()))</code></pre>
+<h3>Expected result</h3>
+<p>[&#x27;demo-a&#x27;,&#x27;demo-b&#x27;]; no credentials or network required.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>API response differs by service. If package installation unavailable, keep the fake client. A mock verifies code logic, not remote authorization.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a Boto3 client?</p>
+<p>What does a fake client test?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 68: Boto3: S3 automation</h2><h3>Learning objectives</h3>
+<p>Process S3 inventory safely with pagination and prefix filters.</p>
+<h3>Concepts</h3>
+<p>Objects may span multiple result pages. list_objects_v2 responses can omit Contents when empty. A script should iterate all pages and sum sizes, filtering explicit prefixes. For live operations use read-only permissions and approved buckets.</p>
+<h3>Real-world example</h3>
+<p>Two sample pages include three objects; total bytes can be calculated without downloading object data.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the fixture-based inventory code. 2. Add an empty page and a different prefix. 3. Compare to the SDK paginator design. 4. Optional live read-only with approved bucket and profile, use get_paginator(&#x27;list_objects_v2&#x27;) with Bucket and Prefix; avoid downloading sensitive content.</li></ol>
+<pre><code>pages=[{&#x27;Contents&#x27;:[{&#x27;Key&#x27;:&#x27;docs/a&#x27;,&#x27;Size&#x27;:20},{&#x27;Key&#x27;:&#x27;images/x&#x27;,&#x27;Size&#x27;:40}]},{&#x27;Contents&#x27;:[{&#x27;Key&#x27;:&#x27;docs/b&#x27;,&#x27;Size&#x27;:15}]},{}]
+items=[o for p in pages for o in p.get(&#x27;Contents&#x27;,[]) if o[&#x27;Key&#x27;].startswith(&#x27;docs/&#x27;)]
+print(len(items),sum(o[&#x27;Size&#x27;] for o in items))</code></pre>
+<h3>Expected result</h3>
+<p>2 35 bytes; empty page causes no failure.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Handle AccessDenied and absent keys, not broad policy changes. Inventory is read-only but live requests may incur charges.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/paginator/ListObjectsV2.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should happen for a page missing Contents?</p>
+<p>Why use Prefix?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 69: Boto3: EC2 automation</h2><h3>Learning objectives</h3>
+<p>Summarize EC2 state and design guarded automation.</p>
+<h3>Concepts</h3>
+<p>EC2 automation should inspect resources, require explicit IDs/tags and present a proposed action before mutation. A DryRun option on supported EC2 operations checks permissions without performing the requested action; it is not a price or state guarantee.</p>
+<h3>Real-world example</h3>
+<p>A script lists stopped instances, excluding unknown ownership, but never terminates them automatically.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the sample inventory. 2. Add a running and untagged record. 3. Write criteria for cleanup candidates and a manual approval step. Optional authorized read-only describe call; no mutation required.</li></ol>
+<pre><code>items=[{&#x27;id&#x27;:&#x27;i-demo1&#x27;,&#x27;state&#x27;:&#x27;stopped&#x27;,&#x27;owner&#x27;:&#x27;lab&#x27;},{&#x27;id&#x27;:&#x27;i-shared&#x27;,&#x27;state&#x27;:&#x27;stopped&#x27;,&#x27;owner&#x27;:&#x27;unknown&#x27;},{&#x27;id&#x27;:&#x27;i-demo2&#x27;,&#x27;state&#x27;:&#x27;running&#x27;,&#x27;owner&#x27;:&#x27;lab&#x27;}]
+candidates=[r[&#x27;id&#x27;] for r in items if r[&#x27;state&#x27;]==&#x27;stopped&#x27; and r[&#x27;owner&#x27;]==&#x27;lab&#x27;]
+print(candidates)</code></pre>
+<h3>Expected result</h3>
+<p>[&#x27;i-demo1&#x27;] as a candidate only. Unknown owner excluded.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never use a bulk terminate script for this course. Verify ownership, account, Region, tags, backups and dependencies independently.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2/client/describe_instances.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a cleanup candidate list do?</p>
+<p>What does DryRun on supported EC2 actions check?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 70: Project: AWS cleanup and inventory script</h2><h3>Learning objectives</h3>
+<p>Deliver an inventory report with a reviewable cleanup plan.</p>
+<h3>Concepts</h3>
+<p>An automation project should separate inventory collection, classification, reporting and actual action. Read-only operation is the default. Include explicit simulation vs live evidence, unit tests and error handling. Cleanup is performed only after separate verified authorization.</p>
+<h3>Real-world example</h3>
+<p>An inventory script flags stopped tagged test resources but generates a report instead of deleting them.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/inventory. 2. Run python3 inventory.py sample.json and python3 -m unittest -v from its folder. 3. Add a sample resource, confirm unknown ownership exclusion. 4. Write a README note on extending pagination for live data, permission limits, cost and manual cleanup. Take Week 10 quiz.</li></ol>
+<h3>Expected result</h3>
+<p>JSON report with candidates and reasons, tests pass, no live cloud API calls.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If source JSON invalid, correct the fixture; never add secrets. Retain only sanitized evidence. Any real account inventory should be approved and read-only.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should default automation be?</p>
+<p>Why unit-test unknown ownership?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 64: What does aws --version require?<ol type='A'><li>A paid EC2 instance</li><li>A root access key</li><li>Installed local CLI</li></ol></li><li>Day 64: Which operation name is read-only in typical EC2 use?<ol type='A'><li>terminate-instances</li><li>describe-instances</li><li>run-instances</li></ol></li><li>Day 65: What should be confirmed before service calls?<ol type='A'><li>Every secret&#x27;s raw value</li><li>Account, profile and Region</li><li>A random address</li></ol></li><li>Day 65: What is preferred for daily human access?<ol type='A'><li>Approved temporary federation</li><li>Root access keys</li><li>Credentials in source code</li></ol></li><li>Day 66: What does --query do?<ol type='A'><li>Filters/transforms output</li><li>Grants permissions</li><li>Terminates instances</li></ol></li><li>Day 66: Why handle pagination?<ol type='A'><li>To change password</li><li>To avoid JSON entirely</li><li>Responses can span multiple pages</li></ol></li><li>Day 67: What is a Boto3 client?<ol type='A'><li>A Docker volume</li><li>A firewall rule</li><li>Object exposing service API operations</li></ol></li><li>Day 67: What does a fake client test?<ol type='A'><li>Current AWS billing</li><li>Local application logic with controlled data</li><li>Actual AWS permissions</li></ol></li><li>Day 68: What should happen for a page missing Contents?<ol type='A'><li>Delete the bucket</li><li>Treat it as empty</li><li>Crash deliberately</li></ol></li><li>Day 68: Why use Prefix?<ol type='A'><li>Narrow object inventory scope</li><li>Create an EC2 instance</li><li>Reset IAM passwords</li></ol></li><li>Day 69: What should a cleanup candidate list do?<ol type='A'><li>Report resources for human review</li><li>Automatically delete shared instances</li><li>Reveal access keys</li></ol></li><li>Day 69: What does DryRun on supported EC2 actions check?<ol type='A'><li>Total eventual billing</li><li>All related resource dependencies</li><li>Whether required permissions allow the action</li></ol></li><li>Day 70: What should default automation be?<ol type='A'><li>Unconditional cleanup</li><li>Expose secrets</li><li>Read-only inventory/report</li></ol></li><li>Day 70: Why unit-test unknown ownership?<ol type='A'><li>Change IP range</li><li>Ensure it cannot become a cleanup candidate</li><li>Increase AWS credit</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Installed local CLI - Version inspection is local.</li><li>describe-instances - Describe returns resource metadata.</li><li>Account, profile and Region - Context checks prevent accidental changes.</li><li>Approved temporary federation - Temporary access reduces persistent secret risk.</li><li>Filters/transforms output - JMESPath operates on CLI response data.</li><li>Responses can span multiple pages - Inventory must account for all result pages.</li><li>Object exposing service API operations - SDK clients map service requests.</li><li>Local application logic with controlled data - Mocks isolate code from external execution.</li><li>Treat it as empty - get with an empty default handles empty responses.</li><li>Narrow object inventory scope - Prefix limits which keys are listed.</li><li>Report resources for human review - Human validation protects shared resources.</li><li>Whether required permissions allow the action - DryRun does not guarantee cost or safety.</li><li>Read-only inventory/report - Reporting separates evidence from mutations.</li><li>Ensure it cannot become a cleanup candidate - Tests protect classification behavior.</li></ol></article></body></html>

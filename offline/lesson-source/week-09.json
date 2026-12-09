@@ -1,0 +1,177 @@
+[
+ [
+  57,
+  "Explain EC2 bootstrap scripts and verify a local web page.",
+  "User data can initialize an EC2 instance at launch. Cloud-init commonly processes scripts on first boot. A bootstrap must handle package prerequisites, log failures and avoid secrets. Nginx is a web server that can serve an index file. Security group and route settings govern reachability.",
+  "A deploy script installs a web server and writes known content, then an HTTP check validates success.",
+  "1. In a fresh folder write a bootstrap example on paper: update package metadata, install nginx, write index and enable service. 2. Use local Python HTTP server to validate the same asset without root. 3. Identify how to inspect cloud-init output in a hypothetical live deploy. Optional live EC2 follows Day 34 cost/termination rules; terminate and check disks/addresses.",
+  "lab=$(mktemp -d \"$HOME/bootstrap57.XXXXXX\")\ncd \"$lab\"\nprintf '<h1>Bootstrapped</h1>\\n' > index.html\npython3 -m http.server 8111 --bind 127.0.0.1\n# Terminal B: curl http://127.0.0.1:8111/",
+  "Header visible; explain Nginx vs local Python web server. Stop server.",
+  "If bootstrap is incomplete, inspect cloud-init status/logs and package repository connectivity before retry. Do not run an install script on an unknown host.",
+  "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+  [
+   "What is user data for?",
+   "Initialize an instance at launch",
+   "Replace all IAM policies",
+   "Set AWS monthly price",
+   "User data supplies boot-time configuration."
+  ],
+  [
+   "What verifies web delivery?",
+   "HTTP response and expected content",
+   "An instance name alone",
+   "A private key alone",
+   "Service tests validate deployment."
+  ]
+ ],
+ [
+  58,
+  "Model load balancing, health checks and automatic scaling.",
+  "A load balancer distributes traffic to healthy targets. Health checks remove unhealthy targets from rotation. Auto Scaling adjusts capacity according to policies, health and limits. A scaling design requires minimum, maximum and desired capacity plus a cost review.",
+  "Two targets handle requests; when target B fails health checks only A receives traffic.",
+  "1. Simulate target health using a local script. 2. Assign example desired=2, min=1, max=3 and explain a scale-out condition. 3. Draw ALB listener -> target group -> EC2 instances across AZs. Do not create load balancer or scaling group.",
+  "targets={'a':True,'b':False,'c':True}\nhealthy=[k for k,v in targets.items() if v]\nprint([healthy[i%len(healthy)] for i in range(6)])",
+  "['a','c','a','c','a','c']; unhealthy b excluded.",
+  "A real load balancer algorithm may differ. ELB, EC2 capacity and data may cost money; include deletion dependencies in any live plan.",
+  "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+  [
+   "What is the role of a health check?",
+   "Identify eligible healthy targets",
+   "Encrypt all disks automatically",
+   "Create a DNS domain",
+   "Traffic should avoid unhealthy targets."
+  ],
+  [
+   "What does maximum capacity bound?",
+   "How many instances the scaling group may request",
+   "Every AWS charge",
+   "IAM user passwords",
+   "Capacity limits constrain scaling, not all billing."
+  ]
+ ],
+ [
+  59,
+  "Connect API Gateway concepts with an event-driven handler.",
+  "An API gateway receives requests, routes them to integrations, and can enforce authorization and throttling. Lambda integrations translate a request to an event and return status/body. Separate input validation, response shape and permissions.",
+  "A /sum endpoint accepts JSON values and returns a JSON count and sum.",
+  "1. Run the local handler below using a fake event. 2. Try invalid JSON and confirm a 400. 3. Draw HTTP client -> API Gateway -> Lambda -> optional data store. 4. Explain permission, logs and resource cleanup. No API deployment is required.",
+  "import json\ndef handler(event,context):\n    try:\n        body=json.loads(event.get('body','{}'))\n        nums=body['values']\n        if not isinstance(nums,list) or not all(type(n) in (int,float) for n in nums): raise ValueError()\n        return {'statusCode':200,'body':json.dumps({'sum':sum(nums)})}\n    except (ValueError,KeyError,TypeError):\n        return {'statusCode':400,'body':'Invalid input'}\nprint(handler({'body':'{\"values\":[2,3]}'},None))",
+  "200 with sum 5, invalid case 400.",
+  "Check integration contract and payload format before live deployment. API Gateway, Lambda, logs and data services have separate costs; remove routes/API, function, groups and any storage if created.",
+  "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+  [
+   "What API response indicates invalid client data?",
+   "400",
+   "200 always",
+   "A subnet mask",
+   "400 describes an invalid request."
+  ],
+  [
+   "What does an API gateway route to?",
+   "Configured backend integration",
+   "A Git commit only",
+   "Every IAM role",
+   "Routing selects an integration."
+  ]
+ ],
+ [
+  60,
+  "Draw and review architecture diagrams and request paths.",
+  "An architecture diagram communicates components, boundaries, connections and operational dependencies. Label each arrow with purpose and protocol where meaningful; differentiate deployment permissions from request traffic. An availability boundary matters when evaluating failure.",
+  "A browser resolves a CDN DNS name, obtains content from the edge, and an origin access policy limits direct requests.",
+  "1. Make two diagrams: static website and two-tier application. 2. Add region/AZ boundaries, private storage, network routes, logging, IAM and recovery. 3. Trace one normal request and one failure path. 4. Add a cost table and identify any hosted-zone charge.",
+  "",
+  "Readable diagrams with arrows, boundaries and failure explanation. Use paper or a local diagram editor.",
+  "Avoid implying that every regional service sits in a subnet. Label optional components and Route 53 as potentially billable.",
+  "https://aws.amazon.com/architecture/",
+  [
+   "Why label arrows?",
+   "Explain interactions and protocol",
+   "Make all resources free",
+   "Replace testing",
+   "Clear arrows connect design to actual behavior."
+  ],
+  [
+   "What should a diagram reveal?",
+   "Trust and availability boundaries",
+   "Account secrets",
+   "Every unrelated icon",
+   "Boundaries aid security and reliability review."
+  ]
+ ],
+ [
+  61,
+  "Practice foundation questions and explain elimination reasoning.",
+  "Exam-style MCQs test service choice, permissions, cost and architecture. Use scenarios: identify the goal, constraints and service responsibilities; eliminate unrelated services. Free practice questions teach reasoning without requiring a paid certification.",
+  "A private object storage use case points to S3; a relational managed database points to RDS, with customer-managed schemas and access.",
+  "1. Answer three scenarios: store images, connect private app to relational DB, alert on high CPU. 2. Name the service, risk and validation evidence for each. 3. Compare your answers with S3, RDS and CloudWatch documentation. 4. Take daily quiz and explain each wrong answer.",
+  "",
+  "S3, RDS, CloudWatch respectively, with an access/cost review for each.",
+  "If multiple services could work, state assumptions and tradeoffs. Use free material and official exam guide; no exam booking is required.",
+  "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+  [
+   "Which service is suited to object storage?",
+   "S3",
+   "IAM",
+   "Route 53",
+   "S3 stores objects in buckets."
+  ],
+  [
+   "Which service helps alarm on EC2 CPU?",
+   "CloudWatch",
+   "Git",
+   "An AMI",
+   "CloudWatch supports metrics and alarms."
+  ]
+ ],
+ [
+  62,
+  "Troubleshoot cloud service issues in a structured order.",
+  "Cloud failures can involve identity, network, configuration or application. Use symptom, evidence, hypothesis, smallest safe test and rollback. An AccessDenied error differs from a connection timeout; check identity and exact action/resource before changing permissions.",
+  "An app can reach S3 but GetObject is denied; increasing CPU cannot grant access.",
+  "1. Make a three-row incident table: S3 403, EC2 SSH timeout, Lambda input error. 2. For each list first read-only check and a safe correction. 3. Rehearse a local 404 with Day 18 server or parse a synthetic log. 4. Record expected verification.",
+  "",
+  "403 -> caller and policy; timeout -> routing/SG/listener; function input -> event/schema/logs.",
+  "Do not broaden IAM permissions or open all ports to diagnose. Review logs without exposing credentials.",
+  "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html",
+  [
+   "What first helps diagnose AccessDenied?",
+   "Caller identity and relevant permission",
+   "Increase disk size",
+   "Disable all security groups",
+   "Authorization requires matching policy."
+  ],
+  [
+   "What should a fix include?",
+   "A verification test and rollback",
+   "Only a guess",
+   "Delete all resources",
+   "Safe fixes are observable and reversible where possible."
+  ]
+ ],
+ [
+  63,
+  "Review the AWS block and reconcile cleanup inventory.",
+  "Cleanup is a dependency-aware lifecycle task. Deleting an instance may leave volume, snapshot, address or log resources. A tagged inventory improves traceability but tags alone are not proof of ownership. Recheck billing after reporting catches up.",
+  "A staged project uses an S3 bucket and CDN; disabling and deleting the distribution precedes removing the origin objects.",
+  "1. Review Days 29–62. 2. Create a fictional inventory with Region, service, resource ID, tag, dependency, created-by and status. 3. Mark unknown or shared resources do-not-remove. 4. Simulate cleanup ordering and document zero remaining lab resources. Optional real account: inspect Billing and tagged resources read-only; remove only confirmed lab resources following service guides. Take weekly quiz.",
+  "",
+  "A reviewed cleanup worksheet with no uncontrolled deletion. Label simulation clearly.",
+  "Never delete a resource because a name merely resembles yours. Verify backups and dependencies; budget alerts do not stop charges.",
+  "https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-view-budget.html",
+  [
+   "What should happen to an unknown resource?",
+   "Investigate ownership before deletion",
+   "Delete immediately",
+   "Publish its credentials",
+   "Unknown resources may be shared."
+  ],
+  [
+   "When should you recheck billing?",
+   "After cleanup and reporting catches up",
+   "Only at signup",
+   "Never",
+   "Billing data can arrive after resource changes."
+  ]
+ ]
+]

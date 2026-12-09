@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 8: AWS security, cost and website project</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 8: AWS security, cost and website project</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 50 - AWS security fundamentals</li><li>Day 51 - Cost awareness: pricing, Free plan, Cost Explorer, Budgets</li><li>Day 52 - Well-Architected Framework overview</li><li>Day 53 - Project 1 planning: S3 static website architecture</li><li>Day 54 - Project 1 build: S3 website</li><li>Day 55 - Project 1 add-on: CloudFront, validation and cleanup</li><li>Day 56 - Week 8 review and documentation</li></ul></section><article><h2>Day 50: AWS security fundamentals</h2><h3>Learning objectives</h3>
+<p>Review cloud security controls and audit evidence.</p>
+<h3>Concepts</h3>
+<p>Shared responsibility means protection differs by service. Apply limited identity permissions, MFA, network boundaries, encryption, patching and logging. CloudTrail event history can support review of changes. Secrets Manager is a managed option with pricing considerations.</p>
+<h3>Real-world example</h3>
+<p>A production bucket should be private, access reviewed and activity investigated when an unexpected policy change appears.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Build a fictitious threat table: stolen key, public bucket, unpatched VM, deleted backup. 2. Match preventive, detective and corrective controls. 3. Draft a CloudTrail event review using actor, action, timestamp, Region and outcome. Never create a public bucket to test exposure.</li></ol>
+<h3>Expected result</h3>
+<p>A security checklist with one control and one evidence item per threat.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If a real key is exposed, revoke/rotate through authorized procedures; do not paste the key into a report. Live security tools may incur costs.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which control protects root account sign-in?</p>
+<p>What should you record from an audit event?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 51: Cost awareness: pricing, Free plan, Cost Explorer, Budgets</h2><h3>Learning objectives</h3>
+<p>Estimate cloud costs and understand budget monitoring.</p>
+<h3>Concepts</h3>
+<p>Cloud charges can depend on region, capacity, duration, requests, data movement and retained resources. Free offers are conditional. Pricing Calculator estimates using chosen assumptions; billing data records actual usage. Budget alerts may be delayed and are not hard spending caps.</p>
+<h3>Real-world example</h3>
+<p>Even after stopping a VM, its disk and allocated address might remain billable.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Use Pricing Calculator or a paper table with rows for compute-hours, storage GB-months, requests and transfer. 2. Compare 10 and 100 compute hours using a hypothetical unit price. 3. Record a budget alert plan and cleanup review.</li></ol>
+<pre><code>python3 -c &quot;rate=0.02; print(10*rate,100*rate)&quot;</code></pre>
+<h3>Expected result</h3>
+<p>0.2 and 2.0 hypothetical currency units; these are arithmetic examples, not current AWS prices.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Always check official pricing and account eligibility before launching. Never use estimates as a guarantee of zero cost.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a budget threshold?</p>
+<p>What should cost estimates include?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 52: Well-Architected Framework overview</h2><h3>Learning objectives</h3>
+<p>Apply the six Well-Architected pillars to a small design.</p>
+<h3>Concepts</h3>
+<p>Operational excellence, security, reliability, performance efficiency, cost optimization and sustainability are review perspectives. They help identify tradeoffs and measurable improvements rather than demand the most expensive design.</p>
+<h3>Real-world example</h3>
+<p>For a static website: automate upload, use private origin, track health, cache appropriately, control transfer and remove unused resources.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write one question per pillar for the sample website. 2. Propose one improvement and a verification measure for each. 3. Prioritize two actions by impact and cost.</li></ol>
+<h3>Expected result</h3>
+<p>Six review questions and six actionable checks, with no infrastructure deployed.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid assuming every recommendation requires a managed service. Explain tradeoffs for a zero-spend project.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>How many pillars are in the framework?</p>
+<p>Which pillar focuses on eliminating unused resources?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 53: Project 1 planning: S3 static website architecture</h2><h3>Learning objectives</h3>
+<p>Plan a static website portfolio project with measurable acceptance criteria.</p>
+<h3>Concepts</h3>
+<p>A project needs users, scope, architecture, requirements, budget and acceptance checks. For a static site, files are the deployable artifact. A private S3 origin behind CloudFront can preserve Block Public Access; CloudFront and S3 usage still need pricing checks.</p>
+<h3>Real-world example</h3>
+<p>A personal portfolio displays a project summary and links, with no personal private data or credentials.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/static-site/README.md in the delivered project. 2. Draw browser -&gt; local web server for free practice and CDN -&gt; private object storage for optional AWS. 3. List acceptance: index 200, CSS 200, no secret files, cleanup inventory. 4. Estimate live service costs before deciding.</li></ol>
+<h3>Expected result</h3>
+<p>A one-page project design and checklist. Use the provided source assets on Day 54.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not buy a domain or create service resources for the free route. Use only sample portfolio text.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which architecture keeps S3 objects private?</p>
+<p>What makes an acceptance criterion useful?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 54: Project 1 build: S3 website</h2><h3>Learning objectives</h3>
+<p>Build, inspect and test the static website locally.</p>
+<h3>Concepts</h3>
+<p>HTML defines structure, CSS controls styling, and a local HTTP server verifies the asset paths. Publishing files to S3 changes the delivery location, not how a browser interprets HTML. Correct content types matter.</p>
+<h3>Real-world example</h3>
+<p>A broken stylesheet path causes plain-looking content even though HTML responds with 200.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Copy the provided projects/static-site files into a fresh WSL folder or navigate to a copy. 2. Run the server from the directory containing index.html. 3. Check the page, stylesheet and a missing path. 4. Stop the server. Optional AWS: after cost review, create a uniquely named private bucket with Block Public Access enabled, upload only index.html and style.css, verify object metadata in console; do not enable public access.</li></ol>
+<pre><code>python3 -m http.server 8110 --bind 127.0.0.1
+# separate terminal:
+curl -I http://127.0.0.1:8110/
+curl -I http://127.0.0.1:8110/style.css</code></pre>
+<h3>Expected result</h3>
+<p>Both return 200 locally; page renders styled. Optional upload is private and not a public URL.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Run from correct folder; if port in use change it. Remove uploaded objects and the tagged lab bucket if you stop before Day 55, including versions, and recheck costs.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should you check when CSS is missing?</p>
+<p>Why upload only expected files?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 55: Project 1 add-on: CloudFront, validation and cleanup</h2><h3>Learning objectives</h3>
+<p>Describe secure CDN delivery, validation and cleanup.</p>
+<h3>Concepts</h3>
+<p>CloudFront can serve objects from a private S3 REST origin using origin access control and a bucket policy restricted to that distribution. Configure index.html as default root object and HTTPS behavior. Changes may require time to propagate.</p>
+<h3>Real-world example</h3>
+<p>A viewer fetches index.html through the distribution while direct anonymous object access remains denied.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<p>Free route: 1. Draw request and cache path. 2. Modify local index.html to add a visible version, reload; explain TTL and invalidation. Optional live only after pricing/account review: use the tagged Day 54 bucket, create a CloudFront distribution with S3 REST origin, OAC and restricted bucket policy, default root index.html, HTTPS redirect; wait for deployment, test distribution hostname, confirm bucket stays private. Disable/delete distribution, remove lab policy/OAC if unused, empty all bucket versions and remove bucket. Check billing/other lab resources.</p>
+<h3>Expected result</h3>
+<p>Local page version changes; optional live validation records HTTPS status and private origin. Cleanup inventory is mandatory.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>CloudFront deletion may require waiting for disable to deploy. Do not weaken Block Public Access. Skip live if unable to confirm cost and cleanup.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does OAC authorize?</p>
+<p>Why wait after disabling a distribution?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 56: Week 8 review and documentation</h2><h3>Learning objectives</h3>
+<p>Document Project 1 and evaluate its evidence.</p>
+<h3>Concepts</h3>
+<p>A portfolio README should identify the problem, architecture, prerequisites, run steps, expected result, troubleshooting and cost/cleanup. Label simulations and live deployment accurately. Evidence can be screenshots or command output with sensitive details removed.</p>
+<h3>Real-world example</h3>
+<p>A local website repository can demonstrate HTML asset delivery plus a cloud deployment design without pretending a cloud service was provisioned.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Fill in the Project 1 README template. 2. Record local command output and architecture diagram. 3. Add a cost table and cleanup checklist. 4. Check git status before any optional public push; redact account IDs and sensitive content. 5. Take Week 8 assessment.</li></ol>
+<h3>Expected result</h3>
+<p>A reproducible README and evidence of local tests or actual optional deployment.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never publish keys or false claims about completed AWS deployment. Fix missing steps before marking project verified.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a portfolio say about a local simulation?</p>
+<p>What is a useful README?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 50: Which control protects root account sign-in?<ol type='A'><li>Open SSH</li><li>MFA</li><li>Public bucket</li></ol></li><li>Day 50: What should you record from an audit event?<ol type='A'><li>Actor, action, time and result</li><li>The raw secret key</li><li>Every private file</li></ol></li><li>Day 51: What is a budget threshold?<ol type='A'><li>A notification trigger</li><li>A guaranteed hard spending limit</li><li>A subnet size</li></ol></li><li>Day 51: What should cost estimates include?<ol type='A'><li>Only the instance name</li><li>Only Git commits</li><li>Retained storage and transfer as applicable</li></ol></li><li>Day 52: How many pillars are in the framework?<ol type='A'><li>Two</li><li>Ten</li><li>Six</li></ol></li><li>Day 52: Which pillar focuses on eliminating unused resources?<ol type='A'><li>IAM syntax</li><li>Cost optimization</li><li>DNS alone</li></ol></li><li>Day 53: Which architecture keeps S3 objects private?<ol type='A'><li>SSH from all IPs</li><li>CloudFront with controlled origin access</li><li>Publicly readable everything</li></ol></li><li>Day 53: What makes an acceptance criterion useful?<ol type='A'><li>It is observable and testable</li><li>It is vague</li><li>It only names a tool</li></ol></li><li>Day 54: What should you check when CSS is missing?<ol type='A'><li>Asset URL and HTTP status</li><li>Change root password</li><li>Increase CPU always</li></ol></li><li>Day 54: Why upload only expected files?<ol type='A'><li>Make the bucket public</li><li>Disable encryption</li><li>Avoid leaking secrets or unrelated data</li></ol></li><li>Day 55: What does OAC authorize?<ol type='A'><li>Every anonymous direct S3 request</li><li>SSH login</li><li>CloudFront access to the S3 origin</li></ol></li><li>Day 55: Why wait after disabling a distribution?<ol type='A'><li>Git needs a commit</li><li>Configuration changes must propagate</li><li>S3 has no objects</li></ol></li><li>Day 56: What should a portfolio say about a local simulation?<ol type='A'><li>Omit all validation</li><li>Identify it as local practice</li><li>Claim it ran on AWS</li></ol></li><li>Day 56: What is a useful README?<ol type='A'><li>Reproducible setup, validation and cleanup</li><li>Only screenshots</li><li>Only a service list</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>MFA - MFA adds authentication protection.</li><li>Actor, action, time and result - These fields support investigation without exposing credentials.</li><li>A notification trigger - Costs can exceed it before notification.</li><li>Retained storage and transfer as applicable - Total cost includes dependencies and retained resources.</li><li>Six - The six perspectives cover architecture tradeoffs.</li><li>Cost optimization - Cost optimization tracks resource efficiency.</li><li>CloudFront with controlled origin access - OAC can authorize CloudFront to access private S3.</li><li>It is observable and testable - Tests show whether a deliverable works.</li><li>Asset URL and HTTP status - The path and content type help diagnose delivery.</li><li>Avoid leaking secrets or unrelated data - Selective upload reduces exposure.</li><li>CloudFront access to the S3 origin - Origin access control restricts origin access.</li><li>Configuration changes must propagate - Deployment state must be safe before removal.</li><li>Identify it as local practice - Accurate evidence communicates skill honestly.</li><li>Reproducible setup, validation and cleanup - Documentation helps another person reproduce the work.</li></ol></article></body></html>

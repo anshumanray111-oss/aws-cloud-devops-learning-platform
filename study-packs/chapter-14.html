@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 14: AWS Consolidation and Project 1: S3 Static Website</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 14: AWS Consolidation and Project 1: S3 Static Website</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 53 - Project 1 planning: S3 static website architecture</li><li>Day 54 - Project 1 build: S3 website</li><li>Day 55 - Project 1 add-on: CloudFront, validation and cleanup</li><li>Day 56 - Week 8 review and documentation</li><li>Day 57 - EC2 web server (Nginx) with user data</li><li>Day 58 - Load balancing and Auto Scaling concepts</li><li>Day 59 - Serverless mini-project</li><li>Day 60 - Reading and drawing AWS architecture diagrams</li><li>Day 61 - Cloud Practitioner-style practice questions</li><li>Day 62 - AWS troubleshooting practice</li><li>Day 63 - Weeks 5-9 review and cleanup audit</li></ul></section><article><h2>Day 53: Project 1 planning: S3 static website architecture</h2><h3>Learning objectives</h3>
+<p>Plan a static website portfolio project with measurable acceptance criteria.</p>
+<h3>Concepts</h3>
+<p>A project needs users, scope, architecture, requirements, budget and acceptance checks. For a static site, files are the deployable artifact. A private S3 origin behind CloudFront can preserve Block Public Access; CloudFront and S3 usage still need pricing checks.</p>
+<h3>Real-world example</h3>
+<p>A personal portfolio displays a project summary and links, with no personal private data or credentials.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/static-site/README.md in the delivered project. 2. Draw browser -&gt; local web server for free practice and CDN -&gt; private object storage for optional AWS. 3. List acceptance: index 200, CSS 200, no secret files, cleanup inventory. 4. Estimate live service costs before deciding.</li></ol>
+<h3>Expected result</h3>
+<p>A one-page project design and checklist. Use the provided source assets on Day 54.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not buy a domain or create service resources for the free route. Use only sample portfolio text.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which architecture keeps S3 objects private?</p>
+<p>What makes an acceptance criterion useful?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 54: Project 1 build: S3 website</h2><h3>Learning objectives</h3>
+<p>Build, inspect and test the static website locally.</p>
+<h3>Concepts</h3>
+<p>HTML defines structure, CSS controls styling, and a local HTTP server verifies the asset paths. Publishing files to S3 changes the delivery location, not how a browser interprets HTML. Correct content types matter.</p>
+<h3>Real-world example</h3>
+<p>A broken stylesheet path causes plain-looking content even though HTML responds with 200.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Copy the provided projects/static-site files into a fresh WSL folder or navigate to a copy. 2. Run the server from the directory containing index.html. 3. Check the page, stylesheet and a missing path. 4. Stop the server. Optional AWS: after cost review, create a uniquely named private bucket with Block Public Access enabled, upload only index.html and style.css, verify object metadata in console; do not enable public access.</li></ol>
+<pre><code>python3 -m http.server 8110 --bind 127.0.0.1
+# separate terminal:
+curl -I http://127.0.0.1:8110/
+curl -I http://127.0.0.1:8110/style.css</code></pre>
+<h3>Expected result</h3>
+<p>Both return 200 locally; page renders styled. Optional upload is private and not a public URL.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Run from correct folder; if port in use change it. Remove uploaded objects and the tagged lab bucket if you stop before Day 55, including versions, and recheck costs.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should you check when CSS is missing?</p>
+<p>Why upload only expected files?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 55: Project 1 add-on: CloudFront, validation and cleanup</h2><h3>Learning objectives</h3>
+<p>Describe secure CDN delivery, validation and cleanup.</p>
+<h3>Concepts</h3>
+<p>CloudFront can serve objects from a private S3 REST origin using origin access control and a bucket policy restricted to that distribution. Configure index.html as default root object and HTTPS behavior. Changes may require time to propagate.</p>
+<h3>Real-world example</h3>
+<p>A viewer fetches index.html through the distribution while direct anonymous object access remains denied.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<p>Free route: 1. Draw request and cache path. 2. Modify local index.html to add a visible version, reload; explain TTL and invalidation. Optional live only after pricing/account review: use the tagged Day 54 bucket, create a CloudFront distribution with S3 REST origin, OAC and restricted bucket policy, default root index.html, HTTPS redirect; wait for deployment, test distribution hostname, confirm bucket stays private. Disable/delete distribution, remove lab policy/OAC if unused, empty all bucket versions and remove bucket. Check billing/other lab resources.</p>
+<h3>Expected result</h3>
+<p>Local page version changes; optional live validation records HTTPS status and private origin. Cleanup inventory is mandatory.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>CloudFront deletion may require waiting for disable to deploy. Do not weaken Block Public Access. Skip live if unable to confirm cost and cleanup.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does OAC authorize?</p>
+<p>Why wait after disabling a distribution?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 56: Week 8 review and documentation</h2><h3>Learning objectives</h3>
+<p>Document Project 1 and evaluate its evidence.</p>
+<h3>Concepts</h3>
+<p>A portfolio README should identify the problem, architecture, prerequisites, run steps, expected result, troubleshooting and cost/cleanup. Label simulations and live deployment accurately. Evidence can be screenshots or command output with sensitive details removed.</p>
+<h3>Real-world example</h3>
+<p>A local website repository can demonstrate HTML asset delivery plus a cloud deployment design without pretending a cloud service was provisioned.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Fill in the Project 1 README template. 2. Record local command output and architecture diagram. 3. Add a cost table and cleanup checklist. 4. Check git status before any optional public push; redact account IDs and sensitive content. 5. Take Week 8 assessment.</li></ol>
+<h3>Expected result</h3>
+<p>A reproducible README and evidence of local tests or actual optional deployment.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never publish keys or false claims about completed AWS deployment. Fix missing steps before marking project verified.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should a portfolio say about a local simulation?</p>
+<p>What is a useful README?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 57: EC2 web server (Nginx) with user data</h2><h3>Learning objectives</h3>
+<p>Explain EC2 bootstrap scripts and verify a local web page.</p>
+<h3>Concepts</h3>
+<p>User data can initialize an EC2 instance at launch. Cloud-init commonly processes scripts on first boot. A bootstrap must handle package prerequisites, log failures and avoid secrets. Nginx is a web server that can serve an index file. Security group and route settings govern reachability.</p>
+<h3>Real-world example</h3>
+<p>A deploy script installs a web server and writes known content, then an HTTP check validates success.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In a fresh folder write a bootstrap example on paper: update package metadata, install nginx, write index and enable service. 2. Use local Python HTTP server to validate the same asset without root. 3. Identify how to inspect cloud-init output in a hypothetical live deploy. Optional live EC2 follows Day 34 cost/termination rules; terminate and check disks/addresses.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/bootstrap57.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;&lt;h1&gt;Bootstrapped&lt;/h1&gt;\n&#x27; &gt; index.html
+python3 -m http.server 8111 --bind 127.0.0.1
+# Terminal B: curl http://127.0.0.1:8111/</code></pre>
+<h3>Expected result</h3>
+<p>Header visible; explain Nginx vs local Python web server. Stop server.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If bootstrap is incomplete, inspect cloud-init status/logs and package repository connectivity before retry. Do not run an install script on an unknown host.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is user data for?</p>
+<p>What verifies web delivery?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 58: Load balancing and Auto Scaling concepts</h2><h3>Learning objectives</h3>
+<p>Model load balancing, health checks and automatic scaling.</p>
+<h3>Concepts</h3>
+<p>A load balancer distributes traffic to healthy targets. Health checks remove unhealthy targets from rotation. Auto Scaling adjusts capacity according to policies, health and limits. A scaling design requires minimum, maximum and desired capacity plus a cost review.</p>
+<h3>Real-world example</h3>
+<p>Two targets handle requests; when target B fails health checks only A receives traffic.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Simulate target health using a local script. 2. Assign example desired=2, min=1, max=3 and explain a scale-out condition. 3. Draw ALB listener -&gt; target group -&gt; EC2 instances across AZs. Do not create load balancer or scaling group.</li></ol>
+<pre><code>targets={&#x27;a&#x27;:True,&#x27;b&#x27;:False,&#x27;c&#x27;:True}
+healthy=[k for k,v in targets.items() if v]
+print([healthy[i%len(healthy)] for i in range(6)])</code></pre>
+<h3>Expected result</h3>
+<p>[&#x27;a&#x27;,&#x27;c&#x27;,&#x27;a&#x27;,&#x27;c&#x27;,&#x27;a&#x27;,&#x27;c&#x27;]; unhealthy b excluded.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>A real load balancer algorithm may differ. ELB, EC2 capacity and data may cost money; include deletion dependencies in any live plan.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is the role of a health check?</p>
+<p>What does maximum capacity bound?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 59: Serverless mini-project</h2><h3>Learning objectives</h3>
+<p>Connect API Gateway concepts with an event-driven handler.</p>
+<h3>Concepts</h3>
+<p>An API gateway receives requests, routes them to integrations, and can enforce authorization and throttling. Lambda integrations translate a request to an event and return status/body. Separate input validation, response shape and permissions.</p>
+<h3>Real-world example</h3>
+<p>A /sum endpoint accepts JSON values and returns a JSON count and sum.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run the local handler below using a fake event. 2. Try invalid JSON and confirm a 400. 3. Draw HTTP client -&gt; API Gateway -&gt; Lambda -&gt; optional data store. 4. Explain permission, logs and resource cleanup. No API deployment is required.</li></ol>
+<pre><code>import json
+def handler(event,context):
+    try:
+        body=json.loads(event.get(&#x27;body&#x27;,&#x27;{}&#x27;))
+        nums=body[&#x27;values&#x27;]
+        if not isinstance(nums,list) or not all(type(n) in (int,float) for n in nums): raise ValueError()
+        return {&#x27;statusCode&#x27;:200,&#x27;body&#x27;:json.dumps({&#x27;sum&#x27;:sum(nums)})}
+    except (ValueError,KeyError,TypeError):
+        return {&#x27;statusCode&#x27;:400,&#x27;body&#x27;:&#x27;Invalid input&#x27;}
+print(handler({&#x27;body&#x27;:&#x27;{&quot;values&quot;:[2,3]}&#x27;},None))</code></pre>
+<h3>Expected result</h3>
+<p>200 with sum 5, invalid case 400.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Check integration contract and payload format before live deployment. API Gateway, Lambda, logs and data services have separate costs; remove routes/API, function, groups and any storage if created.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What API response indicates invalid client data?</p>
+<p>What does an API gateway route to?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 60: Reading and drawing AWS architecture diagrams</h2><h3>Learning objectives</h3>
+<p>Draw and review architecture diagrams and request paths.</p>
+<h3>Concepts</h3>
+<p>An architecture diagram communicates components, boundaries, connections and operational dependencies. Label each arrow with purpose and protocol where meaningful; differentiate deployment permissions from request traffic. An availability boundary matters when evaluating failure.</p>
+<h3>Real-world example</h3>
+<p>A browser resolves a CDN DNS name, obtains content from the edge, and an origin access policy limits direct requests.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Make two diagrams: static website and two-tier application. 2. Add region/AZ boundaries, private storage, network routes, logging, IAM and recovery. 3. Trace one normal request and one failure path. 4. Add a cost table and identify any hosted-zone charge.</li></ol>
+<h3>Expected result</h3>
+<p>Readable diagrams with arrows, boundaries and failure explanation. Use paper or a local diagram editor.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid implying that every regional service sits in a subnet. Label optional components and Route 53 as potentially billable.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/architecture/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why label arrows?</p>
+<p>What should a diagram reveal?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 61: Cloud Practitioner-style practice questions</h2><h3>Learning objectives</h3>
+<p>Practice foundation questions and explain elimination reasoning.</p>
+<h3>Concepts</h3>
+<p>Exam-style MCQs test service choice, permissions, cost and architecture. Use scenarios: identify the goal, constraints and service responsibilities; eliminate unrelated services. Free practice questions teach reasoning without requiring a paid certification.</p>
+<h3>Real-world example</h3>
+<p>A private object storage use case points to S3; a relational managed database points to RDS, with customer-managed schemas and access.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Answer three scenarios: store images, connect private app to relational DB, alert on high CPU. 2. Name the service, risk and validation evidence for each. 3. Compare your answers with S3, RDS and CloudWatch documentation. 4. Take daily quiz and explain each wrong answer.</li></ol>
+<h3>Expected result</h3>
+<p>S3, RDS, CloudWatch respectively, with an access/cost review for each.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If multiple services could work, state assumptions and tradeoffs. Use free material and official exam guide; no exam booking is required.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which service is suited to object storage?</p>
+<p>Which service helps alarm on EC2 CPU?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 62: AWS troubleshooting practice</h2><h3>Learning objectives</h3>
+<p>Troubleshoot cloud service issues in a structured order.</p>
+<h3>Concepts</h3>
+<p>Cloud failures can involve identity, network, configuration or application. Use symptom, evidence, hypothesis, smallest safe test and rollback. An AccessDenied error differs from a connection timeout; check identity and exact action/resource before changing permissions.</p>
+<h3>Real-world example</h3>
+<p>An app can reach S3 but GetObject is denied; increasing CPU cannot grant access.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Make a three-row incident table: S3 403, EC2 SSH timeout, Lambda input error. 2. For each list first read-only check and a safe correction. 3. Rehearse a local 404 with Day 18 server or parse a synthetic log. 4. Record expected verification.</li></ol>
+<h3>Expected result</h3>
+<p>403 -&gt; caller and policy; timeout -&gt; routing/SG/listener; function input -&gt; event/schema/logs.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not broaden IAM permissions or open all ports to diagnose. Review logs without exposing credentials.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What first helps diagnose AccessDenied?</p>
+<p>What should a fix include?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 63: Weeks 5-9 review and cleanup audit</h2><h3>Learning objectives</h3>
+<p>Review the AWS block and reconcile cleanup inventory.</p>
+<h3>Concepts</h3>
+<p>Cleanup is a dependency-aware lifecycle task. Deleting an instance may leave volume, snapshot, address or log resources. A tagged inventory improves traceability but tags alone are not proof of ownership. Recheck billing after reporting catches up.</p>
+<h3>Real-world example</h3>
+<p>A staged project uses an S3 bucket and CDN; disabling and deleting the distribution precedes removing the origin objects.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Review Days 29–62. 2. Create a fictional inventory with Region, service, resource ID, tag, dependency, created-by and status. 3. Mark unknown or shared resources do-not-remove. 4. Simulate cleanup ordering and document zero remaining lab resources. Optional real account: inspect Billing and tagged resources read-only; remove only confirmed lab resources following service guides. Take weekly quiz.</li></ol>
+<h3>Expected result</h3>
+<p>A reviewed cleanup worksheet with no uncontrolled deletion. Label simulation clearly.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never delete a resource because a name merely resembles yours. Verify backups and dependencies; budget alerts do not stop charges.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-view-budget.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should happen to an unknown resource?</p>
+<p>When should you recheck billing?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 53: Which architecture keeps S3 objects private?<ol type='A'><li>SSH from all IPs</li><li>CloudFront with controlled origin access</li><li>Publicly readable everything</li></ol></li><li>Day 53: What makes an acceptance criterion useful?<ol type='A'><li>It is observable and testable</li><li>It is vague</li><li>It only names a tool</li></ol></li><li>Day 54: What should you check when CSS is missing?<ol type='A'><li>Asset URL and HTTP status</li><li>Change root password</li><li>Increase CPU always</li></ol></li><li>Day 54: Why upload only expected files?<ol type='A'><li>Make the bucket public</li><li>Disable encryption</li><li>Avoid leaking secrets or unrelated data</li></ol></li><li>Day 55: What does OAC authorize?<ol type='A'><li>Every anonymous direct S3 request</li><li>SSH login</li><li>CloudFront access to the S3 origin</li></ol></li><li>Day 55: Why wait after disabling a distribution?<ol type='A'><li>Git needs a commit</li><li>Configuration changes must propagate</li><li>S3 has no objects</li></ol></li><li>Day 56: What should a portfolio say about a local simulation?<ol type='A'><li>Omit all validation</li><li>Identify it as local practice</li><li>Claim it ran on AWS</li></ol></li><li>Day 56: What is a useful README?<ol type='A'><li>Reproducible setup, validation and cleanup</li><li>Only screenshots</li><li>Only a service list</li></ol></li><li>Day 57: What is user data for?<ol type='A'><li>Initialize an instance at launch</li><li>Replace all IAM policies</li><li>Set AWS monthly price</li></ol></li><li>Day 57: What verifies web delivery?<ol type='A'><li>An instance name alone</li><li>A private key alone</li><li>HTTP response and expected content</li></ol></li><li>Day 58: What is the role of a health check?<ol type='A'><li>Encrypt all disks automatically</li><li>Create a DNS domain</li><li>Identify eligible healthy targets</li></ol></li><li>Day 58: What does maximum capacity bound?<ol type='A'><li>IAM user passwords</li><li>How many instances the scaling group may request</li><li>Every AWS charge</li></ol></li><li>Day 59: What API response indicates invalid client data?<ol type='A'><li>A subnet mask</li><li>400</li><li>200 always</li></ol></li><li>Day 59: What does an API gateway route to?<ol type='A'><li>Configured backend integration</li><li>A Git commit only</li><li>Every IAM role</li></ol></li><li>Day 60: Why label arrows?<ol type='A'><li>Explain interactions and protocol</li><li>Make all resources free</li><li>Replace testing</li></ol></li><li>Day 60: What should a diagram reveal?<ol type='A'><li>Account secrets</li><li>Every unrelated icon</li><li>Trust and availability boundaries</li></ol></li><li>Day 61: Which service is suited to object storage?<ol type='A'><li>IAM</li><li>Route 53</li><li>S3</li></ol></li><li>Day 61: Which service helps alarm on EC2 CPU?<ol type='A'><li>An AMI</li><li>CloudWatch</li><li>Git</li></ol></li><li>Day 62: What first helps diagnose AccessDenied?<ol type='A'><li>Disable all security groups</li><li>Caller identity and relevant permission</li><li>Increase disk size</li></ol></li><li>Day 62: What should a fix include?<ol type='A'><li>A verification test and rollback</li><li>Only a guess</li><li>Delete all resources</li></ol></li><li>Day 63: What should happen to an unknown resource?<ol type='A'><li>Investigate ownership before deletion</li><li>Delete immediately</li><li>Publish its credentials</li></ol></li><li>Day 63: When should you recheck billing?<ol type='A'><li>Only at signup</li><li>Never</li><li>After cleanup and reporting catches up</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>CloudFront with controlled origin access - OAC can authorize CloudFront to access private S3.</li><li>It is observable and testable - Tests show whether a deliverable works.</li><li>Asset URL and HTTP status - The path and content type help diagnose delivery.</li><li>Avoid leaking secrets or unrelated data - Selective upload reduces exposure.</li><li>CloudFront access to the S3 origin - Origin access control restricts origin access.</li><li>Configuration changes must propagate - Deployment state must be safe before removal.</li><li>Identify it as local practice - Accurate evidence communicates skill honestly.</li><li>Reproducible setup, validation and cleanup - Documentation helps another person reproduce the work.</li><li>Initialize an instance at launch - User data supplies boot-time configuration.</li><li>HTTP response and expected content - Service tests validate deployment.</li><li>Identify eligible healthy targets - Traffic should avoid unhealthy targets.</li><li>How many instances the scaling group may request - Capacity limits constrain scaling, not all billing.</li><li>400 - 400 describes an invalid request.</li><li>Configured backend integration - Routing selects an integration.</li><li>Explain interactions and protocol - Clear arrows connect design to actual behavior.</li><li>Trust and availability boundaries - Boundaries aid security and reliability review.</li><li>S3 - S3 stores objects in buckets.</li><li>CloudWatch - CloudWatch supports metrics and alarms.</li><li>Caller identity and relevant permission - Authorization requires matching policy.</li><li>A verification test and rollback - Safe fixes are observable and reversible where possible.</li><li>Investigate ownership before deletion - Unknown resources may be shared.</li><li>After cleanup and reporting catches up - Billing data can arrive after resource changes.</li></ol></article></body></html>

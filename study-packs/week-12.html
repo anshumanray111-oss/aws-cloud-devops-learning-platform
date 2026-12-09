@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 12: Terraform</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 12: Terraform</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 78 - Infrastructure as Code and Terraform installation</li><li>Day 79 - Terraform providers and resources (local first)</li><li>Day 80 - Terraform variables and outputs</li><li>Day 81 - Terraform state</li><li>Day 82 - Terraform AWS provider basics</li><li>Day 83 - Terraform lab: deploy a small AWS stack</li><li>Day 84 - Project 3: Terraform automation and destroy</li></ul></section><article><h2>Day 78: Infrastructure as Code and Terraform installation</h2><h3>Learning objectives</h3>
+<p>Explain infrastructure as code and verify Terraform installation.</p>
+<h3>Concepts</h3>
+<p>IaC stores desired infrastructure definitions as versioned files. Terraform compares desired configuration to state and provider observations, then proposes changes in a plan. Review the plan before apply. Use local resources first; AWS provider actions can create bills.</p>
+<h3>Real-world example</h3>
+<p>A local output or file can teach the plan/apply lifecycle without a cloud account.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run terraform version if installed. 2. Read official install guide for Ubuntu and select approved installation. 3. Explain init, validate, plan, apply and destroy on paper. Do not run Terraform against an AWS account today.</li></ol>
+<pre><code>terraform version</code></pre>
+<h3>Expected result</h3>
+<p>Terraform version or documented installation blocker; sequence understood.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If not installed, use the supplied HCL and paper plan. Avoid copying unknown binaries. Provider downloads require network access.</p>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does plan do?</p>
+<p>Why start with local resources?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 79: Terraform providers and resources (local first)</h2><h3>Learning objectives</h3>
+<p>Use providers/resources and a reusable local Terraform module.</p>
+<h3>Concepts</h3>
+<p>A provider supplies resource operations; resource blocks declare desired objects. Terraform&#x27;s built-in terraform_data resource supports lifecycle practice without external providers. Modules group a configuration behind inputs and outputs. Modules can be called locally and versioned.</p>
+<h3>Real-world example</h3>
+<p>A module transforms a service name into configuration metadata, making repeated designs consistent.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/terraform-local. 2. Inspect main.tf and modules/service/main.tf. 3. If Terraform is available, run init, validate and plan. 4. Review the output and apply only the local terraform_data resource. Verify output, then destroy this local state when finished.</li></ol>
+<pre><code>terraform init
+terraform validate
+terraform plan -out=local.plan
+terraform apply local.plan
+terraform output
+terraform destroy</code></pre>
+<h3>Expected result</h3>
+<p>One local logical resource, output name and port; no cloud provider or fee.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Run only from the supplied local project directory. Remove plan/state artifacts after confirmable local cleanup; do not commit state.</p>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/language/modules" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is a module?</p>
+<p>Which resource uses Terraform&#x27;s built-in provider?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 80: Terraform variables and outputs</h2><h3>Learning objectives</h3>
+<p>Parameterize infrastructure using typed variables, validation and outputs.</p>
+<h3>Concepts</h3>
+<p>Variables accept input values, types document accepted values, validation rejects invalid input and outputs expose intended results. Use safe defaults and avoid exposing secret outputs. Variable assignment can be supplied per run without editing module internals.</p>
+<h3>Real-world example</h3>
+<p>A service module accepts port 8080 and name demo; an invalid port should fail validation.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Inspect variables.tf in projects/terraform-local. 2. Run terraform plan -var=&#x27;service_name=demo-web&#x27; -var=&#x27;port=8081&#x27;. 3. Compare with default. 4. Try port=70000 and inspect validation error. Apply is unnecessary.</li></ol>
+<pre><code>terraform plan -var=&#x27;service_name=demo-web&#x27; -var=&#x27;port=8081&#x27;
+terraform plan -var=&#x27;port=70000&#x27;</code></pre>
+<h3>Expected result</h3>
+<p>Valid plan reflects custom name/port; invalid port rejected.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Initialize project first. Avoid entering sensitive values on shell command lines, which can persist in history.</p>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/language/values/variables" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does variable validation do?</p>
+<p>Why use outputs?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 81: Terraform state</h2><h3>Learning objectives</h3>
+<p>Explain Terraform state, remote backend concepts and locking.</p>
+<h3>Concepts</h3>
+<p>State maps configuration addresses to managed objects and tracks details needed for plans. State files can contain sensitive information even for outputs marked sensitive. Remote backends may support shared storage and locking, depending on backend; preserve access controls and backups. Never edit state casually.</p>
+<h3>Real-world example</h3>
+<p>Two people changing the same state without coordination risk conflicting updates.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Review the local project after apply. 2. Run terraform state list and terraform show on its demo-only state. 3. Draw remote backend, authorized clients and lock. 4. Add .terraform/, state, plans and secrets to .gitignore. Destroy the local exercise from its own directory.</li></ol>
+<pre><code>terraform state list
+terraform show
+# After reviewing this local-only lab:
+terraform destroy</code></pre>
+<h3>Expected result</h3>
+<p>Expected module.service.terraform_data.config address before destroy; no resources afterward.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not show real sensitive state to others. A remote backend can incur cost; local project does not need it.</p>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/language/manage-sensitive-data" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why keep state out of Git?</p>
+<p>Why use a lock when supported?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 82: Terraform AWS provider basics</h2><h3>Learning objectives</h3>
+<p>Understand AWS provider configuration and safe resource planning.</p>
+<h3>Concepts</h3>
+<p>The AWS provider translates HCL declarations into AWS API operations. Provider settings include Region and credential discovery. Use approved short-lived credentials rather than literal keys. init may fetch the provider; validate checks configuration; planning can call read APIs. Never assume a preview is free of all side effects outside Terraform.</p>
+<h3>Real-world example</h3>
+<p>A project describes tagged VPC and subnets before considering EC2. A local alternative models the same fields with terraform_data.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Open projects/terraform-aws-design and inspect main.tf. 2. Identify provider, VPC, subnet and tags. 3. Compare each with a route diagram. 4. Use projects/terraform-local for runnable lifecycle. Optional live: after account/pricing approval configure temporary profile and init/validate/plan only; do not apply blindly.</li></ol>
+<pre><code># In approved AWS design folder only, if provider/network available:
+# terraform init
+# terraform validate
+# terraform plan -out=review.plan</code></pre>
+<h3>Expected result</h3>
+<p>A written mapping of HCL to network components. No AWS resources required.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Provider credentials come from approved configuration. If AccessDenied, check permissions and account context. Provider download/plan may need internet.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/tutorials/configuration-language/configure-providers" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Where should AWS access keys be placed?</p>
+<p>What must be reviewed before apply?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 83: Terraform lab: deploy a small AWS stack</h2><h3>Learning objectives</h3>
+<p>Design a small VPC stack and rehearse a safe deployment.</p>
+<h3>Concepts</h3>
+<p>Terraform resources have dependencies when attributes reference another resource. A VPC and subnet with local routes can illustrate topology without paid gateways; cloud resources still require pricing and eligibility review. A live stack should be tagged and explicitly scoped.</p>
+<h3>Real-world example</h3>
+<p>Subnet references vpc_id from the VPC resource; Terraform creates the VPC first and removes subnet before VPC.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Study the provided AWS design HCL. 2. Use the local module to model VPC CIDR and subnet CIDR on paper; validate non-overlap with Day 40. 3. Optional live: confirm account/Region/pricing and clean workspace; terraform init, validate, plan -out=review.plan; inspect exactly VPC/subnet only; apply only if you choose; verify tagged resources in VPC console. Do not add NAT, endpoints, EC2 or public IP. Review destroy plan and destroy only this stack; verify both resources removed and billing.</li></ol>
+<pre><code># Optional live commands in the AWS design folder only:
+# terraform plan -out=review.plan
+# terraform apply review.plan
+# terraform plan -destroy
+# terraform destroy</code></pre>
+<h3>Expected result</h3>
+<p>A topology design and local evidence, or optional actual tagged VPC/subnet verification and teardown.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If validation fails, check CIDR and provider version. If destroy fails, inspect dependencies; do not manually delete shared resources.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-build" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What determines dependency order?</p>
+<p>What should be removed in optional cleanup?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 84: Project 3: Terraform automation and destroy</h2><h3>Learning objectives</h3>
+<p>Complete Terraform portfolio deliverable with reproducible validation.</p>
+<h3>Concepts</h3>
+<p>IaC evidence includes readable configuration, module structure, declared variables, plan review, validation and teardown. State and plans are sensitive artifacts; screenshots and sanitized output suffice. A project README distinguishes local versus live execution.</p>
+<h3>Real-world example</h3>
+<p>A local module validates flow and a separately labeled AWS design demonstrates infrastructure knowledge.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Run local project&#x27;s init/validate/plan/apply/output if Terraform available. 2. Execute destroy after review. 3. Fill README with evidence, architecture, costs and known limitations. 4. Confirm Git exclusions before optional publishing. 5. Take Week 12 assessment.</li></ol>
+<pre><code>terraform validate
+terraform plan
+# After verifying local-only configuration:
+terraform apply
+terraform output
+terraform destroy</code></pre>
+<h3>Expected result</h3>
+<p>Successful local lifecycle with documented results, or clearly labeled review only if tooling unavailable.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If plan differs from README, update explanation. Do not upload plan/state or claim AWS deployment unless actually verified.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/tutorials" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should infrastructure portfolio evidence include?</p>
+<p>What does destroy use to identify targets?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 78: What does plan do?<ol type='A'><li>Shows proposed changes</li><li>Automatically applies all changes</li><li>Deletes state</li></ol></li><li>Day 78: Why start with local resources?<ol type='A'><li>Create more EC2 instances</li><li>Avoid code</li><li>Practice lifecycle without cloud fees</li></ol></li><li>Day 79: What is a module?<ol type='A'><li>An EC2 private key</li><li>A DNS record</li><li>A reusable configuration unit</li></ol></li><li>Day 79: Which resource uses Terraform&#x27;s built-in provider?<ol type='A'><li>aws_db_instance</li><li>terraform_data</li><li>aws_instance</li></ol></li><li>Day 80: What does variable validation do?<ol type='A'><li>Deletes all history</li><li>Rejects unsupported input</li><li>Automatically creates IAM users</li></ol></li><li>Day 80: Why use outputs?<ol type='A'><li>Expose intended results for consumers</li><li>Publish passwords by default</li><li>Disable tests</li></ol></li><li>Day 81: Why keep state out of Git?<ol type='A'><li>It can contain sensitive data and mutable resource mapping</li><li>It is always empty</li><li>It is a static README</li></ol></li><li>Day 81: Why use a lock when supported?<ol type='A'><li>Open network ports</li><li>Reduce all cloud costs</li><li>Prevent competing state writes</li></ol></li><li>Day 82: Where should AWS access keys be placed?<ol type='A'><li>In public main.tf</li><li>In a README</li><li>Approved credential provider, not HCL</li></ol></li><li>Day 82: What must be reviewed before apply?<ol type='A'><li>Only file name</li><li>The proposed changes, identity, cost and cleanup</li><li>Only syntax</li></ol></li><li>Day 83: What determines dependency order?<ol type='A'><li>The dashboard color</li><li>References between resource attributes</li><li>Alphabetical file order alone</li></ol></li><li>Day 83: What should be removed in optional cleanup?<ol type='A'><li>Only verified resources of this stack</li><li>Every account VPC</li><li>All state files before destroy</li></ol></li><li>Day 84: What should infrastructure portfolio evidence include?<ol type='A'><li>Plan, validation, output and cleanup</li><li>Raw credentials</li><li>Unverified claim of deployment</li></ol></li><li>Day 84: What does destroy use to identify targets?<ol type='A'><li>An arbitrary all-account query</li><li>GitHub username</li><li>Configuration and state</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Shows proposed changes - Plan is a preview to review.</li><li>Practice lifecycle without cloud fees - Local practice reinforces IaC concepts safely.</li><li>A reusable configuration unit - Modules group resource definitions with inputs/outputs.</li><li>terraform_data - terraform_data stores metadata in state without cloud services.</li><li>Rejects unsupported input - Validation catches bad inputs early.</li><li>Expose intended results for consumers - Outputs communicate selected values.</li><li>It can contain sensitive data and mutable resource mapping - State needs protected access and coordination.</li><li>Prevent competing state writes - Locks coordinate concurrent changes.</li><li>Approved credential provider, not HCL - Credential discovery avoids literal secrets.</li><li>The proposed changes, identity, cost and cleanup - Review the full deployment context.</li><li>References between resource attributes - References create graph dependencies.</li><li>Only verified resources of this stack - Use known scoped state and verify teardown.</li><li>Plan, validation, output and cleanup - Evidence demonstrates controlled lifecycle.</li><li>Configuration and state - Terraform operates on objects represented in its state/configuration.</li></ol></article></body></html>

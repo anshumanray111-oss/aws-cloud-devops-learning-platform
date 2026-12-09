@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 21: Career Preparation</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 21: Career Preparation</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 106 - AWS interview questions</li><li>Day 107 - Linux and networking interview questions</li><li>Day 108 - DevOps tools interview questions</li><li>Day 109 - Explaining your projects</li><li>Day 110 - Resume preparation</li><li>Day 111 - GitHub and LinkedIn portfolio</li><li>Day 112 - Mock interview and job-search plan</li></ul></section><article><h2>Day 106: AWS interview questions</h2><h3>Learning objectives</h3>
+<p>Prepare AWS service and architecture interview answers.</p>
+<h3>Concepts</h3>
+<p>Use a definition, use case, constraint and verification example. AWS interviews often test distinctions: EC2 vs Lambda, S3 vs EBS, SG vs NACL, IAM roles vs users, and cost safeguards. Explain tradeoffs and your practical experience clearly.</p>
+<h3>Real-world example</h3>
+<p>Question: how would you host a static website securely? Explain S3 object origin, CloudFront delivery, least privilege and cost/cleanup.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write 60-second answers for EC2, S3, VPC, IAM and CloudWatch. 2. For each give one example from your actual coursework and one tradeoff. 3. Record yourself explaining private access and budget alerts. 4. Take daily quiz.</li></ol>
+<h3>Expected result</h3>
+<p>Five concise answers with correct service purpose and evidence.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If asked about production, state your training experience accurately. Avoid claiming credentials or professional responsibilities you do not have.</p>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/certification/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which AWS service stores files as objects?</p>
+<p>Who manages IAM permission choices?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 107: Linux and networking interview questions</h2><h3>Learning objectives</h3>
+<p>Explain Linux operations and networking troubleshooting verbally.</p>
+<h3>Concepts</h3>
+<p>Entry-level operations interviews often ask about permissions, processes, disk and networking. Explain command purpose, expected output and next step. An incident answer should gather evidence before changes.</p>
+<h3>Real-world example</h3>
+<p>An app is unreachable. Check listener with ss, hostname with getent, request with curl and then relevant filter/route/logs.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Explain chmod 640, ps, df, grep, IP CIDR, DNS, TCP and HTTP in your own words. 2. Rehearse a local 404 versus connection refused. 3. Record a 90-second incident answer and verify the commands used.</li></ol>
+<pre><code>ss -ltn
+ip route
+getent hosts localhost</code></pre>
+<h3>Expected result</h3>
+<p>Clear command interpretations and distinct troubleshooting layers.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If you do not know a command, explain how you would consult docs and test safely rather than guess.</p>
+<h3>Free resource</h3>
+<p><a href="https://ubuntu.com/tutorials/command-line-for-beginners" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does chmod 640 allow group members?</p>
+<p>What does a 404 typically indicate?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 108: DevOps tools interview questions</h2><h3>Learning objectives</h3>
+<p>Prepare Python, Git, Docker, Terraform and CI/CD interview answers.</p>
+<h3>Concepts</h3>
+<p>For each tool explain its purpose, an example, one failure mode and safe correction. Python automates logic; Git records versions; Docker packages compatible runtimes; Terraform plans infrastructure; CI validates changes and delivery. Discuss state, secrets, rollback and tests.</p>
+<h3>Real-world example</h3>
+<p>If a Terraform plan shows an unexpected delete, stop and inspect configuration/state and identity before applying.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draft five tool comparisons: Python function vs script, commit vs push, image vs container, plan vs apply, CI vs deployment. 2. Rehearse merge conflict and failed test recovery. 3. Give a precise answer about OIDC and Terraform state. 4. Review actual project evidence.</li></ol>
+<h3>Expected result</h3>
+<p>Five interview-ready explanations and one scenario response.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Use evidence from local work if live AWS deployment was optional. Never reveal secret values in demonstrations.</p>
+<h3>Free resource</h3>
+<p><a href="https://developer.hashicorp.com/terraform/language" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What is the difference between image and container?</p>
+<p>What should you do with an unexpected destructive plan?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 109: Explaining your projects</h2><h3>Learning objectives</h3>
+<p>Present projects using a structured problem-action-result narrative.</p>
+<h3>Concepts</h3>
+<p>Interviewers need to understand your contribution, design choices, verification and limitations. A project explanation can follow situation, task, actions and results. Describe specific evidence and next improvement; use measured numbers only when recorded.</p>
+<h3>Real-world example</h3>
+<p>For the local capstone, describe the goal, service, unit tests, local health check, IaC design and cleanup. Mention optional AWS deployment only if actually completed.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Pick three delivered projects. 2. Write a 90-second story for each with problem, action, evidence, challenge and lesson. 3. Record audio or rehearse with a friend. 4. Prepare one diagram or README per project.</li></ol>
+<h3>Expected result</h3>
+<p>Three project narratives grounded in actual practice evidence.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Avoid describing hypothetical results as measured. If tooling was unavailable, discuss design and how you would verify.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What makes a project story credible?</p>
+<p>How should you explain a failed test?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 110: Resume preparation</h2><h3>Learning objectives</h3>
+<p>Build a truthful entry-level cloud/DevOps resume.</p>
+<h3>Concepts</h3>
+<p>A resume should match role requirements with verified skills and projects. Use action verbs, scope and observable result. Separate employment experience, education, training and personal projects. Quantify only measured outcomes; avoid ATS keyword lists that you cannot explain.</p>
+<h3>Real-world example</h3>
+<p>Example: Built a local Python HTTP service with unit tests and container configuration; verified health endpoint and documented a rollback procedure. Adapt only if performed.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Select one junior job description. 2. Map requirements to actual evidence and gaps. 3. Draft a summary, skills and three project bullets. 4. Remove secrets, private identifiers and unsupported claims. 5. Keep a plain-text-friendly version.</li></ol>
+<h3>Expected result</h3>
+<p>A one-page draft with truthful project bullets and targeted keywords.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not claim certification, production deployments or proficiency you have not attained. Revise bullets after completing exercises.</p>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/careers/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What belongs in a project bullet?</p>
+<p>When should you quantify a result?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 111: GitHub and LinkedIn portfolio</h2><h3>Learning objectives</h3>
+<p>Prepare a clean GitHub portfolio and professional profile.</p>
+<h3>Concepts</h3>
+<p>A portfolio repository should have meaningful names, source, README, architecture, tests and evidence. Remove local environments, state, credentials and private logs. A profile can summarize learning goals and link repositories after review. Publishing is optional and must be authorized by you.</p>
+<h3>Real-world example</h3>
+<p>A README with local run commands and honest validation status makes a beginner project reproducible.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Review three project folders and their ignore rules. 2. Create a checklist of public-safe files and exclude state/keys. 3. Draft repository descriptions and a LinkedIn headline reflecting beginner cloud/DevOps learning. 4. Optional create public repositories and push only reviewed files from your own account.</li></ol>
+<pre><code>git status --short
+git diff --cached --stat</code></pre>
+<h3>Expected result</h3>
+<p>Safe repository checklist and prepared profile text. No publication required.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If a secret entered history, stop publication and rotate/revoke through authorized account procedures; deleting only the latest file is insufficient.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should never be uploaded?</p>
+<p>What should your profile claim?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 112: Mock interview and job-search plan</h2><h3>Learning objectives</h3>
+<p>Complete final review, mock interview and next learning plan.</p>
+<h3>Concepts</h3>
+<p>Interview readiness combines fundamentals, troubleshooting, explanation and reproducibility. Review questions you missed, practice under time limits and track gaps. Build a weekly application plan with realistic roles and continued learning; certification is optional and exams may cost money.</p>
+<h3>Real-world example</h3>
+<p>A mock interview asks one Linux, one network, one AWS and one DevOps scenario, followed by a project walkthrough.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Take Week 16 assessment and review incorrect answers. 2. Rehearse four technical scenarios and a capstone presentation. 3. Audit all day records and explicitly mark only completed work. 4. Export progress backup. 5. List three target roles, five skill gaps and a four-week practice plan.</li></ol>
+<h3>Expected result</h3>
+<p>A truthful study record, exported backup, mock interview score and next-step plan.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>A 112-day roadmap builds foundations; it does not guarantee a job. Continue practice where evidence is weak. No paid certification needed.</p>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/training/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should determine a learner&#x27;s completion status?</p>
+<p>What should you do with missed interview topics?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 106: Which AWS service stores files as objects?<ol type='A'><li>EBS</li><li>IAM</li><li>S3</li></ol></li><li>Day 106: Who manages IAM permission choices?<ol type='A'><li>The network router</li><li>The customer</li><li>Only AWS</li></ol></li><li>Day 107: What does chmod 640 allow group members?<ol type='A'><li>No access</li><li>Read</li><li>Write and execute</li></ol></li><li>Day 107: What does a 404 typically indicate?<ol type='A'><li>Resource missing on reachable HTTP server</li><li>DNS always failed</li><li>CPU necessarily overloaded</li></ol></li><li>Day 108: What is the difference between image and container?<ol type='A'><li>Image is template; container is an instance</li><li>They are unrelated AWS accounts</li><li>Image means a running process only</li></ol></li><li>Day 108: What should you do with an unexpected destructive plan?<ol type='A'><li>Apply blindly</li><li>Delete state first</li><li>Stop and review the change before apply</li></ol></li><li>Day 109: What makes a project story credible?<ol type='A'><li>Invented metrics</li><li>Unrelated certificates</li><li>Specific actual actions and evidence</li></ol></li><li>Day 109: How should you explain a failed test?<ol type='A'><li>Invent a success log</li><li>Describe cause, correction and verification</li><li>Hide it</li></ol></li><li>Day 110: What belongs in a project bullet?<ol type='A'><li>Every unrelated tool</li><li>Action, scope and verified outcome</li><li>Unverified years of experience</li></ol></li><li>Day 110: When should you quantify a result?<ol type='A'><li>When you measured it</li><li>Always invent a percentage</li><li>Never show evidence</li></ol></li><li>Day 111: What should never be uploaded?<ol type='A'><li>Credentials and sensitive state</li><li>Safe source code</li><li>A sanitized README</li></ol></li><li>Day 111: What should your profile claim?<ol type='A'><li>Unverified production experience</li><li>Every technology in a job posting</li><li>Skills and projects you can explain and verify</li></ol></li><li>Day 112: What should determine a learner&#x27;s completion status?<ol type='A'><li>Opening a page automatically</li><li>A generated outline</li><li>Their explicit verified study activity</li></ol></li><li>Day 112: What should you do with missed interview topics?<ol type='A'><li>Mark all topics mastered</li><li>Record gaps and schedule focused practice</li><li>Hide them</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>S3 - S3 is object storage.</li><li>The customer - Customer policy choices follow shared responsibility.</li><li>Read - 4 means read for group.</li><li>Resource missing on reachable HTTP server - The HTTP response reached the client.</li><li>Image is template; container is an instance - An image provides the source for container creation.</li><li>Stop and review the change before apply - Plan review prevents unintended infrastructure changes.</li><li>Specific actual actions and evidence - Concrete evidence supports claims.</li><li>Describe cause, correction and verification - Explaining diagnosis shows practical understanding.</li><li>Action, scope and verified outcome - Specific facts help a reviewer assess skills.</li><li>When you measured it - Measurement supports truthful claims.</li><li>Credentials and sensitive state - Secret data does not belong in a public repository.</li><li>Skills and projects you can explain and verify - Accurate claims build trust.</li><li>Their explicit verified study activity - The learner decides when requirements are met.</li><li>Record gaps and schedule focused practice - Deliberate review improves readiness.</li></ol></article></body></html>

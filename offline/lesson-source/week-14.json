@@ -1,0 +1,177 @@
+[
+ [
+  92,
+  "Choose useful service metrics, objectives and alerts.",
+  "Monitoring measures behavior over time. Availability, latency, error rate and saturation are useful signals. A service-level indicator is a measured behavior; an objective is a target for that indicator. Alerts should represent actionable symptoms rather than every tiny fluctuation.",
+  "For 1000 requests and five errors, success rate is 99.5%. Compare to your service objective and record error count and latency.",
+  "1. Run the sample calculation. 2. Change errors to 20 and compare. 3. Draft a dashboard for requests, errors, latency and CPU, and identify which signals need alarms. 4. Decide a reasonable review window.",
+  "requests=1000\nerrors=5\nprint(f'Success: {(requests-errors)/requests*100:.1f}%')",
+  "Success: 99.5%; with 20 errors 98.0%.",
+  "Guard division by zero for no requests and distinguish no data from perfect health. Monitor costs for live metrics and alarms.",
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+  [
+   "What is a service-level indicator?",
+   "Measured service behavior",
+   "An IAM credential",
+   "A Dockerfile",
+   "An indicator quantifies user-relevant behavior."
+  ],
+  [
+   "Why avoid alerts on every spike?",
+   "Reduce noise and focus on actionable problems",
+   "Hide all failures",
+   "Eliminate monitoring",
+   "Transient events can cause unnecessary alerts."
+  ]
+ ],
+ [
+  93,
+  "Analyze structured logs and connect events to incidents.",
+  "Useful logs include timestamp, severity, request identifier and safe context. Structured JSON is easier to filter programmatically. Never record passwords, authorization headers or personal data unnecessarily. Select relevant timestamps and correlate with metrics and releases.",
+  "Three sample requests contain one error linked to a request ID. A filter identifies the failed request without revealing payload secrets.",
+  "1. Save the local Python example. 2. Run it to filter errors, then count severity. 3. Write a log retention and redaction policy for a fictional service. 4. If using CloudWatch later, scope query and review ingest/query/retention prices.",
+  "logs=[{'time':'10:00','level':'INFO','id':'r1'},{'time':'10:01','level':'ERROR','id':'r2'},{'time':'10:03','level':'INFO','id':'r3'}]\nprint([r for r in logs if r['level']=='ERROR'])",
+  "One ERROR record with id r2.",
+  "Normalize time zone and validate log shape. Do not copy real logs containing secrets into a portfolio.",
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
+  [
+   "Which field helps correlate requests?",
+   "Request identifier",
+   "Root password",
+   "Docker image color",
+   "IDs link related events."
+  ],
+  [
+   "Why redact logs?",
+   "Reduce sensitive data exposure",
+   "Make errors invisible",
+   "Disable authentication",
+   "Logs can be retained and accessed by many systems."
+  ]
+ ],
+ [
+  94,
+  "Apply operational least privilege, patching and secure defaults.",
+  "Operational security includes identity control, network restrictions, patched trusted images, encryption, backup verification and auditable changes. Defense in depth assumes one safeguard may fail. Changes should be scoped and validated.",
+  "An internet-facing app uses a non-root container, limited network exposure, private data and monitored failed requests.",
+  "1. Review the provided container-app Dockerfile and README. 2. Identify runtime user, exposed port, build context exclusions and dependencies. 3. Make a threat-control-evidence matrix. 4. Draft a patching change with test and rollback. No real secrets used.",
+  "",
+  "A security review with four concrete improvements and evidence.",
+  "Do not scan or change systems you do not own. Keep credentials, state, keys and private logs out of public evidence.",
+  "https://docs.docker.com/build/building/best-practices/",
+  [
+   "Why run a service as a non-root user?",
+   "Reduce privileges and potential impact",
+   "Automatically patch every vulnerability",
+   "Avoid HTTPS",
+   "Limited privileges reduce blast radius."
+  ],
+  [
+   "What is defense in depth?",
+   "Multiple complementary safeguards",
+   "One universal password",
+   "A larger CPU",
+   "Layered controls address different failure modes."
+  ]
+ ],
+ [
+  95,
+  "Audit a least-privilege IAM design and identify risky grants.",
+  "Audit identity policies against intended job duties. Look for wildcard actions/resources, unused access, long-lived credentials and unclear trust. Effective access includes other policy layers, so a review must state its scope. CloudTrail can help verify changes.",
+  "A backup reader needs GetObject on a particular prefix; s3:* on * is far broader than required.",
+  "1. Draft an imagined broad S3 policy with s3:* on *. 2. Replace it with the limited read-only statement below. 3. List three allowed/denied example requests and identify contexts where additional policy could matter. 4. Write evidence from an imagined CloudTrail change event.",
+  "{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::example-lab/reports/*\"}",
+  "Read reports/a allowed in simple model; write and unrelated prefix denied.",
+  "Never modify real IAM policies without owner review, tested fallback and authorization. This is a design exercise.",
+  "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+  [
+   "What violates least privilege?",
+   "Wildcard rights where narrow scope suffices",
+   "Read-only scoped object action",
+   "MFA",
+   "Broad unnecessary rights increase risk."
+  ],
+  [
+   "Why examine trust separately from permissions?",
+   "They control assumption and resulting actions respectively",
+   "They are always identical",
+   "Only trust determines billing",
+   "Role assumption differs from what session can do."
+  ]
+ ],
+ [
+  96,
+  "Use an incident lifecycle: detect, triage, mitigate, recover and learn.",
+  "Incidents require scope and impact assessment, ownership, communication, evidence preservation and a minimal mitigation. Validate recovery with user-facing checks. A post-incident review captures causes, timeline and improvements without hiding uncertainty.",
+  "An API returns 500 after a configuration change; revert only the change, validate health and preserve the before/after evidence.",
+  "1. Run the local container-app or Day 18 server. 2. Request a missing endpoint and note response. 3. Simulate a deployment mistake by editing a disposable copy of an HTML page. 4. Restore known-good copy and validate response/content. 5. Write a timeline and mitigation/recovery report.",
+  "",
+  "Clear distinction between symptom, cause, corrective action and recovery evidence.",
+  "Do not intentionally disrupt shared services. Confirm impact and maintain a rollback path before changes.",
+  "https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html",
+  [
+   "What comes before making changes?",
+   "Confirm scope and gather evidence",
+   "Disable all controls",
+   "Delete all logs",
+   "Triage prevents unnecessary harm."
+  ],
+  [
+   "What demonstrates recovery?",
+   "Repeat the user-facing check successfully",
+   "A green terminal color",
+   "An unverified guess",
+   "Validation confirms observed service behavior."
+  ]
+ ],
+ [
+  97,
+  "Calculate resource usage scenarios and propose cost optimizations.",
+  "Cost optimization matches capacity and retention to need. Measure utilization, use appropriate sizing, avoid unnecessary data transfer and remove unused resources only after approval. Savings plans/reservations are commitments, so verify requirements and pricing before purchasing. A beginner course requires no purchase.",
+  "A fictional job runs 20 instead of 100 hours after scheduling; compute cost reduces under constant unit rate but storage may remain.",
+  "1. Calculate hypothetical compute cost before/after. 2. Add fixed storage cost. 3. Rank three improvements: stop idle compute, reduce unneeded copies, choose caching. 4. Explain tradeoffs with availability and retention.",
+  "rate=0.03\nfor hours in [100,20]:\n    print(round(hours*rate+2,2))",
+  "5.0 and 2.6 hypothetical units. Not an AWS price quote.",
+  "Check real prices and service eligibility. Do not delete production backups or commit to a paid plan merely to meet a cost target.",
+  "https://aws.amazon.com/aws-cost-management/",
+  [
+   "Why can storage cost remain when compute stops?",
+   "Storage lifecycle is independent",
+   "IAM roles bill every minute",
+   "DNS removes disks",
+   "Retained resources still occupy storage."
+  ],
+  [
+   "What is the first optimization step?",
+   "Measure actual usage and requirements",
+   "Buy a commitment blindly",
+   "Delete all backups",
+   "Evidence guides cost tradeoffs."
+  ]
+ ],
+ [
+  98,
+  "Validate backup recovery and review disaster recovery concepts.",
+  "Recovery Point Objective (RPO) describes tolerated data loss in time; Recovery Time Objective (RTO) describes target time to restore service. A backup is valuable only if it can be restored and verified. Document owner, location, retention, restoration steps and a recovery test.",
+  "Daily backup may imply up to a day of lost changes in a scenario; a restore drill measures if service meets its RTO.",
+  "1. In a new directory create a sample report, copy to backup and calculate hash. 2. Alter the live file. 3. Restore to a separate path and compare. 4. Time your manual steps; record observed recovery and proposed RPO/RTO. 5. Take weekly quiz.",
+  "lab=$(mktemp -d \"$HOME/recover98.XXXXXX\")\ncd \"$lab\"\nprintf 'important demo\\n' > report.txt\ncp report.txt backup.txt\nprintf 'corrupt example\\n' > report.txt\ncp backup.txt restored.txt\ncmp backup.txt restored.txt\nsha256sum backup.txt restored.txt",
+  "Identical hash and cmp success; restore evidence recorded. No AWS snapshots created.",
+  "Restore to a new path first to protect the original. Check dependencies and permissions; actual disaster recovery includes more than file backup.",
+  "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html",
+  [
+   "What does RPO describe?",
+   "Tolerated data loss in time",
+   "Time to install Docker",
+   "Monthly bill cap",
+   "RPO measures recovery point relative to failure."
+  ],
+  [
+   "Why perform restore tests?",
+   "Verify backup data can be recovered",
+   "Erase all versions",
+   "Skip incident plan",
+   "Recovery tests prove usability."
+  ]
+ ]
+]

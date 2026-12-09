@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Week 5: AWS identity, compute and storage</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Week 5: AWS identity, compute and storage</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 29 - Cloud concepts revisited; create a safe AWS account; budgets and MFA</li><li>Day 30 - AWS global infrastructure: Regions, AZs, edge locations</li><li>Day 31 - IAM: users, groups and policies</li><li>Day 32 - IAM: roles, least privilege and credentials</li><li>Day 33 - EC2 concepts: instances, AMIs, instance types</li><li>Day 34 - EC2 lab: launch, connect and terminate (safely)</li><li>Day 35 - EBS volumes, snapshots and Week 5 review</li></ul></section><article><h2>Day 29: Cloud concepts revisited; create a safe AWS account; budgets and MFA</h2><h3>Learning objectives</h3>
+<p>Choose a safe account setup and identify cost controls before deployment.</p>
+<h3>Concepts</h3>
+<p>An AWS account is a billing and security boundary. Root identity is powerful; use MFA, avoid root access keys, and use a delegated identity for daily work. Free-plan eligibility and service availability depend on your account; a budget notification may arrive after charges.</p>
+<h3>Real-world example</h3>
+<p>A learning account with a small budget alert can still accrue costs before the alert arrives; the safest default is no deployed resources.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Read AWS Free Tier documentation and the Pricing Calculator. 2. On paper record account plan, allowed Region, proposed services, maximum spend (zero if required) and teardown. 3. Optional: if you already have an account, inspect Billing, enable MFA, configure a budget notification only after reviewing any associated cost, and verify recipient. No cloud resource is required.</li></ol>
+<h3>Expected result</h3>
+<p>A one-page cost guardrail checklist and account protection plan.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never paste passwords or keys into notes. If account eligibility is unclear, stay with local labs. Review billing after cleanup.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Does a budget alert cap spending?</p>
+<p>Which identity should be reserved for necessary account tasks?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 30: AWS global infrastructure: Regions, AZs, edge locations</h2><h3>Learning objectives</h3>
+<p>Distinguish Regions, Availability Zones and edge locations.</p>
+<h3>Concepts</h3>
+<p>A Region is a geographic service area; Availability Zones are isolated locations within a Region connected by low-latency links. Edge locations serve content near users. Resources may be regional, zonal or global. Region selection depends on latency, residency, availability and pricing.</p>
+<h3>Real-world example</h3>
+<p>An app serves India users from Mumbai Region with two Availability Zones, while a CDN caches content near viewers.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw two AZ boxes inside a Region and a CDN edge outside. 2. Add a web server in each AZ and a regional storage service. 3. Simulate failure of one AZ; explain how traffic reaches the other. 4. Compare two Regions on service availability and pricing using official pages.</li></ol>
+<h3>Expected result</h3>
+<p>A diagram and a short justification for region and multi-AZ placement.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not assume a Region has every service or same price. No live deployment.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which contains Availability Zones?</p>
+<p>What can edge caching improve?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 31: IAM: users, groups and policies</h2><h3>Learning objectives</h3>
+<p>Interpret IAM policy statements, action, resource and condition.</p>
+<h3>Concepts</h3>
+<p>IAM policies describe allowed or denied API actions. An implicit deny applies without an applicable allow. Explicit deny overrides allow. A policy attached to an identity can grant limited access; groups organize permissions for IAM users. Resource policies and other policy layers also affect effective access.</p>
+<h3>Real-world example</h3>
+<p>Allow s3:GetObject on arn:aws:s3:::example-training/readme.txt does not permit s3:PutObject or reading unrelated objects.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write the policy example on paper or in a local JSON file. 2. Decide whether GetObject on readme.txt, PutObject on readme.txt and GetObject on other.txt should pass, assuming no other policies. 3. Add an explicit deny for the example object and reevaluate.</li></ol>
+<pre><code>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:&quot;s3:GetObject&quot;,&quot;Resource&quot;:&quot;arn:aws:s3:::example-training/readme.txt&quot;}]}</code></pre>
+<h3>Expected result</h3>
+<p>Only the first request is allowed before adding the deny. No real policy was attached.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Policy simulation assumes the listed policies are the only ones. Real access may depend on resource policy, boundary, organization and session policies.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What overrides an applicable allow?</p>
+<p>What does Resource identify?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 32: IAM: roles, least privilege and credentials</h2><h3>Learning objectives</h3>
+<p>Explain role assumption, temporary credentials and least privilege.</p>
+<h3>Concepts</h3>
+<p>Roles are assumable identities with permission and trust policies. A workload can obtain temporary credentials through a role rather than store keys in files. The trust policy limits who can assume the role; permissions limit what the resulting session can do. Secrets Manager stores secrets and supports rotation patterns but the service can incur charges.</p>
+<h3>Real-world example</h3>
+<p>An EC2 app can receive an instance role permitted to read a specific S3 object, avoiding permanent access keys.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Draw caller -&gt; role trust check -&gt; temporary session -&gt; S3. 2. List permitted actions and exact resource. 3. Compare a hard-coded secret with a role-based approach. 4. Draft a credential review checklist: MFA, scope, expiration, location and removal.</li></ol>
+<h3>Expected result</h3>
+<p>A least-privilege role design with no real credentials.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Never run cloud actions with root credentials or commit .aws files. No role or secret creation is required.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What establishes who may assume a role?</p>
+<p>What should a workload prefer?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 33: EC2 concepts: instances, AMIs, instance types</h2><h3>Learning objectives</h3>
+<p>Identify EC2 instance components and launch decisions.</p>
+<h3>Concepts</h3>
+<p>EC2 provides virtual compute. An AMI is a launch image; instance type selects CPU, memory and network characteristics. Storage, security group, subnet, public addressing and IAM role are separate decisions. Running compute, attached disks, public addresses and data transfer can have charges.</p>
+<h3>Real-world example</h3>
+<p>A small web server could start with a modest instance type, a Linux AMI, a scoped security group and no oversized disk.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Fill a launch worksheet with Region, AMI, instance type, storage, subnet, inbound rules, credentials, role and tags. 2. Estimate compute, disk, addresses and network charges in the Pricing Calculator. 3. Draw the basic subnet and security-group relationship. No launch today.</li></ol>
+<h3>Expected result</h3>
+<p>A reviewed worksheet and estimated cost assumptions.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Check account plan and recent prices. Avoid assuming a label such as micro guarantees free use.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What selects CPU and memory?</p>
+<p>What does an AMI provide?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 34: EC2 lab: launch, connect and terminate (safely)</h2><h3>Learning objectives</h3>
+<p>Describe a safe EC2 lifecycle and troubleshoot SSH.</p>
+<h3>Concepts</h3>
+<p>SSH needs a reachable server, correct security-group rule, username and key or an approved session method. Stopping compute can leave storage and addressing charges; termination destroys the instance and may delete configured volumes.</p>
+<h3>Real-world example</h3>
+<p>Connection timeout often signals routing or firewall; permission denied signals identity or key issues.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<p>Free route: 1. In WSL run ssh -V. 2. Practice reading generated sample SSH errors, inspect the Day 33 launch worksheet, and draw TCP 22 from trusted source. Optional live lab only if account eligibility and all costs are reviewed: open EC2 Launch instance, choose eligible Linux AMI/type, minimal storage, unique lab tag, restrict SSH source to your own IP, and launch. Use console Connect instructions. Record hostname/uptime. Terminate the tagged test instance immediately after confirming it is yours; verify attached volumes, snapshots, public IPs and security groups in the same Region, removing only lab resources. Review Billing afterwards.</p>
+<pre><code>ssh -V
+hostname
+uptime</code></pre>
+<h3>Expected result</h3>
+<p>Local version and host output; optional live result is a successful shell connection followed by termination evidence.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Do not open SSH to the world or share a private key. If public access is unsafe, skip the live lab.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which symptom often indicates authentication failure?</p>
+<p>After termination what should be checked?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 35: EBS volumes, snapshots and Week 5 review</h2><h3>Learning objectives</h3>
+<p>Explain block storage, persistence and snapshot restoration.</p>
+<h3>Concepts</h3>
+<p>EBS is network-attached block storage tied to an Availability Zone. A volume has capacity and type; snapshots are point-in-time backups. A snapshot can be used to create another volume, subject to permissions. A stopped instance may retain volumes. Delete-on-termination controls eligible attached volumes.</p>
+<h3>Real-world example</h3>
+<p>A root volume may be deleted on termination while a data volume remains. A snapshot retained for recovery still occupies storage.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a local practice file, then copy it as a snapshot analogue. 2. Change original; compare and restore into a third file. 3. Draw instance-volume-snapshot dependencies and list cleanup order for a fictional lab.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/ebs35.XXXXXX&quot;)
+cd &quot;$lab&quot;
+printf &#x27;version 1\n&#x27; &gt; data.txt
+cp data.txt snapshot.txt
+printf &#x27;version 2\n&#x27; &gt; data.txt
+cp snapshot.txt restored.txt
+cmp snapshot.txt restored.txt</code></pre>
+<h3>Expected result</h3>
+<p>Restored file contains version 1; cmp succeeds.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>This is a file backup analogue, not a real EBS snapshot. Optional live inspection only; verify billing for retained copies.</p>
+<blockquote><strong>AWS cost and security:</strong> The required exercise uses local or fictional data. Before any optional live action, check account/Region, current pricing and eligibility, confirm a narrow resource inventory and intended cleanup, and obtain authorization. Notifications may be delayed. Use short-lived approved credentials and never store secrets in this course. Verify removal and billing afterwards.</blockquote>
+<h3>Free resource</h3>
+<p><a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What can persist after compute is stopped?</p>
+<p>Why restore a backup?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 29: Does a budget alert cap spending?<ol type='A'><li>It deletes all resources</li><li>No, it is a notification</li><li>Yes, always</li></ol></li><li>Day 29: Which identity should be reserved for necessary account tasks?<ol type='A'><li>Root user</li><li>Every developer</li><li>Public anonymous user</li></ol></li><li>Day 30: Which contains Availability Zones?<ol type='A'><li>A Region</li><li>A single security group</li><li>A Git repository</li></ol></li><li>Day 30: What can edge caching improve?<ol type='A'><li>IAM permissions</li><li>EBS encryption keys</li><li>Client latency</li></ol></li><li>Day 31: What overrides an applicable allow?<ol type='A'><li>A different Region</li><li>A larger instance</li><li>Explicit deny</li></ol></li><li>Day 31: What does Resource identify?<ol type='A'><li>A network packet</li><li>Target of a permission</li><li>A user&#x27;s password</li></ol></li><li>Day 32: What establishes who may assume a role?<ol type='A'><li>A Docker image</li><li>Trust policy</li><li>A subnet mask</li></ol></li><li>Day 32: What should a workload prefer?<ol type='A'><li>Temporary role credentials</li><li>Root access keys</li><li>Hard-coded secrets</li></ol></li><li>Day 33: What selects CPU and memory?<ol type='A'><li>Instance type</li><li>Bucket policy</li><li>DNS resolver</li></ol></li><li>Day 33: What does an AMI provide?<ol type='A'><li>Monthly budget</li><li>A DNS zone</li><li>Launch image and associated configuration</li></ol></li><li>Day 34: Which symptom often indicates authentication failure?<ol type='A'><li>No DNS record</li><li>Disk full</li><li>Permission denied</li></ol></li><li>Day 34: After termination what should be checked?<ol type='A'><li>Only the AMI name</li><li>Retained volumes, snapshots and addresses</li><li>Only browser tabs</li></ol></li><li>Day 35: What can persist after compute is stopped?<ol type='A'><li>Nothing ever</li><li>EBS volumes</li><li>Only the browser tab</li></ol></li><li>Day 35: Why restore a backup?<ol type='A'><li>Validate recoverability</li><li>Generate IAM keys</li><li>Change subnet size</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>No, it is a notification - Costs can accrue before notification.</li><li>Root user - Root has broad account privileges.</li><li>A Region - Availability Zones are within a Region.</li><li>Client latency - Cached content can be served closer to clients.</li><li>Explicit deny - Explicit denial takes precedence.</li><li>Target of a permission - Resource limits the objects that actions apply to.</li><li>Trust policy - The trust policy specifies trusted principals/conditions.</li><li>Temporary role credentials - Role sessions limit credential lifetime.</li><li>Instance type - Instance families and sizes determine compute resources.</li><li>Launch image and associated configuration - An AMI supplies an initial machine image.</li><li>Permission denied - The SSH server rejected the identity.</li><li>Retained volumes, snapshots and addresses - Retained resources may cost money.</li><li>EBS volumes - Storage is independent of running compute.</li><li>Validate recoverability - Restore testing demonstrates usable data.</li></ol></article></body></html>

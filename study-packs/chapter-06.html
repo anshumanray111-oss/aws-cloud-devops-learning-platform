@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 6: Python for Automation</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 6: Python for Automation</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 22 - Python setup, variables and data types</li><li>Day 23 - Python conditions and loops</li><li>Day 24 - Python functions and modules</li><li>Day 25 - Python file handling</li></ul></section><article><h2>Day 22: Python setup, variables and data types</h2><h3>Learning objectives</h3>
+<p>Verify Python and distinguish strings, numbers, lists and dictionaries.</p>
+<h3>Concepts</h3>
+<p>Python runs a script through its interpreter. Variables refer to objects. Data types determine supported operations. A list is ordered and a dictionary maps keys to values. Use a virtual environment to isolate dependencies; standard library scripts need no downloaded packages.</p>
+<h3>Real-world example</h3>
+<p>An infrastructure inventory may be a dictionary with name, region and running flag. A list can contain many inventory records.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Check version. 2. Create a practice directory and virtual environment. 3. Run a simple type and inventory example in the environment. 4. Deactivate.</li></ol>
+<pre><code>python3 --version
+lab=$(mktemp -d &quot;$HOME/py22.XXXXXX&quot;)
+cd &quot;$lab&quot;
+python3 -m venv .venv
+source .venv/bin/activate
+python -c &quot;r={&#x27;name&#x27;:&#x27;demo&#x27;,&#x27;running&#x27;:True,&#x27;cpu&#x27;:2}; print(r[&#x27;name&#x27;],type(r[&#x27;cpu&#x27;])); print([r])&quot;
+deactivate</code></pre>
+<h3>Expected result</h3>
+<p>demo, &lt;class &#x27;int&#x27;&gt;, and a list containing the dictionary.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If venv is unavailable, run python3 directly for this standard-library lab; consult Ubuntu package guidance before installing python3-venv.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Which type maps keys to values?</p>
+<p>Why use venv?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 23: Python conditions and loops</h2><h3>Learning objectives</h3>
+<p>Use branching and loops to classify and summarize data.</p>
+<h3>Concepts</h3>
+<p>if/elif/else selects a branch; for iterates through a collection; while repeats until a condition changes. Compare values using == and assign using =. Indentation defines blocks. A list of resource records can be filtered by state and summarized without touching live AWS.</p>
+<h3>Real-world example</h3>
+<p>An inventory of three mock servers has two running and one stopped. The script reports running names and total count.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Write the Python script below into inventory.py in a fresh local folder. 2. Run it. 3. Change one stopped item to running and observe the new count.</li></ol>
+<pre><code>servers=[(&#x27;web&#x27;,&#x27;running&#x27;),(&#x27;db&#x27;,&#x27;stopped&#x27;),(&#x27;api&#x27;,&#x27;running&#x27;)]
+running=[]
+for name,state in servers:
+    if state==&#x27;running&#x27;:
+        running.append(name)
+print(&#x27;, &#x27;.join(running))
+print(len(running))</code></pre>
+<h3>Expected result</h3>
+<p>web, api then 2; after change count 3.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If IndentationError occurs, use four spaces consistently. Avoid iterating and deleting from a list at the same time.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What separates Python code blocks?</p>
+<p>What does len(running) count?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 24: Python functions and modules</h2><h3>Learning objectives</h3>
+<p>Create functions, import modules and handle expected exceptions.</p>
+<h3>Concepts</h3>
+<p>A function accepts arguments and returns a value. Modules group related functions; import reuses library code. Exceptions represent failures. Catch only expected exceptions so unrelated bugs remain visible. An entry-point guard prevents a module from running its command-line behavior on import.</p>
+<h3>Real-world example</h3>
+<p>A resource tag parser should reject incomplete input without crashing an entire report.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Save the following as sizes.py. 2. Run it; then alter the inputs. 3. Import the function from the same folder to confirm the main block does not run.</li></ol>
+<pre><code>def parse_size(value):
+    try:
+        size=int(value)
+    except ValueError:
+        return None
+    return size if size&gt;=0 else None
+
+if __name__==&#x27;__main__&#x27;:
+    for item in [&#x27;42&#x27;,&#x27;bad&#x27;,&#x27;-1&#x27;]:
+        print(item,parse_size(item))</code></pre>
+<h3>Expected result</h3>
+<p>42 42; bad None; -1 None.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If import fails, ensure you run Python from the same folder. Avoid a filename that shadows a standard module such as json.py.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does return do?</p>
+<p>Why catch ValueError specifically?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 25: Python file handling</h2><h3>Learning objectives</h3>
+<p>Read structured JSON and write a report safely.</p>
+<h3>Concepts</h3>
+<p>Files should be opened with a context manager so they close even on error. JSON is a portable format for lists and dictionaries. CSV suits tabular exports. Use explicit encoding, validate fields and never read or log real secrets in practice data.</p>
+<h3>Real-world example</h3>
+<p>A local JSON inventory is transformed into a count of running resources.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Save the Python code as report.py in a new directory. 2. Execute twice. 3. Open report.txt. 4. Add another sample server and rerun.</li></ol>
+<pre><code>import json
+from pathlib import Path
+source=Path(&#x27;sample.json&#x27;)
+source.write_text(json.dumps([{&#x27;name&#x27;:&#x27;web&#x27;,&#x27;state&#x27;:&#x27;running&#x27;},{&#x27;name&#x27;:&#x27;db&#x27;,&#x27;state&#x27;:&#x27;stopped&#x27;}]),encoding=&#x27;utf-8&#x27;)
+with source.open(encoding=&#x27;utf-8&#x27;) as f:
+    items=json.load(f)
+count=sum(item[&#x27;state&#x27;]==&#x27;running&#x27; for item in items)
+Path(&#x27;report.txt&#x27;).write_text(f&#x27;Running: {count}\n&#x27;,encoding=&#x27;utf-8&#x27;)</code></pre>
+<h3>Expected result</h3>
+<p>report.txt contains Running: 1; script replaces its own sample files.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>Use a unique lab folder; write_text overwrites. Invalid JSON raises JSONDecodeError, so inspect the source before editing a real report.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>Why use with open(...)?</p>
+<p>Which format stores nested key/value data?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 22: Which type maps keys to values?<ol type='A'><li>int</li><li>bool</li><li>dict</li></ol></li><li>Day 22: Why use venv?<ol type='A'><li>Automatically provision AWS</li><li>Isolate project dependencies</li><li>Encrypt source code</li></ol></li><li>Day 23: What separates Python code blocks?<ol type='A'><li>AWS tags</li><li>Indentation</li><li>Curly braces only</li></ol></li><li>Day 23: What does len(running) count?<ol type='A'><li>Items in the list</li><li>File size</li><li>CPU cores</li></ol></li><li>Day 24: What does return do?<ol type='A'><li>Passes a value back to the caller</li><li>Prints automatically</li><li>Creates an AWS resource</li></ol></li><li>Day 24: Why catch ValueError specifically?<ol type='A'><li>Hide every exception</li><li>Disable validation</li><li>Handle expected conversion failures</li></ol></li><li>Day 25: Why use with open(...)?<ol type='A'><li>It encrypts every file</li><li>It creates a Git branch</li><li>It closes the file reliably</li></ol></li><li>Day 25: Which format stores nested key/value data?<ol type='A'><li>An inode permission</li><li>JSON</li><li>An IP address</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>dict - A dict stores key/value pairs.</li><li>Isolate project dependencies - Virtual environments isolate installed packages.</li><li>Indentation - Indentation is syntax.</li><li>Items in the list - len returns the length of the collection.</li><li>Passes a value back to the caller - Return exits the function with a result.</li><li>Handle expected conversion failures - Specific handling exposes unrelated bugs.</li><li>It closes the file reliably - The context manager manages cleanup.</li><li>JSON - JSON supports structured objects.</li></ol></article></body></html>

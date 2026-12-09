@@ -1,0 +1,177 @@
+[
+ [
+  29,
+  "Choose a safe account setup and identify cost controls before deployment.",
+  "An AWS account is a billing and security boundary. Root identity is powerful; use MFA, avoid root access keys, and use a delegated identity for daily work. Free-plan eligibility and service availability depend on your account; a budget notification may arrive after charges.",
+  "A learning account with a small budget alert can still accrue costs before the alert arrives; the safest default is no deployed resources.",
+  "1. Read AWS Free Tier documentation and the Pricing Calculator. 2. On paper record account plan, allowed Region, proposed services, maximum spend (zero if required) and teardown. 3. Optional: if you already have an account, inspect Billing, enable MFA, configure a budget notification only after reviewing any associated cost, and verify recipient. No cloud resource is required.",
+  "",
+  "A one-page cost guardrail checklist and account protection plan.",
+  "Never paste passwords or keys into notes. If account eligibility is unclear, stay with local labs. Review billing after cleanup.",
+  "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html",
+  [
+   "Does a budget alert cap spending?",
+   "No, it is a notification",
+   "Yes, always",
+   "It deletes all resources",
+   "Costs can accrue before notification."
+  ],
+  [
+   "Which identity should be reserved for necessary account tasks?",
+   "Root user",
+   "Every developer",
+   "Public anonymous user",
+   "Root has broad account privileges."
+  ]
+ ],
+ [
+  30,
+  "Distinguish Regions, Availability Zones and edge locations.",
+  "A Region is a geographic service area; Availability Zones are isolated locations within a Region connected by low-latency links. Edge locations serve content near users. Resources may be regional, zonal or global. Region selection depends on latency, residency, availability and pricing.",
+  "An app serves India users from Mumbai Region with two Availability Zones, while a CDN caches content near viewers.",
+  "1. Draw two AZ boxes inside a Region and a CDN edge outside. 2. Add a web server in each AZ and a regional storage service. 3. Simulate failure of one AZ; explain how traffic reaches the other. 4. Compare two Regions on service availability and pricing using official pages.",
+  "",
+  "A diagram and a short justification for region and multi-AZ placement.",
+  "Do not assume a Region has every service or same price. No live deployment.",
+  "https://aws.amazon.com/about-aws/global-infrastructure/",
+  [
+   "Which contains Availability Zones?",
+   "A Region",
+   "A single security group",
+   "A Git repository",
+   "Availability Zones are within a Region."
+  ],
+  [
+   "What can edge caching improve?",
+   "Client latency",
+   "IAM permissions",
+   "EBS encryption keys",
+   "Cached content can be served closer to clients."
+  ]
+ ],
+ [
+  31,
+  "Interpret IAM policy statements, action, resource and condition.",
+  "IAM policies describe allowed or denied API actions. An implicit deny applies without an applicable allow. Explicit deny overrides allow. A policy attached to an identity can grant limited access; groups organize permissions for IAM users. Resource policies and other policy layers also affect effective access.",
+  "Allow s3:GetObject on arn:aws:s3:::example-training/readme.txt does not permit s3:PutObject or reading unrelated objects.",
+  "1. Write the policy example on paper or in a local JSON file. 2. Decide whether GetObject on readme.txt, PutObject on readme.txt and GetObject on other.txt should pass, assuming no other policies. 3. Add an explicit deny for the example object and reevaluate.",
+  "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::example-training/readme.txt\"}]}",
+  "Only the first request is allowed before adding the deny. No real policy was attached.",
+  "Policy simulation assumes the listed policies are the only ones. Real access may depend on resource policy, boundary, organization and session policies.",
+  "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+  [
+   "What overrides an applicable allow?",
+   "Explicit deny",
+   "A different Region",
+   "A larger instance",
+   "Explicit denial takes precedence."
+  ],
+  [
+   "What does Resource identify?",
+   "Target of a permission",
+   "A user's password",
+   "A network packet",
+   "Resource limits the objects that actions apply to."
+  ]
+ ],
+ [
+  32,
+  "Explain role assumption, temporary credentials and least privilege.",
+  "Roles are assumable identities with permission and trust policies. A workload can obtain temporary credentials through a role rather than store keys in files. The trust policy limits who can assume the role; permissions limit what the resulting session can do. Secrets Manager stores secrets and supports rotation patterns but the service can incur charges.",
+  "An EC2 app can receive an instance role permitted to read a specific S3 object, avoiding permanent access keys.",
+  "1. Draw caller -> role trust check -> temporary session -> S3. 2. List permitted actions and exact resource. 3. Compare a hard-coded secret with a role-based approach. 4. Draft a credential review checklist: MFA, scope, expiration, location and removal.",
+  "",
+  "A least-privilege role design with no real credentials.",
+  "Never run cloud actions with root credentials or commit .aws files. No role or secret creation is required.",
+  "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+  [
+   "What establishes who may assume a role?",
+   "Trust policy",
+   "A subnet mask",
+   "A Docker image",
+   "The trust policy specifies trusted principals/conditions."
+  ],
+  [
+   "What should a workload prefer?",
+   "Temporary role credentials",
+   "Root access keys",
+   "Hard-coded secrets",
+   "Role sessions limit credential lifetime."
+  ]
+ ],
+ [
+  33,
+  "Identify EC2 instance components and launch decisions.",
+  "EC2 provides virtual compute. An AMI is a launch image; instance type selects CPU, memory and network characteristics. Storage, security group, subnet, public addressing and IAM role are separate decisions. Running compute, attached disks, public addresses and data transfer can have charges.",
+  "A small web server could start with a modest instance type, a Linux AMI, a scoped security group and no oversized disk.",
+  "1. Fill a launch worksheet with Region, AMI, instance type, storage, subnet, inbound rules, credentials, role and tags. 2. Estimate compute, disk, addresses and network charges in the Pricing Calculator. 3. Draw the basic subnet and security-group relationship. No launch today.",
+  "",
+  "A reviewed worksheet and estimated cost assumptions.",
+  "Check account plan and recent prices. Avoid assuming a label such as micro guarantees free use.",
+  "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+  [
+   "What selects CPU and memory?",
+   "Instance type",
+   "Bucket policy",
+   "DNS resolver",
+   "Instance families and sizes determine compute resources."
+  ],
+  [
+   "What does an AMI provide?",
+   "Launch image and associated configuration",
+   "Monthly budget",
+   "A DNS zone",
+   "An AMI supplies an initial machine image."
+  ]
+ ],
+ [
+  34,
+  "Describe a safe EC2 lifecycle and troubleshoot SSH.",
+  "SSH needs a reachable server, correct security-group rule, username and key or an approved session method. Stopping compute can leave storage and addressing charges; termination destroys the instance and may delete configured volumes.",
+  "Connection timeout often signals routing or firewall; permission denied signals identity or key issues.",
+  "Free route: 1. In WSL run ssh -V. 2. Practice reading generated sample SSH errors, inspect the Day 33 launch worksheet, and draw TCP 22 from trusted source. Optional live lab only if account eligibility and all costs are reviewed: open EC2 Launch instance, choose eligible Linux AMI/type, minimal storage, unique lab tag, restrict SSH source to your own IP, and launch. Use console Connect instructions. Record hostname/uptime. Terminate the tagged test instance immediately after confirming it is yours; verify attached volumes, snapshots, public IPs and security groups in the same Region, removing only lab resources. Review Billing afterwards.",
+  "ssh -V\nhostname\nuptime",
+  "Local version and host output; optional live result is a successful shell connection followed by termination evidence.",
+  "Do not open SSH to the world or share a private key. If public access is unsafe, skip the live lab.",
+  "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html",
+  [
+   "Which symptom often indicates authentication failure?",
+   "Permission denied",
+   "No DNS record",
+   "Disk full",
+   "The SSH server rejected the identity."
+  ],
+  [
+   "After termination what should be checked?",
+   "Retained volumes, snapshots and addresses",
+   "Only browser tabs",
+   "Only the AMI name",
+   "Retained resources may cost money."
+  ]
+ ],
+ [
+  35,
+  "Explain block storage, persistence and snapshot restoration.",
+  "EBS is network-attached block storage tied to an Availability Zone. A volume has capacity and type; snapshots are point-in-time backups. A snapshot can be used to create another volume, subject to permissions. A stopped instance may retain volumes. Delete-on-termination controls eligible attached volumes.",
+  "A root volume may be deleted on termination while a data volume remains. A snapshot retained for recovery still occupies storage.",
+  "1. Create a local practice file, then copy it as a snapshot analogue. 2. Change original; compare and restore into a third file. 3. Draw instance-volume-snapshot dependencies and list cleanup order for a fictional lab.",
+  "lab=$(mktemp -d \"$HOME/ebs35.XXXXXX\")\ncd \"$lab\"\nprintf 'version 1\\n' > data.txt\ncp data.txt snapshot.txt\nprintf 'version 2\\n' > data.txt\ncp snapshot.txt restored.txt\ncmp snapshot.txt restored.txt",
+  "Restored file contains version 1; cmp succeeds.",
+  "This is a file backup analogue, not a real EBS snapshot. Optional live inspection only; verify billing for retained copies.",
+  "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html",
+  [
+   "What can persist after compute is stopped?",
+   "EBS volumes",
+   "Only the browser tab",
+   "Nothing ever",
+   "Storage is independent of running compute."
+  ],
+  [
+   "Why restore a backup?",
+   "Validate recoverability",
+   "Generate IAM keys",
+   "Change subnet size",
+   "Restore testing demonstrates usable data."
+  ]
+ ]
+]

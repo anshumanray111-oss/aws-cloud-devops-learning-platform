@@ -1,0 +1,177 @@
+[
+ [
+  71,
+  "Explain container isolation, image layers and virtual machines.",
+  "VMs virtualize hardware and run guest operating systems. Containers use operating-system isolation and package an application with dependencies; they normally share a kernel. An image is an immutable template; a container is a running or stopped instance with its own writable layer.",
+  "A Python web service plus dependencies can be packaged once and run consistently in compatible environments.",
+  "1. Draw two VMs with their guest OS and two containers sharing an engine. 2. List app files, dependencies, ports, data and config separately. 3. Inspect your local Python script from Day 28; identify what must go into its image.",
+  "",
+  "A diagram and packaging worksheet. No Docker installation needed today.",
+  "Containers are not automatically secure. Avoid privileged mode, unnecessary mounts and exposing engine sockets.",
+  "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+  [
+   "What does a container typically share with its host?",
+   "Kernel",
+   "Every user's password",
+   "The entire root filesystem by default",
+   "Containers isolate processes while sharing a kernel."
+  ],
+  [
+   "What is an image?",
+   "Template used to create containers",
+   "A live VM always",
+   "A network rule",
+   "Images provide the base filesystem and metadata."
+  ]
+ ],
+ [
+  72,
+  "Verify Docker Engine and explain client, daemon and registry.",
+  "The Docker CLI sends requests to a running engine. Images can be downloaded from a registry, built locally and run as containers. Docker Desktop and Engine setup vary by platform and licensing. Use the official Ubuntu/WSL guidance and review access requirements rather than changing system configuration automatically.",
+  "hello-world is a small example to check whether the engine can pull and execute an image.",
+  "1. Check docker --version and docker info if installed. 2. If absent, read official Ubuntu installation guide; choose your own approved installation. 3. If engine is working and internet is permitted, pull/run hello-world using --rm, then inspect local images. Remove the demo image only if desired and not used elsewhere.",
+  "docker --version\ndocker info\ndocker run --rm hello-world\ndocker image ls",
+  "Hello from Docker message, or documented setup blocker. No AWS resources.",
+  "If the daemon is unavailable, check whether it is running and your approved access setup. Docker socket access is powerful; avoid making it world-writable.",
+  "https://docs.docker.com/engine/install/ubuntu/",
+  [
+   "What does docker info inspect?",
+   "The running engine and environment",
+   "AWS billing",
+   "DNS hosted zones",
+   "It reports daemon/system details."
+  ],
+  [
+   "Why use --rm for a disposable container?",
+   "Remove the stopped container after exit",
+   "Delete all images",
+   "Open every port",
+   "It cleans up that container's writable layer."
+  ]
+ ],
+ [
+  73,
+  "Manage image tags, container lifecycle and logs.",
+  "Pull fetches an image, run creates/starts a container, ps lists containers, logs retrieves output, and stop ends a running container. Tags are human-friendly but mutable; digests identify exact image content. Prefer trusted images, pinned releases and least privilege.",
+  "A local web container maps host port 8112 to server port 80 only on loopback.",
+  "1. With Docker ready, run a named disposable nginx container bound to 127.0.0.1. 2. Request it from another terminal and inspect logs. 3. Stop that named container and confirm it is gone. If Docker unavailable, use Day 18 loopback server and describe equivalent lifecycle.",
+  "docker run --rm -d --name course-web73 -p 127.0.0.1:8112:80 nginx:alpine\ncurl -I http://127.0.0.1:8112/\ndocker logs course-web73\ndocker stop course-web73\ndocker ps -a --filter name=course-web73",
+  "HTTP 200, request log, no matching container after stop.",
+  "If the name or port is already in use, choose another unique lab name/port. Do not run docker system prune on shared systems. Image cache may remain.",
+  "https://docs.docker.com/reference/cli/docker/container/run/",
+  [
+   "What does a digest identify?",
+   "Specific image content",
+   "A changing tag only",
+   "A security group",
+   "Digests are content-addressed."
+  ],
+  [
+   "Why bind 127.0.0.1 on host?",
+   "Limit exposure to local access",
+   "Enable global internet access",
+   "Skip authentication",
+   "Loopback minimizes unintended network exposure."
+  ]
+ ],
+ [
+  74,
+  "Build a Dockerfile and understand its instructions.",
+  "FROM selects the base image, WORKDIR selects working directory, COPY includes files, RUN executes build steps, USER sets runtime identity, and CMD supplies default execution. Keep build context small, exclude secrets with .dockerignore, and use a non-root user where practical.",
+  "The provided container app uses Python standard library; no dependency install step is needed inside its image.",
+  "1. Open projects/container-app. 2. Inspect Dockerfile and .dockerignore. 3. If Docker is ready, build and run it on a loopback port. 4. Check /health and stop container. Otherwise run python app.py locally and review image instructions.",
+  "docker build -t course-app:local .\ndocker run --rm --name course-app74 -p 127.0.0.1:8113:8080 course-app:local\n# terminal B: curl http://127.0.0.1:8113/health",
+  "Health response contains status ok. Stop with Ctrl+C in terminal A; image can be retained for later days.",
+  "If COPY fails check build context and .dockerignore. A relative Dockerfile path requires running from correct directory. Review current base image security updates.",
+  "https://docs.docker.com/reference/dockerfile/",
+  [
+   "Which instruction copies project files?",
+   "COPY",
+   "EXPOSE alone",
+   "USER",
+   "COPY adds selected build-context files."
+  ],
+  [
+   "Why use a non-root runtime user?",
+   "Limit privileges if compromised",
+   "Guarantee zero charges",
+   "Avoid testing",
+   "Reduced privilege helps contain damage."
+  ]
+ ],
+ [
+  75,
+  "Distinguish named volumes, bind mounts and Docker networks.",
+  "A container writable layer is disposable. A named volume persists across container removal and can hold application data; a bind mount maps a host path. User-defined bridge networks let containers communicate by name. Review mounts and permissions before exposing host files.",
+  "A disposable container writes a local marker to a volume; a second container confirms the marker persisted.",
+  "1. Create a uniquely named lab volume. 2. Use small Alpine containers to write and read a marker. 3. Remove only that lab volume after verifying content. 4. Draw service-to-service connectivity using an isolated bridge. If Docker unavailable, simulate using a shared directory.",
+  "docker volume create course-vol75\ndocker run --rm -v course-vol75:/data alpine sh -c 'echo hello > /data/marker'\ndocker run --rm -v course-vol75:/data:ro alpine cat /data/marker\ndocker volume rm course-vol75",
+  "hello prints after the first container has exited.",
+  "Ensure volume name is new and owned by this lab. Never remove a volume containing real data; read-only mounts help limit writes.",
+  "https://docs.docker.com/engine/storage/volumes/",
+  [
+   "What persists after removing a container?",
+   "Named volume data",
+   "Every container process",
+   "All temporary ports",
+   "Volumes have independent lifecycle."
+  ],
+  [
+   "What does :ro indicate on a mount?",
+   "Read-only",
+   "Rotate credentials",
+   "Restart only",
+   "Read-only prevents writes through the mount."
+  ]
+ ],
+ [
+  76,
+  "Use Compose to define and inspect a local service stack.",
+  "Compose describes services, networks and volumes declaratively in YAML. It can build images, start services together and report logs, status or health. Explicit port mapping controls accessibility. Compose down removes the stack's containers and default network; named volumes need separate deliberate removal.",
+  "A one-service application with a health check can be reproducibly started from its compose.yaml.",
+  "1. Open projects/container-app. 2. Review compose.yaml, validate with docker compose config. 3. Start with docker compose up --build -d. 4. Check ps, logs and local /health. 5. Run docker compose down from that same folder. If Docker unavailable, run app locally and interpret YAML.",
+  "docker compose config\ndocker compose up --build -d\ndocker compose ps\ncurl http://127.0.0.1:8114/health\ndocker compose logs --tail 10\ndocker compose down",
+  "Healthy app and status ok; stack stopped.",
+  "Compose plugin may be missing or port occupied. Review config before starting. Do not use down -v on a stack with valuable volumes.",
+  "https://docs.docker.com/compose/gettingstarted/",
+  [
+   "What does compose config do?",
+   "Render and validate resolved configuration",
+   "Delete AWS accounts",
+   "Run deployment automatically",
+   "It helps inspect merged configuration."
+  ],
+  [
+   "Why avoid indiscriminate down -v?",
+   "It can delete persistent volumes",
+   "It changes DNS only",
+   "It always costs money",
+   "Volumes may contain durable data."
+  ]
+ ],
+ [
+  77,
+  "Prepare the containerized portfolio application and test it.",
+  "A portfolio container should be reproducible, secure by default and testable. A health endpoint lets a checker determine service availability. A local unit test should exercise response logic without a network. Build tests and runtime smoke tests cover different risks.",
+  "The provided app returns health and a simple portfolio message without credentials or external services.",
+  "1. In projects/container-app run python3 -m unittest -v. 2. Run app locally, verify /health, then stop; optional Docker run/Compose from Days 74–76. 3. Record image/version, test output and cleanup. 4. Review the Week 11 assessment. Week 13 adds GitHub Actions.",
+  "python3 -m unittest -v\npython3 app.py\n# terminal B: curl http://127.0.0.1:8080/health",
+  "Unit tests pass; health JSON status ok. Stop local process after checking.",
+  "If the port is busy set PORT to another local port. Do not commit runtime credentials or generated files.",
+  "https://docs.docker.com/get-started/",
+  [
+   "What does a health endpoint support?",
+   "Service readiness/health checks",
+   "AWS root login",
+   "Git merge conflicts",
+   "Health responses let systems test availability."
+  ],
+  [
+   "Why run both unit and smoke tests?",
+   "They verify logic and running application behavior",
+   "They always create paid resources",
+   "They are the same test",
+   "Different layers catch distinct failures."
+  ]
+ ]
+]

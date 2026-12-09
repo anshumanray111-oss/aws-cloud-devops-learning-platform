@@ -1,0 +1,2466 @@
+{
+  "1": [
+    {
+      "q": "Which cloud model normally leaves operating system patching with the customer?",
+      "choices": [
+        "IaaS",
+        "SaaS",
+        "A fully managed email application"
+      ],
+      "correct": 0,
+      "explanation": "IaaS provides virtual infrastructure; the customer normally maintains the guest operating system."
+    },
+    {
+      "q": "Elasticity means what?",
+      "choices": [
+        "Buying servers permanently",
+        "Growing and shrinking capacity with demand",
+        "A fixed bill"
+      ],
+      "correct": 1,
+      "explanation": "Elasticity adjusts capacity in response to demand."
+    }
+  ],
+  "2": [
+    {
+      "q": "What does a typical AWS budget notification do?",
+      "choices": [
+        "Stops every resource",
+        "Sends an alert",
+        "Guarantees a zero bill"
+      ],
+      "correct": 1,
+      "explanation": "Notifications can arrive after cost accrues. Check pricing and clean up resources."
+    },
+    {
+      "q": "Who patches an EC2 guest OS?",
+      "choices": [
+        "AWS only",
+        "The customer",
+        "The electricity provider"
+      ],
+      "correct": 1,
+      "explanation": "The customer normally maintains the guest operating system under shared responsibility."
+    }
+  ],
+  "3": [
+    {
+      "q": "What is Ubuntu?",
+      "choices": [
+        "A Linux distribution",
+        "The Bash command prompt",
+        "An AWS region"
+      ],
+      "correct": 0,
+      "explanation": "Ubuntu packages the Linux kernel with software and tools."
+    },
+    {
+      "q": "What does a shell do?",
+      "choices": [
+        "Interprets commands",
+        "Stores all cloud backups",
+        "Controls AWS pricing"
+      ],
+      "correct": 0,
+      "explanation": "A shell interprets commands and launches programs."
+    }
+  ],
+  "4": [
+    {
+      "q": "Where do you run wsl --list --verbose?",
+      "choices": [
+        "Windows PowerShell",
+        "Ubuntu Bash",
+        "An IAM policy"
+      ],
+      "correct": 0,
+      "explanation": "The Windows wsl executable reports installed distributions and versions."
+    },
+    {
+      "q": "Which command shows the Linux kernel release?",
+      "choices": [
+        "pwd",
+        "uname -r",
+        "mkdir"
+      ],
+      "correct": 1,
+      "explanation": "uname -r prints kernel release information."
+    }
+  ],
+  "5": [
+    {
+      "q": "In ls -l /tmp, what is /tmp?",
+      "choices": [
+        "An option",
+        "An argument",
+        "The terminal"
+      ],
+      "correct": 1,
+      "explanation": "The directory is the argument; -l is the option."
+    },
+    {
+      "q": "Which quotes expand $HOME?",
+      "choices": [
+        "Single quotes",
+        "Double quotes",
+        "Neither"
+      ],
+      "correct": 1,
+      "explanation": "Double quotes preserve spaces while permitting variable expansion."
+    }
+  ],
+  "6": [
+    {
+      "q": "Which path is absolute?",
+      "choices": [
+        "notes/report.txt",
+        "../notes",
+        "/home/user/notes"
+      ],
+      "correct": 2,
+      "explanation": "An absolute Linux path begins with /."
+    },
+    {
+      "q": "Which command lists hidden entries?",
+      "choices": [
+        "ls -a",
+        "cd -",
+        "touch"
+      ],
+      "correct": 0,
+      "explanation": "The -a option includes entries beginning with a dot."
+    }
+  ],
+  "7": [
+    {
+      "q": "How can you check two files contain identical bytes?",
+      "choices": [
+        "cmp first second",
+        "touch first",
+        "rm second"
+      ],
+      "correct": 0,
+      "explanation": "cmp returns 0 for identical content."
+    },
+    {
+      "q": "What is the safer approach before rm?",
+      "choices": [
+        "Use rm -rf everywhere",
+        "Check the exact target and use rm -i",
+        "Always use sudo"
+      ],
+      "correct": 1,
+      "explanation": "Inspect the target and use an interactive prompt for the practice file."
+    }
+  ],
+  "8": [
+    {
+      "q": "What does >> do?",
+      "choices": [
+        "Appends output",
+        "Overwrites input",
+        "Creates a pipe"
+      ],
+      "correct": 0,
+      "explanation": "Append redirection adds output to the end of a file."
+    },
+    {
+      "q": "What does grep ERROR app.log | wc -l report?",
+      "choices": [
+        "The number of matching lines",
+        "The size of the log in bytes",
+        "Every system error"
+      ],
+      "correct": 0,
+      "explanation": "grep emits matching lines and wc -l counts them."
+    }
+  ],
+  "9": [
+    {
+      "q": "What does chmod 640 grant the owner?",
+      "choices": [
+        "Read and write",
+        "Execute only",
+        "No access"
+      ],
+      "correct": 0,
+      "explanation": "6 is read (4) plus write (2)."
+    },
+    {
+      "q": "What does x on a directory normally allow?",
+      "choices": [
+        "Traversal",
+        "Changing ownership",
+        "Automatic copying"
+      ],
+      "correct": 0,
+      "explanation": "Execute permission on a directory allows traversal, subject to other permissions."
+    }
+  ],
+  "10": [
+    {
+      "q": "Which command reports group membership and UID?",
+      "choices": [
+        "id",
+        "mkdir",
+        "curl"
+      ],
+      "correct": 0,
+      "explanation": "id displays identity and group information."
+    },
+    {
+      "q": "Why use a service account with limited permissions?",
+      "choices": [
+        "To reduce blast radius",
+        "To make all files public",
+        "To bypass security"
+      ],
+      "correct": 0,
+      "explanation": "Limited permissions reduce damage if the service is compromised."
+    }
+  ],
+  "11": [
+    {
+      "q": "What does a PID identify?",
+      "choices": [
+        "A running process",
+        "An EBS volume",
+        "A file mode"
+      ],
+      "correct": 0,
+      "explanation": "A PID identifies a running process in its process namespace."
+    },
+    {
+      "q": "Which process should the lab terminate?",
+      "choices": [
+        "Every sleep process",
+        "The exact demo PID captured from $!",
+        "PID 1"
+      ],
+      "correct": 1,
+      "explanation": "Capture and target only the process started for the exercise."
+    }
+  ],
+  "12": [
+    {
+      "q": "What does apt-get -s install tree do?",
+      "choices": [
+        "Simulates an install",
+        "Always installs tree",
+        "Deletes tree"
+      ],
+      "correct": 0,
+      "explanation": "-s simulates the requested change."
+    },
+    {
+      "q": "What does refreshing package indexes do?",
+      "choices": [
+        "Updates repository metadata",
+        "Upgrades every program immediately",
+        "Changes the Linux username"
+      ],
+      "correct": 0,
+      "explanation": "Refreshing indexes updates available-package information."
+    }
+  ],
+  "13": [
+    {
+      "q": "What does bash -n script.sh do?",
+      "choices": [
+        "Checks syntax without running commands",
+        "Runs in background",
+        "Adds sudo"
+      ],
+      "correct": 0,
+      "explanation": "Bash can parse syntax without executing the script."
+    },
+    {
+      "q": "Why quote \"$target\"?",
+      "choices": [
+        "It prevents word splitting of a path containing spaces",
+        "It always hides the contents",
+        "It runs the target"
+      ],
+      "correct": 0,
+      "explanation": "Quoting preserves the expanded path as a single argument."
+    }
+  ],
+  "14": [
+    {
+      "q": "What does cmp returning 0 prove about two reports?",
+      "choices": [
+        "Their content is identical",
+        "They will never change",
+        "They have the same name"
+      ],
+      "correct": 0,
+      "explanation": "cmp checks byte equality at that moment."
+    },
+    {
+      "q": "Why test a script manually before scheduling it?",
+      "choices": [
+        "To verify behavior and dependencies",
+        "To turn off logs",
+        "To avoid needing a path"
+      ],
+      "correct": 0,
+      "explanation": "Manual verification catches failures before automating execution."
+    }
+  ],
+  "15": [
+    {
+      "q": "How many total addresses in /26?",
+      "choices": [
+        "64",
+        "26",
+        "256"
+      ],
+      "correct": 0,
+      "explanation": "32 minus 26 leaves six bits, so 2^6=64."
+    },
+    {
+      "q": "What does a default route do?",
+      "choices": [
+        "Assigns all DNS names",
+        "Encrypts every packet",
+        "Provides a path for destinations without a more specific route"
+      ],
+      "correct": 2,
+      "explanation": "Routing selects the most specific matching prefix."
+    }
+  ],
+  "16": [
+    {
+      "q": "What is an A record?",
+      "choices": [
+        "A TCP port",
+        "A TLS certificate",
+        "A hostname-to-IPv4 mapping"
+      ],
+      "correct": 2,
+      "explanation": "An A record provides an IPv4 address."
+    },
+    {
+      "q": "What does TTL control?",
+      "choices": [
+        "The number of users",
+        "How long a resolver may cache a record",
+        "The web server's CPU"
+      ],
+      "correct": 1,
+      "explanation": "TTL bounds DNS cache lifetime."
+    }
+  ],
+  "17": [
+    {
+      "q": "Which protocol supplies an ordered byte stream?",
+      "choices": [
+        "DNS",
+        "TCP",
+        "UDP"
+      ],
+      "correct": 1,
+      "explanation": "TCP provides ordering and reliability."
+    },
+    {
+      "q": "What does loopback restrict access to?",
+      "choices": [
+        "The local network namespace/host",
+        "Every internet client",
+        "All AWS regions"
+      ],
+      "correct": 0,
+      "explanation": "127.0.0.1 is local."
+    }
+  ],
+  "18": [
+    {
+      "q": "What does a 404 show?",
+      "choices": [
+        "The requested resource was not found",
+        "DNS lookup necessarily failed",
+        "TLS is disabled"
+      ],
+      "correct": 0,
+      "explanation": "HTTP responded to the request."
+    },
+    {
+      "q": "What does TLS contribute?",
+      "choices": [
+        "Automatic server scaling",
+        "A public IP address",
+        "Encryption and server authentication"
+      ],
+      "correct": 2,
+      "explanation": "TLS protects the transport session."
+    }
+  ],
+  "19": [
+    {
+      "q": "Which layer does a security group protect?",
+      "choices": [
+        "DNS names globally",
+        "A Git commit",
+        "Associated network interfaces"
+      ],
+      "correct": 2,
+      "explanation": "Security groups filter traffic to/from attached resources."
+    },
+    {
+      "q": "What should SSH allow?",
+      "choices": [
+        "No authentication",
+        "Only trusted source addresses where needed",
+        "All ports everywhere"
+      ],
+      "correct": 1,
+      "explanation": "Narrow exposure reduces risk."
+    }
+  ],
+  "20": [
+    {
+      "q": "Which tool checks a local listening TCP socket?",
+      "choices": [
+        "chmod",
+        "ss -ltn",
+        "git log"
+      ],
+      "correct": 1,
+      "explanation": "ss displays sockets."
+    },
+    {
+      "q": "What should you change first during an incident?",
+      "choices": [
+        "Nothing until you gather evidence and scope",
+        "All firewall rules",
+        "All passwords"
+      ],
+      "correct": 0,
+      "explanation": "Evidence guides minimal corrective action."
+    }
+  ],
+  "21": [
+    {
+      "q": "What verifies an application endpoint?",
+      "choices": [
+        "A protocol-level request and expected response",
+        "Only seeing an IP address",
+        "Only checking a Git remote"
+      ],
+      "correct": 0,
+      "explanation": "The request tests the actual behavior."
+    },
+    {
+      "q": "Why write a runbook?",
+      "choices": [
+        "To hide errors",
+        "To skip validation",
+        "Repeatable diagnosis and handover"
+      ],
+      "correct": 2,
+      "explanation": "Documented evidence makes fixes reproducible."
+    }
+  ],
+  "22": [
+    {
+      "q": "Which type maps keys to values?",
+      "choices": [
+        "int",
+        "bool",
+        "dict"
+      ],
+      "correct": 2,
+      "explanation": "A dict stores key/value pairs."
+    },
+    {
+      "q": "Why use venv?",
+      "choices": [
+        "Automatically provision AWS",
+        "Isolate project dependencies",
+        "Encrypt source code"
+      ],
+      "correct": 1,
+      "explanation": "Virtual environments isolate installed packages."
+    }
+  ],
+  "23": [
+    {
+      "q": "What separates Python code blocks?",
+      "choices": [
+        "AWS tags",
+        "Indentation",
+        "Curly braces only"
+      ],
+      "correct": 1,
+      "explanation": "Indentation is syntax."
+    },
+    {
+      "q": "What does len(running) count?",
+      "choices": [
+        "Items in the list",
+        "File size",
+        "CPU cores"
+      ],
+      "correct": 0,
+      "explanation": "len returns the length of the collection."
+    }
+  ],
+  "24": [
+    {
+      "q": "What does return do?",
+      "choices": [
+        "Passes a value back to the caller",
+        "Prints automatically",
+        "Creates an AWS resource"
+      ],
+      "correct": 0,
+      "explanation": "Return exits the function with a result."
+    },
+    {
+      "q": "Why catch ValueError specifically?",
+      "choices": [
+        "Hide every exception",
+        "Disable validation",
+        "Handle expected conversion failures"
+      ],
+      "correct": 2,
+      "explanation": "Specific handling exposes unrelated bugs."
+    }
+  ],
+  "25": [
+    {
+      "q": "Why use with open(...)?",
+      "choices": [
+        "It encrypts every file",
+        "It creates a Git branch",
+        "It closes the file reliably"
+      ],
+      "correct": 2,
+      "explanation": "The context manager manages cleanup."
+    },
+    {
+      "q": "Which format stores nested key/value data?",
+      "choices": [
+        "An inode permission",
+        "JSON",
+        "An IP address"
+      ],
+      "correct": 1,
+      "explanation": "JSON supports structured objects."
+    }
+  ],
+  "26": [
+    {
+      "q": "What does git add do?",
+      "choices": [
+        "Deletes previous history",
+        "Stages changes for the next commit",
+        "Publishes to GitHub"
+      ],
+      "correct": 1,
+      "explanation": "The staging area determines the next snapshot."
+    },
+    {
+      "q": "Which command shows unstaged changes?",
+      "choices": [
+        "git diff",
+        "git push",
+        "git init"
+      ],
+      "correct": 0,
+      "explanation": "git diff compares the working tree with the index."
+    }
+  ],
+  "27": [
+    {
+      "q": "What does a pull request propose?",
+      "choices": [
+        "Review and merge a branch's changes",
+        "Create AWS credentials",
+        "Delete a repository"
+      ],
+      "correct": 0,
+      "explanation": "PRs support collaboration."
+    },
+    {
+      "q": "What should you do after a conflict?",
+      "choices": [
+        "Blindly force push",
+        "Delete .git",
+        "Inspect markers, resolve, stage and commit"
+      ],
+      "correct": 2,
+      "explanation": "Resolve deliberately to preserve intent."
+    }
+  ],
+  "28": [
+    {
+      "q": "What should an empty inventory return?",
+      "choices": [
+        "An AWS charge",
+        "A password",
+        "0"
+      ],
+      "correct": 2,
+      "explanation": "The count of zero elements is zero."
+    },
+    {
+      "q": "What should .gitignore exclude?",
+      "choices": [
+        "Every tested script",
+        "Generated environments and secret files",
+        "All README files"
+      ],
+      "correct": 1,
+      "explanation": "Keep repo focused and exclude private/generated content."
+    }
+  ],
+  "29": [
+    {
+      "q": "Does a budget alert cap spending?",
+      "choices": [
+        "It deletes all resources",
+        "No, it is a notification",
+        "Yes, always"
+      ],
+      "correct": 1,
+      "explanation": "Costs can accrue before notification."
+    },
+    {
+      "q": "Which identity should be reserved for necessary account tasks?",
+      "choices": [
+        "Root user",
+        "Every developer",
+        "Public anonymous user"
+      ],
+      "correct": 0,
+      "explanation": "Root has broad account privileges."
+    }
+  ],
+  "30": [
+    {
+      "q": "Which contains Availability Zones?",
+      "choices": [
+        "A Region",
+        "A single security group",
+        "A Git repository"
+      ],
+      "correct": 0,
+      "explanation": "Availability Zones are within a Region."
+    },
+    {
+      "q": "What can edge caching improve?",
+      "choices": [
+        "IAM permissions",
+        "EBS encryption keys",
+        "Client latency"
+      ],
+      "correct": 2,
+      "explanation": "Cached content can be served closer to clients."
+    }
+  ],
+  "31": [
+    {
+      "q": "What overrides an applicable allow?",
+      "choices": [
+        "A different Region",
+        "A larger instance",
+        "Explicit deny"
+      ],
+      "correct": 2,
+      "explanation": "Explicit denial takes precedence."
+    },
+    {
+      "q": "What does Resource identify?",
+      "choices": [
+        "A network packet",
+        "Target of a permission",
+        "A user's password"
+      ],
+      "correct": 1,
+      "explanation": "Resource limits the objects that actions apply to."
+    }
+  ],
+  "32": [
+    {
+      "q": "What establishes who may assume a role?",
+      "choices": [
+        "A Docker image",
+        "Trust policy",
+        "A subnet mask"
+      ],
+      "correct": 1,
+      "explanation": "The trust policy specifies trusted principals/conditions."
+    },
+    {
+      "q": "What should a workload prefer?",
+      "choices": [
+        "Temporary role credentials",
+        "Root access keys",
+        "Hard-coded secrets"
+      ],
+      "correct": 0,
+      "explanation": "Role sessions limit credential lifetime."
+    }
+  ],
+  "33": [
+    {
+      "q": "What selects CPU and memory?",
+      "choices": [
+        "Instance type",
+        "Bucket policy",
+        "DNS resolver"
+      ],
+      "correct": 0,
+      "explanation": "Instance families and sizes determine compute resources."
+    },
+    {
+      "q": "What does an AMI provide?",
+      "choices": [
+        "Monthly budget",
+        "A DNS zone",
+        "Launch image and associated configuration"
+      ],
+      "correct": 2,
+      "explanation": "An AMI supplies an initial machine image."
+    }
+  ],
+  "34": [
+    {
+      "q": "Which symptom often indicates authentication failure?",
+      "choices": [
+        "No DNS record",
+        "Disk full",
+        "Permission denied"
+      ],
+      "correct": 2,
+      "explanation": "The SSH server rejected the identity."
+    },
+    {
+      "q": "After termination what should be checked?",
+      "choices": [
+        "Only the AMI name",
+        "Retained volumes, snapshots and addresses",
+        "Only browser tabs"
+      ],
+      "correct": 1,
+      "explanation": "Retained resources may cost money."
+    }
+  ],
+  "35": [
+    {
+      "q": "What can persist after compute is stopped?",
+      "choices": [
+        "Nothing ever",
+        "EBS volumes",
+        "Only the browser tab"
+      ],
+      "correct": 1,
+      "explanation": "Storage is independent of running compute."
+    },
+    {
+      "q": "Why restore a backup?",
+      "choices": [
+        "Validate recoverability",
+        "Generate IAM keys",
+        "Change subnet size"
+      ],
+      "correct": 0,
+      "explanation": "Restore testing demonstrates usable data."
+    }
+  ],
+  "36": [
+    {
+      "q": "What identifies an object inside a bucket?",
+      "choices": [
+        "Key",
+        "Subnet",
+        "CPU size"
+      ],
+      "correct": 0,
+      "explanation": "The object key is its name in the bucket."
+    },
+    {
+      "q": "Do slash prefixes require real directories?",
+      "choices": [
+        "Yes, always",
+        "Only when encrypted",
+        "No"
+      ],
+      "correct": 2,
+      "explanation": "S3 organizes keys by prefix."
+    }
+  ],
+  "37": [
+    {
+      "q": "What helps prevent accidental public access?",
+      "choices": [
+        "An extra EC2 CPU",
+        "A larger CIDR",
+        "Block Public Access"
+      ],
+      "correct": 2,
+      "explanation": "It restricts public grants."
+    },
+    {
+      "q": "What can versioning retain?",
+      "choices": [
+        "No objects",
+        "Older object versions",
+        "Only current DNS records"
+      ],
+      "correct": 1,
+      "explanation": "Versioned writes retain earlier versions."
+    }
+  ],
+  "38": [
+    {
+      "q": "What can host static content?",
+      "choices": [
+        "A route table alone",
+        "Object storage or a local file server",
+        "An IAM group alone"
+      ],
+      "correct": 1,
+      "explanation": "Static content requires file delivery."
+    },
+    {
+      "q": "Why keep bucket private with an authorized CDN origin?",
+      "choices": [
+        "Reduce direct public exposure",
+        "Make DNS unnecessary",
+        "Disable HTTPS"
+      ],
+      "correct": 0,
+      "explanation": "The CDN can access the origin through controlled authorization."
+    }
+  ],
+  "39": [
+    {
+      "q": "What is a cache miss?",
+      "choices": [
+        "The edge fetches from the origin",
+        "The origin is always deleted",
+        "A missing password"
+      ],
+      "correct": 0,
+      "explanation": "The needed object is absent from cache."
+    },
+    {
+      "q": "What can DNS hosted zones incur?",
+      "choices": [
+        "Infinite free storage",
+        "Default root credentials",
+        "Charges"
+      ],
+      "correct": 2,
+      "explanation": "Hosted zones and queries may be billed."
+    }
+  ],
+  "40": [
+    {
+      "q": "Where is a subnet located?",
+      "choices": [
+        "All AWS Regions",
+        "One S3 object",
+        "One Availability Zone"
+      ],
+      "correct": 2,
+      "explanation": "A subnet belongs to an AZ."
+    },
+    {
+      "q": "Which route wins, /24 or /0, for a matching address?",
+      "choices": [
+        "Random choice",
+        "/24",
+        "/0"
+      ],
+      "correct": 1,
+      "explanation": "Longest prefix wins."
+    }
+  ],
+  "41": [
+    {
+      "q": "Which filter is stateful?",
+      "choices": [
+        "DNS cache",
+        "Security group",
+        "Network ACL"
+      ],
+      "correct": 1,
+      "explanation": "Security groups track connection return traffic."
+    },
+    {
+      "q": "Why omit NAT gateway in a zero-spend lab?",
+      "choices": [
+        "It may accrue hourly/data fees",
+        "It is an IAM user",
+        "It stores all objects"
+      ],
+      "correct": 0,
+      "explanation": "NAT is a billable managed network service."
+    }
+  ],
+  "42": [
+    {
+      "q": "Can a private DB accept traffic from an allowed app within the VPC?",
+      "choices": [
+        "Yes, with appropriate routes and filtering",
+        "Only through public IP",
+        "Only through S3"
+      ],
+      "correct": 0,
+      "explanation": "Local VPC routing can connect tiers."
+    },
+    {
+      "q": "Why draw return traffic?",
+      "choices": [
+        "It changes storage size",
+        "It encrypts credentials",
+        "Stateless filters may require matching rules"
+      ],
+      "correct": 2,
+      "explanation": "Check both directions for complete communication."
+    }
+  ],
+  "43": [
+    {
+      "q": "What does a primary key do?",
+      "choices": [
+        "Authorizes IAM access",
+        "Reserves an IP",
+        "Identifies a row uniquely"
+      ],
+      "correct": 2,
+      "explanation": "Keys distinguish records."
+    },
+    {
+      "q": "Who designs the application schema on RDS?",
+      "choices": [
+        "The DNS resolver",
+        "The customer",
+        "Only AWS"
+      ],
+      "correct": 1,
+      "explanation": "Managed infrastructure does not design your data model."
+    }
+  ],
+  "44": [
+    {
+      "q": "Why use a private database?",
+      "choices": [
+        "Avoid every charge",
+        "Limit direct internet exposure",
+        "Remove all authentication"
+      ],
+      "correct": 1,
+      "explanation": "Restricting network access reduces attack surface."
+    },
+    {
+      "q": "What may survive instance deletion?",
+      "choices": [
+        "Retained snapshots/backups",
+        "Only login history",
+        "All charges necessarily stop"
+      ],
+      "correct": 0,
+      "explanation": "Retained backups can continue billing."
+    }
+  ],
+  "45": [
+    {
+      "q": "What is a handler?",
+      "choices": [
+        "The function entry point receiving an event",
+        "A VPC CIDR",
+        "A storage bucket"
+      ],
+      "correct": 0,
+      "explanation": "The runtime invokes the named handler."
+    },
+    {
+      "q": "Why design for duplicate events?",
+      "choices": [
+        "DNS always deletes code",
+        "IAM denies all invocations",
+        "Retries or event delivery may repeat work"
+      ],
+      "correct": 2,
+      "explanation": "Idempotency makes repeat processing safe."
+    }
+  ],
+  "46": [
+    {
+      "q": "What should a handler do with invalid input?",
+      "choices": [
+        "Expose credentials",
+        "Retry forever",
+        "Validate and fail clearly"
+      ],
+      "correct": 2,
+      "explanation": "Clear validation prevents obscure failures."
+    },
+    {
+      "q": "Why inspect log groups after deleting a function?",
+      "choices": [
+        "They control DNS",
+        "They may remain and incur retention costs",
+        "They always vanish with code"
+      ],
+      "correct": 1,
+      "explanation": "Logs can have separate lifecycle."
+    }
+  ],
+  "47": [
+    {
+      "q": "Why filter event prefixes?",
+      "choices": [
+        "Disable S3 permissions",
+        "Prevent processing unintended objects and recursion",
+        "Increase SSH ports"
+      ],
+      "correct": 1,
+      "explanation": "Filters narrow triggering events."
+    },
+    {
+      "q": "Why decode notification keys?",
+      "choices": [
+        "Object keys may be URL encoded",
+        "They are always binary passwords",
+        "They are IP addresses"
+      ],
+      "correct": 0,
+      "explanation": "Decoding recovers the original object key."
+    }
+  ],
+  "48": [
+    {
+      "q": "What does a metric measure?",
+      "choices": [
+        "Numeric samples over time",
+        "A Git branch",
+        "A private key"
+      ],
+      "correct": 0,
+      "explanation": "Metrics quantify system behavior."
+    },
+    {
+      "q": "What helps avoid reacting to a single spike?",
+      "choices": [
+        "Open SSH globally",
+        "Delete all logs",
+        "Multiple evaluation periods"
+      ],
+      "correct": 2,
+      "explanation": "Repeated breaches can reduce noise."
+    }
+  ],
+  "49": [
+    {
+      "q": "What does CloudTrail help answer?",
+      "choices": [
+        "Which Python type is an int",
+        "Which HTML tag is bold",
+        "Who made supported AWS API calls and when"
+      ],
+      "correct": 2,
+      "explanation": "Audit events provide API activity evidence."
+    },
+    {
+      "q": "Why set log retention?",
+      "choices": [
+        "Remove need for monitoring",
+        "Manage storage and retention requirements",
+        "Grant every permission"
+      ],
+      "correct": 1,
+      "explanation": "Retention controls stored history."
+    }
+  ],
+  "50": [
+    {
+      "q": "Which control protects root account sign-in?",
+      "choices": [
+        "Open SSH",
+        "MFA",
+        "Public bucket"
+      ],
+      "correct": 1,
+      "explanation": "MFA adds authentication protection."
+    },
+    {
+      "q": "What should you record from an audit event?",
+      "choices": [
+        "Actor, action, time and result",
+        "The raw secret key",
+        "Every private file"
+      ],
+      "correct": 0,
+      "explanation": "These fields support investigation without exposing credentials."
+    }
+  ],
+  "51": [
+    {
+      "q": "What is a budget threshold?",
+      "choices": [
+        "A notification trigger",
+        "A guaranteed hard spending limit",
+        "A subnet size"
+      ],
+      "correct": 0,
+      "explanation": "Costs can exceed it before notification."
+    },
+    {
+      "q": "What should cost estimates include?",
+      "choices": [
+        "Only the instance name",
+        "Only Git commits",
+        "Retained storage and transfer as applicable"
+      ],
+      "correct": 2,
+      "explanation": "Total cost includes dependencies and retained resources."
+    }
+  ],
+  "52": [
+    {
+      "q": "How many pillars are in the framework?",
+      "choices": [
+        "Two",
+        "Ten",
+        "Six"
+      ],
+      "correct": 2,
+      "explanation": "The six perspectives cover architecture tradeoffs."
+    },
+    {
+      "q": "Which pillar focuses on eliminating unused resources?",
+      "choices": [
+        "IAM syntax",
+        "Cost optimization",
+        "DNS alone"
+      ],
+      "correct": 1,
+      "explanation": "Cost optimization tracks resource efficiency."
+    }
+  ],
+  "53": [
+    {
+      "q": "Which architecture keeps S3 objects private?",
+      "choices": [
+        "SSH from all IPs",
+        "CloudFront with controlled origin access",
+        "Publicly readable everything"
+      ],
+      "correct": 1,
+      "explanation": "OAC can authorize CloudFront to access private S3."
+    },
+    {
+      "q": "What makes an acceptance criterion useful?",
+      "choices": [
+        "It is observable and testable",
+        "It is vague",
+        "It only names a tool"
+      ],
+      "correct": 0,
+      "explanation": "Tests show whether a deliverable works."
+    }
+  ],
+  "54": [
+    {
+      "q": "What should you check when CSS is missing?",
+      "choices": [
+        "Asset URL and HTTP status",
+        "Change root password",
+        "Increase CPU always"
+      ],
+      "correct": 0,
+      "explanation": "The path and content type help diagnose delivery."
+    },
+    {
+      "q": "Why upload only expected files?",
+      "choices": [
+        "Make the bucket public",
+        "Disable encryption",
+        "Avoid leaking secrets or unrelated data"
+      ],
+      "correct": 2,
+      "explanation": "Selective upload reduces exposure."
+    }
+  ],
+  "55": [
+    {
+      "q": "What does OAC authorize?",
+      "choices": [
+        "Every anonymous direct S3 request",
+        "SSH login",
+        "CloudFront access to the S3 origin"
+      ],
+      "correct": 2,
+      "explanation": "Origin access control restricts origin access."
+    },
+    {
+      "q": "Why wait after disabling a distribution?",
+      "choices": [
+        "Git needs a commit",
+        "Configuration changes must propagate",
+        "S3 has no objects"
+      ],
+      "correct": 1,
+      "explanation": "Deployment state must be safe before removal."
+    }
+  ],
+  "56": [
+    {
+      "q": "What should a portfolio say about a local simulation?",
+      "choices": [
+        "Omit all validation",
+        "Identify it as local practice",
+        "Claim it ran on AWS"
+      ],
+      "correct": 1,
+      "explanation": "Accurate evidence communicates skill honestly."
+    },
+    {
+      "q": "What is a useful README?",
+      "choices": [
+        "Reproducible setup, validation and cleanup",
+        "Only screenshots",
+        "Only a service list"
+      ],
+      "correct": 0,
+      "explanation": "Documentation helps another person reproduce the work."
+    }
+  ],
+  "57": [
+    {
+      "q": "What is user data for?",
+      "choices": [
+        "Initialize an instance at launch",
+        "Replace all IAM policies",
+        "Set AWS monthly price"
+      ],
+      "correct": 0,
+      "explanation": "User data supplies boot-time configuration."
+    },
+    {
+      "q": "What verifies web delivery?",
+      "choices": [
+        "An instance name alone",
+        "A private key alone",
+        "HTTP response and expected content"
+      ],
+      "correct": 2,
+      "explanation": "Service tests validate deployment."
+    }
+  ],
+  "58": [
+    {
+      "q": "What is the role of a health check?",
+      "choices": [
+        "Encrypt all disks automatically",
+        "Create a DNS domain",
+        "Identify eligible healthy targets"
+      ],
+      "correct": 2,
+      "explanation": "Traffic should avoid unhealthy targets."
+    },
+    {
+      "q": "What does maximum capacity bound?",
+      "choices": [
+        "IAM user passwords",
+        "How many instances the scaling group may request",
+        "Every AWS charge"
+      ],
+      "correct": 1,
+      "explanation": "Capacity limits constrain scaling, not all billing."
+    }
+  ],
+  "59": [
+    {
+      "q": "What API response indicates invalid client data?",
+      "choices": [
+        "A subnet mask",
+        "400",
+        "200 always"
+      ],
+      "correct": 1,
+      "explanation": "400 describes an invalid request."
+    },
+    {
+      "q": "What does an API gateway route to?",
+      "choices": [
+        "Configured backend integration",
+        "A Git commit only",
+        "Every IAM role"
+      ],
+      "correct": 0,
+      "explanation": "Routing selects an integration."
+    }
+  ],
+  "60": [
+    {
+      "q": "Why label arrows?",
+      "choices": [
+        "Explain interactions and protocol",
+        "Make all resources free",
+        "Replace testing"
+      ],
+      "correct": 0,
+      "explanation": "Clear arrows connect design to actual behavior."
+    },
+    {
+      "q": "What should a diagram reveal?",
+      "choices": [
+        "Account secrets",
+        "Every unrelated icon",
+        "Trust and availability boundaries"
+      ],
+      "correct": 2,
+      "explanation": "Boundaries aid security and reliability review."
+    }
+  ],
+  "61": [
+    {
+      "q": "Which service is suited to object storage?",
+      "choices": [
+        "IAM",
+        "Route 53",
+        "S3"
+      ],
+      "correct": 2,
+      "explanation": "S3 stores objects in buckets."
+    },
+    {
+      "q": "Which service helps alarm on EC2 CPU?",
+      "choices": [
+        "An AMI",
+        "CloudWatch",
+        "Git"
+      ],
+      "correct": 1,
+      "explanation": "CloudWatch supports metrics and alarms."
+    }
+  ],
+  "62": [
+    {
+      "q": "What first helps diagnose AccessDenied?",
+      "choices": [
+        "Disable all security groups",
+        "Caller identity and relevant permission",
+        "Increase disk size"
+      ],
+      "correct": 1,
+      "explanation": "Authorization requires matching policy."
+    },
+    {
+      "q": "What should a fix include?",
+      "choices": [
+        "A verification test and rollback",
+        "Only a guess",
+        "Delete all resources"
+      ],
+      "correct": 0,
+      "explanation": "Safe fixes are observable and reversible where possible."
+    }
+  ],
+  "63": [
+    {
+      "q": "What should happen to an unknown resource?",
+      "choices": [
+        "Investigate ownership before deletion",
+        "Delete immediately",
+        "Publish its credentials"
+      ],
+      "correct": 0,
+      "explanation": "Unknown resources may be shared."
+    },
+    {
+      "q": "When should you recheck billing?",
+      "choices": [
+        "Only at signup",
+        "Never",
+        "After cleanup and reporting catches up"
+      ],
+      "correct": 2,
+      "explanation": "Billing data can arrive after resource changes."
+    }
+  ],
+  "64": [
+    {
+      "q": "What does aws --version require?",
+      "choices": [
+        "A paid EC2 instance",
+        "A root access key",
+        "Installed local CLI"
+      ],
+      "correct": 2,
+      "explanation": "Version inspection is local."
+    },
+    {
+      "q": "Which operation name is read-only in typical EC2 use?",
+      "choices": [
+        "terminate-instances",
+        "describe-instances",
+        "run-instances"
+      ],
+      "correct": 1,
+      "explanation": "Describe returns resource metadata."
+    }
+  ],
+  "65": [
+    {
+      "q": "What should be confirmed before service calls?",
+      "choices": [
+        "Every secret's raw value",
+        "Account, profile and Region",
+        "A random address"
+      ],
+      "correct": 1,
+      "explanation": "Context checks prevent accidental changes."
+    },
+    {
+      "q": "What is preferred for daily human access?",
+      "choices": [
+        "Approved temporary federation",
+        "Root access keys",
+        "Credentials in source code"
+      ],
+      "correct": 0,
+      "explanation": "Temporary access reduces persistent secret risk."
+    }
+  ],
+  "66": [
+    {
+      "q": "What does --query do?",
+      "choices": [
+        "Filters/transforms output",
+        "Grants permissions",
+        "Terminates instances"
+      ],
+      "correct": 0,
+      "explanation": "JMESPath operates on CLI response data."
+    },
+    {
+      "q": "Why handle pagination?",
+      "choices": [
+        "To change password",
+        "To avoid JSON entirely",
+        "Responses can span multiple pages"
+      ],
+      "correct": 2,
+      "explanation": "Inventory must account for all result pages."
+    }
+  ],
+  "67": [
+    {
+      "q": "What is a Boto3 client?",
+      "choices": [
+        "A Docker volume",
+        "A firewall rule",
+        "Object exposing service API operations"
+      ],
+      "correct": 2,
+      "explanation": "SDK clients map service requests."
+    },
+    {
+      "q": "What does a fake client test?",
+      "choices": [
+        "Current AWS billing",
+        "Local application logic with controlled data",
+        "Actual AWS permissions"
+      ],
+      "correct": 1,
+      "explanation": "Mocks isolate code from external execution."
+    }
+  ],
+  "68": [
+    {
+      "q": "What should happen for a page missing Contents?",
+      "choices": [
+        "Delete the bucket",
+        "Treat it as empty",
+        "Crash deliberately"
+      ],
+      "correct": 1,
+      "explanation": "get with an empty default handles empty responses."
+    },
+    {
+      "q": "Why use Prefix?",
+      "choices": [
+        "Narrow object inventory scope",
+        "Create an EC2 instance",
+        "Reset IAM passwords"
+      ],
+      "correct": 0,
+      "explanation": "Prefix limits which keys are listed."
+    }
+  ],
+  "69": [
+    {
+      "q": "What should a cleanup candidate list do?",
+      "choices": [
+        "Report resources for human review",
+        "Automatically delete shared instances",
+        "Reveal access keys"
+      ],
+      "correct": 0,
+      "explanation": "Human validation protects shared resources."
+    },
+    {
+      "q": "What does DryRun on supported EC2 actions check?",
+      "choices": [
+        "Total eventual billing",
+        "All related resource dependencies",
+        "Whether required permissions allow the action"
+      ],
+      "correct": 2,
+      "explanation": "DryRun does not guarantee cost or safety."
+    }
+  ],
+  "70": [
+    {
+      "q": "What should default automation be?",
+      "choices": [
+        "Unconditional cleanup",
+        "Expose secrets",
+        "Read-only inventory/report"
+      ],
+      "correct": 2,
+      "explanation": "Reporting separates evidence from mutations."
+    },
+    {
+      "q": "Why unit-test unknown ownership?",
+      "choices": [
+        "Change IP range",
+        "Ensure it cannot become a cleanup candidate",
+        "Increase AWS credit"
+      ],
+      "correct": 1,
+      "explanation": "Tests protect classification behavior."
+    }
+  ],
+  "71": [
+    {
+      "q": "What does a container typically share with its host?",
+      "choices": [
+        "The entire root filesystem by default",
+        "Kernel",
+        "Every user's password"
+      ],
+      "correct": 1,
+      "explanation": "Containers isolate processes while sharing a kernel."
+    },
+    {
+      "q": "What is an image?",
+      "choices": [
+        "Template used to create containers",
+        "A live VM always",
+        "A network rule"
+      ],
+      "correct": 0,
+      "explanation": "Images provide the base filesystem and metadata."
+    }
+  ],
+  "72": [
+    {
+      "q": "What does docker info inspect?",
+      "choices": [
+        "The running engine and environment",
+        "AWS billing",
+        "DNS hosted zones"
+      ],
+      "correct": 0,
+      "explanation": "It reports daemon/system details."
+    },
+    {
+      "q": "Why use --rm for a disposable container?",
+      "choices": [
+        "Delete all images",
+        "Open every port",
+        "Remove the stopped container after exit"
+      ],
+      "correct": 2,
+      "explanation": "It cleans up that container's writable layer."
+    }
+  ],
+  "73": [
+    {
+      "q": "What does a digest identify?",
+      "choices": [
+        "A changing tag only",
+        "A security group",
+        "Specific image content"
+      ],
+      "correct": 2,
+      "explanation": "Digests are content-addressed."
+    },
+    {
+      "q": "Why bind 127.0.0.1 on host?",
+      "choices": [
+        "Skip authentication",
+        "Limit exposure to local access",
+        "Enable global internet access"
+      ],
+      "correct": 1,
+      "explanation": "Loopback minimizes unintended network exposure."
+    }
+  ],
+  "74": [
+    {
+      "q": "Which instruction copies project files?",
+      "choices": [
+        "USER",
+        "COPY",
+        "EXPOSE alone"
+      ],
+      "correct": 1,
+      "explanation": "COPY adds selected build-context files."
+    },
+    {
+      "q": "Why use a non-root runtime user?",
+      "choices": [
+        "Limit privileges if compromised",
+        "Guarantee zero charges",
+        "Avoid testing"
+      ],
+      "correct": 0,
+      "explanation": "Reduced privilege helps contain damage."
+    }
+  ],
+  "75": [
+    {
+      "q": "What persists after removing a container?",
+      "choices": [
+        "Named volume data",
+        "Every container process",
+        "All temporary ports"
+      ],
+      "correct": 0,
+      "explanation": "Volumes have independent lifecycle."
+    },
+    {
+      "q": "What does :ro indicate on a mount?",
+      "choices": [
+        "Rotate credentials",
+        "Restart only",
+        "Read-only"
+      ],
+      "correct": 2,
+      "explanation": "Read-only prevents writes through the mount."
+    }
+  ],
+  "76": [
+    {
+      "q": "What does compose config do?",
+      "choices": [
+        "Delete AWS accounts",
+        "Run deployment automatically",
+        "Render and validate resolved configuration"
+      ],
+      "correct": 2,
+      "explanation": "It helps inspect merged configuration."
+    },
+    {
+      "q": "Why avoid indiscriminate down -v?",
+      "choices": [
+        "It always costs money",
+        "It can delete persistent volumes",
+        "It changes DNS only"
+      ],
+      "correct": 1,
+      "explanation": "Volumes may contain durable data."
+    }
+  ],
+  "77": [
+    {
+      "q": "What does a health endpoint support?",
+      "choices": [
+        "Git merge conflicts",
+        "Service readiness/health checks",
+        "AWS root login"
+      ],
+      "correct": 1,
+      "explanation": "Health responses let systems test availability."
+    },
+    {
+      "q": "Why run both unit and smoke tests?",
+      "choices": [
+        "They verify logic and running application behavior",
+        "They always create paid resources",
+        "They are the same test"
+      ],
+      "correct": 0,
+      "explanation": "Different layers catch distinct failures."
+    }
+  ],
+  "78": [
+    {
+      "q": "What does plan do?",
+      "choices": [
+        "Shows proposed changes",
+        "Automatically applies all changes",
+        "Deletes state"
+      ],
+      "correct": 0,
+      "explanation": "Plan is a preview to review."
+    },
+    {
+      "q": "Why start with local resources?",
+      "choices": [
+        "Create more EC2 instances",
+        "Avoid code",
+        "Practice lifecycle without cloud fees"
+      ],
+      "correct": 2,
+      "explanation": "Local practice reinforces IaC concepts safely."
+    }
+  ],
+  "79": [
+    {
+      "q": "What is a module?",
+      "choices": [
+        "An EC2 private key",
+        "A DNS record",
+        "A reusable configuration unit"
+      ],
+      "correct": 2,
+      "explanation": "Modules group resource definitions with inputs/outputs."
+    },
+    {
+      "q": "Which resource uses Terraform's built-in provider?",
+      "choices": [
+        "aws_db_instance",
+        "terraform_data",
+        "aws_instance"
+      ],
+      "correct": 1,
+      "explanation": "terraform_data stores metadata in state without cloud services."
+    }
+  ],
+  "80": [
+    {
+      "q": "What does variable validation do?",
+      "choices": [
+        "Deletes all history",
+        "Rejects unsupported input",
+        "Automatically creates IAM users"
+      ],
+      "correct": 1,
+      "explanation": "Validation catches bad inputs early."
+    },
+    {
+      "q": "Why use outputs?",
+      "choices": [
+        "Expose intended results for consumers",
+        "Publish passwords by default",
+        "Disable tests"
+      ],
+      "correct": 0,
+      "explanation": "Outputs communicate selected values."
+    }
+  ],
+  "81": [
+    {
+      "q": "Why keep state out of Git?",
+      "choices": [
+        "It can contain sensitive data and mutable resource mapping",
+        "It is always empty",
+        "It is a static README"
+      ],
+      "correct": 0,
+      "explanation": "State needs protected access and coordination."
+    },
+    {
+      "q": "Why use a lock when supported?",
+      "choices": [
+        "Open network ports",
+        "Reduce all cloud costs",
+        "Prevent competing state writes"
+      ],
+      "correct": 2,
+      "explanation": "Locks coordinate concurrent changes."
+    }
+  ],
+  "82": [
+    {
+      "q": "Where should AWS access keys be placed?",
+      "choices": [
+        "In public main.tf",
+        "In a README",
+        "Approved credential provider, not HCL"
+      ],
+      "correct": 2,
+      "explanation": "Credential discovery avoids literal secrets."
+    },
+    {
+      "q": "What must be reviewed before apply?",
+      "choices": [
+        "Only file name",
+        "The proposed changes, identity, cost and cleanup",
+        "Only syntax"
+      ],
+      "correct": 1,
+      "explanation": "Review the full deployment context."
+    }
+  ],
+  "83": [
+    {
+      "q": "What determines dependency order?",
+      "choices": [
+        "The dashboard color",
+        "References between resource attributes",
+        "Alphabetical file order alone"
+      ],
+      "correct": 1,
+      "explanation": "References create graph dependencies."
+    },
+    {
+      "q": "What should be removed in optional cleanup?",
+      "choices": [
+        "Only verified resources of this stack",
+        "Every account VPC",
+        "All state files before destroy"
+      ],
+      "correct": 0,
+      "explanation": "Use known scoped state and verify teardown."
+    }
+  ],
+  "84": [
+    {
+      "q": "What should infrastructure portfolio evidence include?",
+      "choices": [
+        "Plan, validation, output and cleanup",
+        "Raw credentials",
+        "Unverified claim of deployment"
+      ],
+      "correct": 0,
+      "explanation": "Evidence demonstrates controlled lifecycle."
+    },
+    {
+      "q": "What does destroy use to identify targets?",
+      "choices": [
+        "An arbitrary all-account query",
+        "GitHub username",
+        "Configuration and state"
+      ],
+      "correct": 2,
+      "explanation": "Terraform operates on objects represented in its state/configuration."
+    }
+  ],
+  "85": [
+    {
+      "q": "What is CI?",
+      "choices": [
+        "Automatic production always",
+        "Manual backup only",
+        "Frequent integration with automated checks"
+      ],
+      "correct": 2,
+      "explanation": "CI verifies integrated changes continuously."
+    },
+    {
+      "q": "What is continuous delivery?",
+      "choices": [
+        "Deletes tests",
+        "Keeps a releasable artifact ready for an approved release",
+        "Deploys every code edit unconditionally"
+      ],
+      "correct": 1,
+      "explanation": "Delivery separates readiness from release approval."
+    }
+  ],
+  "86": [
+    {
+      "q": "Where does a workflow live?",
+      "choices": [
+        "S3 object metadata",
+        ".github/workflows",
+        "/etc/passwd"
+      ],
+      "correct": 1,
+      "explanation": "GitHub discovers YAML workflow files there."
+    },
+    {
+      "q": "Why restrict workflow token permissions?",
+      "choices": [
+        "Limit what a compromised job can do",
+        "Avoid all testing",
+        "Increase billing"
+      ],
+      "correct": 0,
+      "explanation": "Least privilege limits impact."
+    }
+  ],
+  "87": [
+    {
+      "q": "Why use needs: test?",
+      "choices": [
+        "Run the build after successful test dependency",
+        "Ignore all failures",
+        "Increase token privileges"
+      ],
+      "correct": 0,
+      "explanation": "Dependency ordering preserves gates."
+    },
+    {
+      "q": "What exit code typically indicates success?",
+      "choices": [
+        "1 always",
+        "Any negative value",
+        "0"
+      ],
+      "correct": 2,
+      "explanation": "Shells conventionally treat zero as success."
+    }
+  ],
+  "88": [
+    {
+      "q": "Does id-token: write itself grant AWS resource access?",
+      "choices": [
+        "Yes, administrator automatically",
+        "It creates an EC2 instance",
+        "No, AWS trust and role permissions are required"
+      ],
+      "correct": 2,
+      "explanation": "OIDC token request is only one part of authentication."
+    },
+    {
+      "q": "Why constrain the subject claim?",
+      "choices": [
+        "Remove audit evidence",
+        "Limit which repository/ref/environment may assume the role",
+        "Allow every workflow"
+      ],
+      "correct": 1,
+      "explanation": "Trust conditions enforce intended identity scope."
+    }
+  ],
+  "89": [
+    {
+      "q": "What does a smoke test verify?",
+      "choices": [
+        "AWS billing cap",
+        "Basic running service behavior",
+        "Every possible bug"
+      ],
+      "correct": 1,
+      "explanation": "It checks critical availability or endpoint behavior."
+    },
+    {
+      "q": "Why use cleanup even on failure?",
+      "choices": [
+        "Avoid leftover containers and misleading state",
+        "Publish secrets",
+        "Skip validation"
+      ],
+      "correct": 0,
+      "explanation": "Cleanup keeps repeated runs isolated."
+    }
+  ],
+  "90": [
+    {
+      "q": "What should rollback restore?",
+      "choices": [
+        "A known-good compatible application/configuration",
+        "Random latest image",
+        "All account credentials"
+      ],
+      "correct": 0,
+      "explanation": "Known-good artifacts reduce uncertainty."
+    },
+    {
+      "q": "Why promote exact artifact identity?",
+      "choices": [
+        "Hide version history",
+        "Skip tests",
+        "Ensure release matches tested build"
+      ],
+      "correct": 2,
+      "explanation": "Artifact identity prevents mismatch."
+    }
+  ],
+  "91": [
+    {
+      "q": "What belongs in project evidence?",
+      "choices": [
+        "Invented production experience",
+        "Secret values",
+        "Actual test output and run steps"
+      ],
+      "correct": 2,
+      "explanation": "Authentic evidence supports interviews."
+    },
+    {
+      "q": "What should PR CI lack by default?",
+      "choices": [
+        "Source checkout",
+        "Cloud deployment credentials",
+        "Unit tests"
+      ],
+      "correct": 1,
+      "explanation": "PR checks need minimal permissions."
+    }
+  ],
+  "92": [
+    {
+      "q": "What is a service-level indicator?",
+      "choices": [
+        "A Dockerfile",
+        "Measured service behavior",
+        "An IAM credential"
+      ],
+      "correct": 1,
+      "explanation": "An indicator quantifies user-relevant behavior."
+    },
+    {
+      "q": "Why avoid alerts on every spike?",
+      "choices": [
+        "Reduce noise and focus on actionable problems",
+        "Hide all failures",
+        "Eliminate monitoring"
+      ],
+      "correct": 0,
+      "explanation": "Transient events can cause unnecessary alerts."
+    }
+  ],
+  "93": [
+    {
+      "q": "Which field helps correlate requests?",
+      "choices": [
+        "Request identifier",
+        "Root password",
+        "Docker image color"
+      ],
+      "correct": 0,
+      "explanation": "IDs link related events."
+    },
+    {
+      "q": "Why redact logs?",
+      "choices": [
+        "Make errors invisible",
+        "Disable authentication",
+        "Reduce sensitive data exposure"
+      ],
+      "correct": 2,
+      "explanation": "Logs can be retained and accessed by many systems."
+    }
+  ],
+  "94": [
+    {
+      "q": "Why run a service as a non-root user?",
+      "choices": [
+        "Automatically patch every vulnerability",
+        "Avoid HTTPS",
+        "Reduce privileges and potential impact"
+      ],
+      "correct": 2,
+      "explanation": "Limited privileges reduce blast radius."
+    },
+    {
+      "q": "What is defense in depth?",
+      "choices": [
+        "A larger CPU",
+        "Multiple complementary safeguards",
+        "One universal password"
+      ],
+      "correct": 1,
+      "explanation": "Layered controls address different failure modes."
+    }
+  ],
+  "95": [
+    {
+      "q": "What violates least privilege?",
+      "choices": [
+        "MFA",
+        "Wildcard rights where narrow scope suffices",
+        "Read-only scoped object action"
+      ],
+      "correct": 1,
+      "explanation": "Broad unnecessary rights increase risk."
+    },
+    {
+      "q": "Why examine trust separately from permissions?",
+      "choices": [
+        "They control assumption and resulting actions respectively",
+        "They are always identical",
+        "Only trust determines billing"
+      ],
+      "correct": 0,
+      "explanation": "Role assumption differs from what session can do."
+    }
+  ],
+  "96": [
+    {
+      "q": "What comes before making changes?",
+      "choices": [
+        "Confirm scope and gather evidence",
+        "Disable all controls",
+        "Delete all logs"
+      ],
+      "correct": 0,
+      "explanation": "Triage prevents unnecessary harm."
+    },
+    {
+      "q": "What demonstrates recovery?",
+      "choices": [
+        "A green terminal color",
+        "An unverified guess",
+        "Repeat the user-facing check successfully"
+      ],
+      "correct": 2,
+      "explanation": "Validation confirms observed service behavior."
+    }
+  ],
+  "97": [
+    {
+      "q": "Why can storage cost remain when compute stops?",
+      "choices": [
+        "IAM roles bill every minute",
+        "DNS removes disks",
+        "Storage lifecycle is independent"
+      ],
+      "correct": 2,
+      "explanation": "Retained resources still occupy storage."
+    },
+    {
+      "q": "What is the first optimization step?",
+      "choices": [
+        "Delete all backups",
+        "Measure actual usage and requirements",
+        "Buy a commitment blindly"
+      ],
+      "correct": 1,
+      "explanation": "Evidence guides cost tradeoffs."
+    }
+  ],
+  "98": [
+    {
+      "q": "What does RPO describe?",
+      "choices": [
+        "Monthly bill cap",
+        "Tolerated data loss in time",
+        "Time to install Docker"
+      ],
+      "correct": 1,
+      "explanation": "RPO measures recovery point relative to failure."
+    },
+    {
+      "q": "Why perform restore tests?",
+      "choices": [
+        "Verify backup data can be recovered",
+        "Erase all versions",
+        "Skip incident plan"
+      ],
+      "correct": 0,
+      "explanation": "Recovery tests prove usability."
+    }
+  ],
+  "99": [
+    {
+      "q": "What should acceptance criteria be?",
+      "choices": [
+        "Observable and testable",
+        "Only tool names",
+        "Unmeasurable promises"
+      ],
+      "correct": 0,
+      "explanation": "Observable results permit validation."
+    },
+    {
+      "q": "What is the primary capstone route?",
+      "choices": [
+        "Unconditional paid deployment",
+        "Publishing credentials",
+        "Reproducible local exercise"
+      ],
+      "correct": 2,
+      "explanation": "Local practice meets required objectives safely."
+    }
+  ],
+  "100": [
+    {
+      "q": "What does the CI path represent?",
+      "choices": [
+        "How browsers resolve every page",
+        "Only billing",
+        "How code changes are validated and built"
+      ],
+      "correct": 2,
+      "explanation": "CI describes the change lifecycle."
+    },
+    {
+      "q": "What is a trust boundary?",
+      "choices": [
+        "An image tag only",
+        "A boundary where access assumptions change",
+        "A Python integer"
+      ],
+      "correct": 1,
+      "explanation": "Boundaries indicate where authorization or isolation matters."
+    }
+  ],
+  "101": [
+    {
+      "q": "Why use distinct local and AWS folders?",
+      "choices": [
+        "Hide HCL",
+        "Reduce accidental live deployment",
+        "Create all services always"
+      ],
+      "correct": 1,
+      "explanation": "Separate contexts allow safe review."
+    },
+    {
+      "q": "What proves the local lifecycle?",
+      "choices": [
+        "Reviewed plan, output and teardown",
+        "A claimed AWS console screenshot",
+        "A root password"
+      ],
+      "correct": 0,
+      "explanation": "Actual results are evidence."
+    }
+  ],
+  "102": [
+    {
+      "q": "What should happen when unit tests fail?",
+      "choices": [
+        "Pipeline should block later success-dependent steps",
+        "Deploy anyway",
+        "Delete source history"
+      ],
+      "correct": 0,
+      "explanation": "Failing tests are delivery gates."
+    },
+    {
+      "q": "What must a release record identify?",
+      "choices": [
+        "Only latest tag",
+        "An AWS secret",
+        "The exact tested version"
+      ],
+      "correct": 2,
+      "explanation": "A release should map to verified artifact identity."
+    }
+  ],
+  "103": [
+    {
+      "q": "What should a health checker return on failure?",
+      "choices": [
+        "Always success",
+        "A password",
+        "A clear failure and nonzero exit status"
+      ],
+      "correct": 2,
+      "explanation": "Nonzero status supports automation gates."
+    },
+    {
+      "q": "Why rehearse recovery?",
+      "choices": [
+        "Hide incident logs",
+        "Verify detection and restoration behavior",
+        "Guarantee all production failures"
+      ],
+      "correct": 1,
+      "explanation": "A controlled drill produces evidence."
+    }
+  ],
+  "104": [
+    {
+      "q": "What should a runbook include?",
+      "choices": [
+        "Credentials",
+        "Troubleshooting, recovery and verification steps",
+        "Only a project logo"
+      ],
+      "correct": 1,
+      "explanation": "Runbooks guide operational decisions."
+    },
+    {
+      "q": "What should be recorded if a tool is unavailable?",
+      "choices": [
+        "An honest limitation",
+        "A fabricated result",
+        "An unrelated score"
+      ],
+      "correct": 0,
+      "explanation": "Evidence must reflect actual execution."
+    }
+  ],
+  "105": [
+    {
+      "q": "What does an untested check mean?",
+      "choices": [
+        "Validation remains pending",
+        "It automatically passes",
+        "It proves deployment"
+      ],
+      "correct": 0,
+      "explanation": "Testing status must be explicit."
+    },
+    {
+      "q": "What belongs in cleanup evidence?",
+      "choices": [
+        "All secret keys",
+        "Only a screenshot of homepage",
+        "Confirmed resources/processes and their final status"
+      ],
+      "correct": 2,
+      "explanation": "Cleanup evidence demonstrates responsible operation."
+    }
+  ],
+  "106": [
+    {
+      "q": "Which AWS service stores files as objects?",
+      "choices": [
+        "EBS",
+        "IAM",
+        "S3"
+      ],
+      "correct": 2,
+      "explanation": "S3 is object storage."
+    },
+    {
+      "q": "Who manages IAM permission choices?",
+      "choices": [
+        "The network router",
+        "The customer",
+        "Only AWS"
+      ],
+      "correct": 1,
+      "explanation": "Customer policy choices follow shared responsibility."
+    }
+  ],
+  "107": [
+    {
+      "q": "What does chmod 640 allow group members?",
+      "choices": [
+        "No access",
+        "Read",
+        "Write and execute"
+      ],
+      "correct": 1,
+      "explanation": "4 means read for group."
+    },
+    {
+      "q": "What does a 404 typically indicate?",
+      "choices": [
+        "Resource missing on reachable HTTP server",
+        "DNS always failed",
+        "CPU necessarily overloaded"
+      ],
+      "correct": 0,
+      "explanation": "The HTTP response reached the client."
+    }
+  ],
+  "108": [
+    {
+      "q": "What is the difference between image and container?",
+      "choices": [
+        "Image is template; container is an instance",
+        "They are unrelated AWS accounts",
+        "Image means a running process only"
+      ],
+      "correct": 0,
+      "explanation": "An image provides the source for container creation."
+    },
+    {
+      "q": "What should you do with an unexpected destructive plan?",
+      "choices": [
+        "Apply blindly",
+        "Delete state first",
+        "Stop and review the change before apply"
+      ],
+      "correct": 2,
+      "explanation": "Plan review prevents unintended infrastructure changes."
+    }
+  ],
+  "109": [
+    {
+      "q": "What makes a project story credible?",
+      "choices": [
+        "Invented metrics",
+        "Unrelated certificates",
+        "Specific actual actions and evidence"
+      ],
+      "correct": 2,
+      "explanation": "Concrete evidence supports claims."
+    },
+    {
+      "q": "How should you explain a failed test?",
+      "choices": [
+        "Invent a success log",
+        "Describe cause, correction and verification",
+        "Hide it"
+      ],
+      "correct": 1,
+      "explanation": "Explaining diagnosis shows practical understanding."
+    }
+  ],
+  "110": [
+    {
+      "q": "What belongs in a project bullet?",
+      "choices": [
+        "Every unrelated tool",
+        "Action, scope and verified outcome",
+        "Unverified years of experience"
+      ],
+      "correct": 1,
+      "explanation": "Specific facts help a reviewer assess skills."
+    },
+    {
+      "q": "When should you quantify a result?",
+      "choices": [
+        "When you measured it",
+        "Always invent a percentage",
+        "Never show evidence"
+      ],
+      "correct": 0,
+      "explanation": "Measurement supports truthful claims."
+    }
+  ],
+  "111": [
+    {
+      "q": "What should never be uploaded?",
+      "choices": [
+        "Credentials and sensitive state",
+        "Safe source code",
+        "A sanitized README"
+      ],
+      "correct": 0,
+      "explanation": "Secret data does not belong in a public repository."
+    },
+    {
+      "q": "What should your profile claim?",
+      "choices": [
+        "Unverified production experience",
+        "Every technology in a job posting",
+        "Skills and projects you can explain and verify"
+      ],
+      "correct": 2,
+      "explanation": "Accurate claims build trust."
+    }
+  ],
+  "112": [
+    {
+      "q": "What should determine a learner's completion status?",
+      "choices": [
+        "Opening a page automatically",
+        "A generated outline",
+        "Their explicit verified study activity"
+      ],
+      "correct": 2,
+      "explanation": "The learner decides when requirements are met."
+    },
+    {
+      "q": "What should you do with missed interview topics?",
+      "choices": [
+        "Mark all topics mastered",
+        "Record gaps and schedule focused practice",
+        "Hide them"
+      ],
+      "correct": 1,
+      "explanation": "Deliberate review improves readiness."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Test and build demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t course-ci:local .
+      - name: Start test container
+        run: docker run -d --name course-ci -p 127.0.0.1:8115:8080 course-ci:local
+      - name: Check health
+        run: curl --fail --retry 5 --retry-connrefused --max-time 10 http://127.0.0.1:8115/health
+      - name: Inspect logs and stop test container
+        if: always()
+        run: |
+          docker logs course-ci || true
+          docker rm -f course-ci || true

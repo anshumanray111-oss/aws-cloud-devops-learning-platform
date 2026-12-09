@@ -1,0 +1,177 @@
+[
+ [
+  64,
+  "Understand AWS CLI command syntax and verify installation safely.",
+  "AWS CLI v2 translates service commands into authenticated AWS APIs. Command structure is aws service operation options. Installation depends on operating system and architecture. Running --version or help is local; service API calls require correctly scoped credentials and may have effects.",
+  "aws ec2 describe-instances is a read operation, while run-instances creates compute.",
+  "1. In Ubuntu check uname -m and aws --version. 2. If CLI is absent, read official installation instructions, select your architecture, verify source and signature before installing on your own machine. 3. Practice command syntax with --help. Do not execute a cloud operation today.",
+  "uname -m\ncommand -v aws && aws --version\n# If present:\naws help",
+  "Architecture and AWS CLI version, or record that installation is pending. Help may require man support.",
+  "If CLI unavailable, complete the paper syntax exercise. Avoid arbitrary installation scripts; check official guidance and paths.",
+  "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html",
+  [
+   "What does aws --version require?",
+   "Installed local CLI",
+   "A paid EC2 instance",
+   "A root access key",
+   "Version inspection is local."
+  ],
+  [
+   "Which operation name is read-only in typical EC2 use?",
+   "describe-instances",
+   "run-instances",
+   "terminate-instances",
+   "Describe returns resource metadata."
+  ]
+ ],
+ [
+  65,
+  "Separate profiles, Region selection and credential safety.",
+  "A named profile stores configuration choices. IAM Identity Center or approved role federation can provide temporary credentials; access keys must not be embedded in code or shared. Confirm account and Region before service calls. Credential providers have precedence rules.",
+  "An engineer uses a learning profile and read-only permission; a separate production profile is never selected accidentally.",
+  "1. Write a mock configuration with profile learning and Region ap-south-1. 2. Run aws configure list-profiles if installed; no secret values needed. 3. Optional approved account: use aws configure sso, sign in through the organization's legitimate provider, verify identity with sts get-caller-identity and logout when done. Do not paste identity output into a public portfolio.",
+  "aws configure list-profiles\n# Optional, after authorization only:\n# aws configure sso --profile learning\n# aws sts get-caller-identity --profile learning",
+  "Profile names only, or fictional plan if CLI absent. Check Region explicitly.",
+  "Do not use root credentials. Expired session requires reauthentication; AccessDenied calls for permission review, not policy widening.",
+  "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html",
+  [
+   "What should be confirmed before service calls?",
+   "Account, profile and Region",
+   "A random address",
+   "Every secret's raw value",
+   "Context checks prevent accidental changes."
+  ],
+  [
+   "What is preferred for daily human access?",
+   "Approved temporary federation",
+   "Root access keys",
+   "Credentials in source code",
+   "Temporary access reduces persistent secret risk."
+  ]
+ ],
+ [
+  66,
+  "Read a CLI JSON inventory and practice filtering commands.",
+  "CLI output can be JSON, text or table. JMESPath --query selects nested fields; pagination matters for complete inventories. Read-only list/describe operations are preferable before mutations. A simulated response teaches field navigation with no account.",
+  "An EC2 response contains Reservations, each with Instances and State.Name. Flatten before counting.",
+  "1. Run the local Python example. 2. Write a hypothetical describe query selecting instance IDs and states. 3. Optional read-only CLI with approved profile: describe-instances and list-buckets. Do not create or delete anything.",
+  "data={'Reservations':[{'Instances':[{'InstanceId':'i-demo','State':{'Name':'stopped'}}]}]}\nfor group in data['Reservations']:\n    for instance in group['Instances']:\n        print(instance['InstanceId'],instance['State']['Name'])\n# Optional CLI example: aws ec2 describe-instances --profile learning --region ap-south-1 --query 'Reservations[].Instances[].[InstanceId,State.Name]'",
+  "i-demo stopped. A real query should use the approved Region and scope.",
+  "Nested response keys differ by operation. Handle empty lists and pagination. Avoid displaying confidential resource identifiers publicly.",
+  "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html",
+  [
+   "What does --query do?",
+   "Filters/transforms output",
+   "Grants permissions",
+   "Terminates instances",
+   "JMESPath operates on CLI response data."
+  ],
+  [
+   "Why handle pagination?",
+   "Responses can span multiple pages",
+   "To change password",
+   "To avoid JSON entirely",
+   "Inventory must account for all result pages."
+  ]
+ ],
+ [
+  67,
+  "Understand Boto3 sessions, clients and local mock responses.",
+  "Boto3 is the AWS SDK for Python. A session discovers configuration and credentials; a client exposes API operations. Use botocore Stubber to test operation responses without network calls. A simple fake object can also model application logic.",
+  "A report calls list_buckets; a fake client's response demonstrates sorting bucket names locally.",
+  "1. Run the fake-client example using standard Python. 2. Inspect official Boto3 installation docs; optional in a venv install boto3 from trusted package index. 3. Compare fake client and boto3.Session(profile_name='learning').client('s3'). Do not call a real client today.",
+  "class FakeS3:\n    def list_buckets(self):\n        return {'Buckets':[{'Name':'demo-b'},{'Name':'demo-a'}]}\ndef names(client):\n    return sorted(b['Name'] for b in client.list_buckets()['Buckets'])\nprint(names(FakeS3()))",
+  "['demo-a','demo-b']; no credentials or network required.",
+  "API response differs by service. If package installation unavailable, keep the fake client. A mock verifies code logic, not remote authorization.",
+  "https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html",
+  [
+   "What is a Boto3 client?",
+   "Object exposing service API operations",
+   "A Docker volume",
+   "A firewall rule",
+   "SDK clients map service requests."
+  ],
+  [
+   "What does a fake client test?",
+   "Local application logic with controlled data",
+   "Actual AWS permissions",
+   "Current AWS billing",
+   "Mocks isolate code from external execution."
+  ]
+ ],
+ [
+  68,
+  "Process S3 inventory safely with pagination and prefix filters.",
+  "Objects may span multiple result pages. list_objects_v2 responses can omit Contents when empty. A script should iterate all pages and sum sizes, filtering explicit prefixes. For live operations use read-only permissions and approved buckets.",
+  "Two sample pages include three objects; total bytes can be calculated without downloading object data.",
+  "1. Run the fixture-based inventory code. 2. Add an empty page and a different prefix. 3. Compare to the SDK paginator design. 4. Optional live read-only with approved bucket and profile, use get_paginator('list_objects_v2') with Bucket and Prefix; avoid downloading sensitive content.",
+  "pages=[{'Contents':[{'Key':'docs/a','Size':20},{'Key':'images/x','Size':40}]},{'Contents':[{'Key':'docs/b','Size':15}]},{}]\nitems=[o for p in pages for o in p.get('Contents',[]) if o['Key'].startswith('docs/')]\nprint(len(items),sum(o['Size'] for o in items))",
+  "2 35 bytes; empty page causes no failure.",
+  "Handle AccessDenied and absent keys, not broad policy changes. Inventory is read-only but live requests may incur charges.",
+  "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/paginator/ListObjectsV2.html",
+  [
+   "What should happen for a page missing Contents?",
+   "Treat it as empty",
+   "Crash deliberately",
+   "Delete the bucket",
+   "get with an empty default handles empty responses."
+  ],
+  [
+   "Why use Prefix?",
+   "Narrow object inventory scope",
+   "Create an EC2 instance",
+   "Reset IAM passwords",
+   "Prefix limits which keys are listed."
+  ]
+ ],
+ [
+  69,
+  "Summarize EC2 state and design guarded automation.",
+  "EC2 automation should inspect resources, require explicit IDs/tags and present a proposed action before mutation. A DryRun option on supported EC2 operations checks permissions without performing the requested action; it is not a price or state guarantee.",
+  "A script lists stopped instances, excluding unknown ownership, but never terminates them automatically.",
+  "1. Run the sample inventory. 2. Add a running and untagged record. 3. Write criteria for cleanup candidates and a manual approval step. Optional authorized read-only describe call; no mutation required.",
+  "items=[{'id':'i-demo1','state':'stopped','owner':'lab'},{'id':'i-shared','state':'stopped','owner':'unknown'},{'id':'i-demo2','state':'running','owner':'lab'}]\ncandidates=[r['id'] for r in items if r['state']=='stopped' and r['owner']=='lab']\nprint(candidates)",
+  "['i-demo1'] as a candidate only. Unknown owner excluded.",
+  "Never use a bulk terminate script for this course. Verify ownership, account, Region, tags, backups and dependencies independently.",
+  "https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/ec2/client/describe_instances.html",
+  [
+   "What should a cleanup candidate list do?",
+   "Report resources for human review",
+   "Automatically delete shared instances",
+   "Reveal access keys",
+   "Human validation protects shared resources."
+  ],
+  [
+   "What does DryRun on supported EC2 actions check?",
+   "Whether required permissions allow the action",
+   "Total eventual billing",
+   "All related resource dependencies",
+   "DryRun does not guarantee cost or safety."
+  ]
+ ],
+ [
+  70,
+  "Deliver an inventory report with a reviewable cleanup plan.",
+  "An automation project should separate inventory collection, classification, reporting and actual action. Read-only operation is the default. Include explicit simulation vs live evidence, unit tests and error handling. Cleanup is performed only after separate verified authorization.",
+  "An inventory script flags stopped tagged test resources but generates a report instead of deleting them.",
+  "1. Open projects/inventory. 2. Run python3 inventory.py sample.json and python3 -m unittest -v from its folder. 3. Add a sample resource, confirm unknown ownership exclusion. 4. Write a README note on extending pagination for live data, permission limits, cost and manual cleanup. Take Week 10 quiz.",
+  "",
+  "JSON report with candidates and reasons, tests pass, no live cloud API calls.",
+  "If source JSON invalid, correct the fixture; never add secrets. Retain only sanitized evidence. Any real account inventory should be approved and read-only.",
+  "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+  [
+   "What should default automation be?",
+   "Read-only inventory/report",
+   "Unconditional cleanup",
+   "Expose secrets",
+   "Reporting separates evidence from mutations."
+  ],
+  [
+   "Why unit-test unknown ownership?",
+   "Ensure it cannot become a cleanup candidate",
+   "Increase AWS credit",
+   "Change IP range",
+   "Tests protect classification behavior."
+  ]
+ ]
+]

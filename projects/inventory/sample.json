@@ -1,0 +1,5 @@
+[
+  {"id":"i-sample-lab-01","state":"stopped","owner":"lab"},
+  {"id":"i-sample-shared","state":"stopped","owner":"unknown"},
+  {"id":"i-sample-active","state":"running","owner":"lab"}
+]

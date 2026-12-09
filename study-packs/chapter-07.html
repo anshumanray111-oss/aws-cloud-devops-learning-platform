@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Chapter 7: Git and GitHub</title><style>@page{size:A4;margin:17mm 15mm}body{font:10.5pt/1.5 'Segoe UI',sans-serif;color:#17243a}h1{font-size:24pt;color:#124c60}h2{font-size:17pt;color:#124c60;break-after:avoid}h3,h4{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:10px;border-left:3px solid #0e7490;font:9pt/1.4 Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:9pt}td,th{border:1px solid #cad5e1;padding:5px;vertical-align:top}th{background:#e4edf3}tr{break-inside:avoid}figure{margin:12px 0;break-inside:avoid}img{max-width:100%;max-height:190mm}blockquote{margin-left:0;border-left:3px solid #0e7490;padding-left:10px}a{color:#075985;overflow-wrap:anywhere}article{break-before:page}li{margin-bottom:3px}.cover{break-after:page}.cover h1{font-size:38pt;margin-top:40mm}.cover p{font-size:13pt}</style><body><section class="cover"><p>AWS CLOUD + DEVOPS STUDY HUB</p><h1>Chapter 7: Git and GitHub</h1><p>Local practice - Beginner edition</p><p>Practice assessment and answer explanations follow the lessons.</p></section><section><h2>Contents</h2><ul><li>Day 26 - Git fundamentals: init, add, commit, log</li><li>Day 27 - Git branches, GitHub repositories and collaboration</li><li>Day 28 - Basic automation project (Python + Git + GitHub)</li></ul></section><article><h2>Day 26: Git fundamentals: init, add, commit, log</h2><h3>Learning objectives</h3>
+<p>Understand the working tree, staging area and commit history.</p>
+<h3>Concepts</h3>
+<p>Git stores snapshots in a repository. git add stages selected changes; git commit records the staged snapshot; git status compares working, staged and committed state. A local repo does not automatically publish data. Set sample identity only inside the practice repo.</p>
+<h3>Real-world example</h3>
+<p>Record a README change, then inspect its history and diff.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a fresh directory. 2. Initialize Git, set local example identity, write README, stage and commit. 3. Append another line, inspect diff, then commit again.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/git26.XXXXXX&quot;)
+cd &quot;$lab&quot;
+git init -b main
+git config user.name &#x27;Practice Learner&#x27;
+git config user.email &#x27;learner@example.invalid&#x27;
+printf &#x27;# Practice\n&#x27; &gt; README.md
+git add README.md
+git commit -m &#x27;Add README&#x27;
+printf &#x27;Local test\n&#x27; &gt;&gt; README.md
+git diff
+git add README.md
+git commit -m &#x27;Document test&#x27;
+git log --oneline</code></pre>
+<h3>Expected result</h3>
+<p>Two local commits and clean status.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If Git is missing, follow official installation instructions. Never use git add . in an unfamiliar repo; inspect git status first.</p>
+<h3>Free resource</h3>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does git add do?</p>
+<p>Which command shows unstaged changes?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 27: Git branches, GitHub repositories and collaboration</h2><h3>Learning objectives</h3>
+<p>Create branches, resolve a merge conflict and describe pull requests.</p>
+<h3>Concepts</h3>
+<p>A branch points to a commit and can diverge from main. Merging combines history. When two edits overlap, Git may require a human to resolve a conflict. A GitHub pull request proposes a change and permits review before merge. Do not push private data.</p>
+<h3>Real-world example</h3>
+<p>Two contributors change the same line in a configuration file; resolution selects the correct result intentionally.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>In a fresh repo create a base config and commit. 2. On feature change the line and commit. 3. On main change the same line and commit. 4. Merge feature, inspect conflict; choose a resolved value, stage and commit.</li></ol>
+<pre><code>lab=$(mktemp -d &quot;$HOME/git27.XXXXXX&quot;)
+cd &quot;$lab&quot;
+git init -b main
+git config user.name Learner
+git config user.email learner@example.invalid
+echo base &gt; config.txt
+git add config.txt &amp;&amp; git commit -m base
+git switch -c feature
+echo feature &gt; config.txt
+git commit -am feature
+git switch main
+echo main &gt; config.txt
+git commit -am main
+git merge feature
+# Resolve after inspecting conflict:
+echo resolved &gt; config.txt
+git add config.txt &amp;&amp; git commit -m &#x27;Resolve conflict&#x27;</code></pre>
+<h3>Expected result</h3>
+<p>A merge commit; git status is clean. GitHub exercise: draft a PR description locally.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If merge cannot start, check status. git merge --abort is appropriate while a merge is pending if you decide to abandon the lab merge.</p>
+<h3>Free resource</h3>
+<p><a href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What does a pull request propose?</p>
+<p>What should you do after a conflict?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Day 28: Basic automation project (Python + Git + GitHub)</h2><h3>Learning objectives</h3>
+<p>Combine Python, tests and Git into your first automation project.</p>
+<h3>Concepts</h3>
+<p>A small automation tool has input, deterministic logic, output and tests. Tests turn assumptions into repeatable checks. README instructions help another person reproduce your work. Exclude virtual environments, secrets and generated sensitive data from version control.</p>
+<h3>Real-world example</h3>
+<p>Count running mock services and test an empty inventory and a mixed inventory.</p>
+<h3>One-hour study plan</h3>
+<p>15 min concepts · 20 min official reading · 20 min practice · 5 min review and study record.</p>
+<h3>Practical exercise</h3>
+<ol><li>Create a new Git repo and save tool.py and test_tool.py using the two sections below. 2. Run python3 -m unittest -v. 3. Add README, .gitignore containing .venv and __pycache__, then commit explicit files. 4. Draft a GitHub project description; optional public publication only with sanitized data.</li></ol>
+<pre><code># tool.py
+def count_running(items):
+    return sum(x==&#x27;running&#x27; for x in items)
+# test_tool.py
+import unittest
+from tool import count_running
+class InventoryTest(unittest.TestCase):
+    def test_mixed(self):
+        self.assertEqual(count_running([&#x27;running&#x27;,&#x27;stopped&#x27;]),1)
+    def test_empty(self):
+        self.assertEqual(count_running([]),0)</code></pre>
+<h3>Expected result</h3>
+<p>Two tests pass. Save the two labeled code sections in separate files.</p>
+<h3>Troubleshooting and cleanup</h3>
+<p>If import fails, ensure both files are in the same directory. Use git status before committing. No cloud credentials are used.</p>
+<h3>Free resource</h3>
+<p><a href="https://docs.python.org/3/library/unittest.html" target="_blank" rel="noopener noreferrer">Official or free reference</a></p>
+<h3>Revision</h3>
+<p>What should an empty inventory return?</p>
+<p>What should .gitignore exclude?</p>
+<p>Take the interactive daily quiz and explicitly save your own study record.</p></article><article><h2>Practice assessment</h2><ol><li>Day 26: What does git add do?<ol type='A'><li>Deletes previous history</li><li>Stages changes for the next commit</li><li>Publishes to GitHub</li></ol></li><li>Day 26: Which command shows unstaged changes?<ol type='A'><li>git diff</li><li>git push</li><li>git init</li></ol></li><li>Day 27: What does a pull request propose?<ol type='A'><li>Review and merge a branch&#x27;s changes</li><li>Create AWS credentials</li><li>Delete a repository</li></ol></li><li>Day 27: What should you do after a conflict?<ol type='A'><li>Blindly force push</li><li>Delete .git</li><li>Inspect markers, resolve, stage and commit</li></ol></li><li>Day 28: What should an empty inventory return?<ol type='A'><li>An AWS charge</li><li>A password</li><li>0</li></ol></li><li>Day 28: What should .gitignore exclude?<ol type='A'><li>Every tested script</li><li>Generated environments and secret files</li><li>All README files</li></ol></li></ol><h2>Answers and explanations</h2><ol><li>Stages changes for the next commit - The staging area determines the next snapshot.</li><li>git diff - git diff compares the working tree with the index.</li><li>Review and merge a branch&#x27;s changes - PRs support collaboration.</li><li>Inspect markers, resolve, stage and commit - Resolve deliberately to preserve intent.</li><li>0 - The count of zero elements is zero.</li><li>Generated environments and secret files - Keep repo focused and exclude private/generated content.</li></ol></article></body></html>

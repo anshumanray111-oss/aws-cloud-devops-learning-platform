@@ -1,0 +1,177 @@
+[
+ [
+  22,
+  "Verify Python and distinguish strings, numbers, lists and dictionaries.",
+  "Python runs a script through its interpreter. Variables refer to objects. Data types determine supported operations. A list is ordered and a dictionary maps keys to values. Use a virtual environment to isolate dependencies; standard library scripts need no downloaded packages.",
+  "An infrastructure inventory may be a dictionary with name, region and running flag. A list can contain many inventory records.",
+  "1. Check version. 2. Create a practice directory and virtual environment. 3. Run a simple type and inventory example in the environment. 4. Deactivate.",
+  "python3 --version\nlab=$(mktemp -d \"$HOME/py22.XXXXXX\")\ncd \"$lab\"\npython3 -m venv .venv\nsource .venv/bin/activate\npython -c \"r={'name':'demo','running':True,'cpu':2}; print(r['name'],type(r['cpu'])); print([r])\"\ndeactivate",
+  "demo, <class 'int'>, and a list containing the dictionary.",
+  "If venv is unavailable, run python3 directly for this standard-library lab; consult Ubuntu package guidance before installing python3-venv.",
+  "https://docs.python.org/3/tutorial/introduction.html",
+  [
+   "Which type maps keys to values?",
+   "dict",
+   "int",
+   "bool",
+   "A dict stores key/value pairs."
+  ],
+  [
+   "Why use venv?",
+   "Isolate project dependencies",
+   "Encrypt source code",
+   "Automatically provision AWS",
+   "Virtual environments isolate installed packages."
+  ]
+ ],
+ [
+  23,
+  "Use branching and loops to classify and summarize data.",
+  "if/elif/else selects a branch; for iterates through a collection; while repeats until a condition changes. Compare values using == and assign using =. Indentation defines blocks. A list of resource records can be filtered by state and summarized without touching live AWS.",
+  "An inventory of three mock servers has two running and one stopped. The script reports running names and total count.",
+  "1. Write the Python script below into inventory.py in a fresh local folder. 2. Run it. 3. Change one stopped item to running and observe the new count.",
+  "servers=[('web','running'),('db','stopped'),('api','running')]\nrunning=[]\nfor name,state in servers:\n    if state=='running':\n        running.append(name)\nprint(', '.join(running))\nprint(len(running))",
+  "web, api then 2; after change count 3.",
+  "If IndentationError occurs, use four spaces consistently. Avoid iterating and deleting from a list at the same time.",
+  "https://docs.python.org/3/tutorial/controlflow.html",
+  [
+   "What separates Python code blocks?",
+   "Indentation",
+   "Curly braces only",
+   "AWS tags",
+   "Indentation is syntax."
+  ],
+  [
+   "What does len(running) count?",
+   "Items in the list",
+   "File size",
+   "CPU cores",
+   "len returns the length of the collection."
+  ]
+ ],
+ [
+  24,
+  "Create functions, import modules and handle expected exceptions.",
+  "A function accepts arguments and returns a value. Modules group related functions; import reuses library code. Exceptions represent failures. Catch only expected exceptions so unrelated bugs remain visible. An entry-point guard prevents a module from running its command-line behavior on import.",
+  "A resource tag parser should reject incomplete input without crashing an entire report.",
+  "1. Save the following as sizes.py. 2. Run it; then alter the inputs. 3. Import the function from the same folder to confirm the main block does not run.",
+  "def parse_size(value):\n    try:\n        size=int(value)\n    except ValueError:\n        return None\n    return size if size>=0 else None\n\nif __name__=='__main__':\n    for item in ['42','bad','-1']:\n        print(item,parse_size(item))",
+  "42 42; bad None; -1 None.",
+  "If import fails, ensure you run Python from the same folder. Avoid a filename that shadows a standard module such as json.py.",
+  "https://docs.python.org/3/tutorial/errors.html",
+  [
+   "What does return do?",
+   "Passes a value back to the caller",
+   "Prints automatically",
+   "Creates an AWS resource",
+   "Return exits the function with a result."
+  ],
+  [
+   "Why catch ValueError specifically?",
+   "Handle expected conversion failures",
+   "Hide every exception",
+   "Disable validation",
+   "Specific handling exposes unrelated bugs."
+  ]
+ ],
+ [
+  25,
+  "Read structured JSON and write a report safely.",
+  "Files should be opened with a context manager so they close even on error. JSON is a portable format for lists and dictionaries. CSV suits tabular exports. Use explicit encoding, validate fields and never read or log real secrets in practice data.",
+  "A local JSON inventory is transformed into a count of running resources.",
+  "1. Save the Python code as report.py in a new directory. 2. Execute twice. 3. Open report.txt. 4. Add another sample server and rerun.",
+  "import json\nfrom pathlib import Path\nsource=Path('sample.json')\nsource.write_text(json.dumps([{'name':'web','state':'running'},{'name':'db','state':'stopped'}]),encoding='utf-8')\nwith source.open(encoding='utf-8') as f:\n    items=json.load(f)\ncount=sum(item['state']=='running' for item in items)\nPath('report.txt').write_text(f'Running: {count}\\n',encoding='utf-8')",
+  "report.txt contains Running: 1; script replaces its own sample files.",
+  "Use a unique lab folder; write_text overwrites. Invalid JSON raises JSONDecodeError, so inspect the source before editing a real report.",
+  "https://docs.python.org/3/library/json.html",
+  [
+   "Why use with open(...)?",
+   "It closes the file reliably",
+   "It encrypts every file",
+   "It creates a Git branch",
+   "The context manager manages cleanup."
+  ],
+  [
+   "Which format stores nested key/value data?",
+   "JSON",
+   "An IP address",
+   "An inode permission",
+   "JSON supports structured objects."
+  ]
+ ],
+ [
+  26,
+  "Understand the working tree, staging area and commit history.",
+  "Git stores snapshots in a repository. git add stages selected changes; git commit records the staged snapshot; git status compares working, staged and committed state. A local repo does not automatically publish data. Set sample identity only inside the practice repo.",
+  "Record a README change, then inspect its history and diff.",
+  "1. Create a fresh directory. 2. Initialize Git, set local example identity, write README, stage and commit. 3. Append another line, inspect diff, then commit again.",
+  "lab=$(mktemp -d \"$HOME/git26.XXXXXX\")\ncd \"$lab\"\ngit init -b main\ngit config user.name 'Practice Learner'\ngit config user.email 'learner@example.invalid'\nprintf '# Practice\\n' > README.md\ngit add README.md\ngit commit -m 'Add README'\nprintf 'Local test\\n' >> README.md\ngit diff\ngit add README.md\ngit commit -m 'Document test'\ngit log --oneline",
+  "Two local commits and clean status.",
+  "If Git is missing, follow official installation instructions. Never use git add . in an unfamiliar repo; inspect git status first.",
+  "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+  [
+   "What does git add do?",
+   "Stages changes for the next commit",
+   "Publishes to GitHub",
+   "Deletes previous history",
+   "The staging area determines the next snapshot."
+  ],
+  [
+   "Which command shows unstaged changes?",
+   "git diff",
+   "git push",
+   "git init",
+   "git diff compares the working tree with the index."
+  ]
+ ],
+ [
+  27,
+  "Create branches, resolve a merge conflict and describe pull requests.",
+  "A branch points to a commit and can diverge from main. Merging combines history. When two edits overlap, Git may require a human to resolve a conflict. A GitHub pull request proposes a change and permits review before merge. Do not push private data.",
+  "Two contributors change the same line in a configuration file; resolution selects the correct result intentionally.",
+  "1. In a fresh repo create a base config and commit. 2. On feature change the line and commit. 3. On main change the same line and commit. 4. Merge feature, inspect conflict; choose a resolved value, stage and commit.",
+  "lab=$(mktemp -d \"$HOME/git27.XXXXXX\")\ncd \"$lab\"\ngit init -b main\ngit config user.name Learner\ngit config user.email learner@example.invalid\necho base > config.txt\ngit add config.txt && git commit -m base\ngit switch -c feature\necho feature > config.txt\ngit commit -am feature\ngit switch main\necho main > config.txt\ngit commit -am main\ngit merge feature\n# Resolve after inspecting conflict:\necho resolved > config.txt\ngit add config.txt && git commit -m 'Resolve conflict'",
+  "A merge commit; git status is clean. GitHub exercise: draft a PR description locally.",
+  "If merge cannot start, check status. git merge --abort is appropriate while a merge is pending if you decide to abandon the lab merge.",
+  "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+  [
+   "What does a pull request propose?",
+   "Review and merge a branch's changes",
+   "Create AWS credentials",
+   "Delete a repository",
+   "PRs support collaboration."
+  ],
+  [
+   "What should you do after a conflict?",
+   "Inspect markers, resolve, stage and commit",
+   "Blindly force push",
+   "Delete .git",
+   "Resolve deliberately to preserve intent."
+  ]
+ ],
+ [
+  28,
+  "Combine Python, tests and Git into your first automation project.",
+  "A small automation tool has input, deterministic logic, output and tests. Tests turn assumptions into repeatable checks. README instructions help another person reproduce your work. Exclude virtual environments, secrets and generated sensitive data from version control.",
+  "Count running mock services and test an empty inventory and a mixed inventory.",
+  "1. Create a new Git repo and save tool.py and test_tool.py using the two sections below. 2. Run python3 -m unittest -v. 3. Add README, .gitignore containing .venv and __pycache__, then commit explicit files. 4. Draft a GitHub project description; optional public publication only with sanitized data.",
+  "# tool.py\n def count_running(items):\n     return sum(x=='running' for x in items)\n# test_tool.py\nimport unittest\nfrom tool import count_running\nclass InventoryTest(unittest.TestCase):\n    def test_mixed(self):\n        self.assertEqual(count_running(['running','stopped']),1)\n    def test_empty(self):\n        self.assertEqual(count_running([]),0)",
+  "Two tests pass. Remove the leading space before def in tool.py if copied as a single example; the files must be separate.",
+  "If import fails, ensure both files are in the same directory. Use git status before committing. No cloud credentials are used.",
+  "https://docs.python.org/3/library/unittest.html",
+  [
+   "What should an empty inventory return?",
+   "0",
+   "An AWS charge",
+   "A password",
+   "The count of zero elements is zero."
+  ],
+  [
+   "What should .gitignore exclude?",
+   "Generated environments and secret files",
+   "All README files",
+   "Every tested script",
+   "Keep repo focused and exclude private/generated content."
+  ]
+ ]
+]

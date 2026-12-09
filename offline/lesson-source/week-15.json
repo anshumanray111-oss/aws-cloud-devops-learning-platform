@@ -1,0 +1,177 @@
+[
+ [
+  99,
+  "Define capstone requirements, boundaries and acceptance criteria.",
+  "A capstone integrates skills into one reproducible delivery. Write a problem statement, users, assumptions, acceptance checks, cost constraints and documentation plan. The supplied capstone combines local Python service, tests, Docker/CI design, Terraform local state, mock inventory and operational evidence. Optional AWS deployment is a distinct extension.",
+  "An internal service answers /health and displays a small portfolio message; local infrastructure metadata describes name and port, and CI verifies changes.",
+  "1. Open projects/capstone/README.md. 2. Create a checklist of source, health, tests, IaC, CI, monitoring, security and recovery. 3. Define a local zero-spend route plus optional cloud architecture. 4. Record success as measurable checks.",
+  "",
+  "A project charter with seven verifiable criteria and no paid requirements.",
+  "Avoid expanding to Kubernetes or multiple paid services. Clearly label local versus cloud results.",
+  "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+  [
+   "What should acceptance criteria be?",
+   "Observable and testable",
+   "Only tool names",
+   "Unmeasurable promises",
+   "Observable results permit validation."
+  ],
+  [
+   "What is the primary capstone route?",
+   "Reproducible local exercise",
+   "Unconditional paid deployment",
+   "Publishing credentials",
+   "Local practice meets required objectives safely."
+  ]
+ ],
+ [
+  100,
+  "Draw capstone architecture and data flow.",
+  "Separate development path (Git -> tests -> build) from request path (browser -> app -> response). Draw Terraform desired configuration and state boundary separately from runtime. Add monitoring, health and rollback pathways. Cloud extension can include approved compute/network, IAM role and logs after cost review.",
+  "Local client uses loopback to reach a containerized app; the pipeline runs tests and smoke checks; Terraform owns local demo metadata.",
+  "1. Inspect the capstone README architecture. 2. Draw your own diagram with request path, CI, IaC, logs and recovery. 3. Label local and optional AWS segments, protocol, trust boundaries and cost risks. 4. Explain isolation and failure points.",
+  "",
+  "Diagram traces request and change paths independently.",
+  "Do not depict Terraform as serving app requests. Private data and credentials stay outside the diagram.",
+  "https://aws.amazon.com/architecture/",
+  [
+   "What does the CI path represent?",
+   "How code changes are validated and built",
+   "How browsers resolve every page",
+   "Only billing",
+   "CI describes the change lifecycle."
+  ],
+  [
+   "What is a trust boundary?",
+   "A boundary where access assumptions change",
+   "A Python integer",
+   "An image tag only",
+   "Boundaries indicate where authorization or isolation matters."
+  ]
+ ],
+ [
+  101,
+  "Implement and validate local infrastructure metadata.",
+  "A local IaC module can describe service name and port without provisioning live AWS resources. It demonstrates configuration, validation, plan and state lifecycle. The AWS design uses separate HCL to prevent accidental cloud changes in the local exercise.",
+  "Change a module input and inspect the resulting plan before apply.",
+  "1. In projects/terraform-local inspect module and variables. 2. If Terraform installed, run init, validate and plan with service_name=capstone. 3. Review local-only resource and apply; inspect output. 4. Record exact output. Destroy when done. If no Terraform, inspect expected plan and mark design reviewed rather than executed.",
+  "terraform init\nterraform validate\nterraform plan -var='service_name=capstone' -out=capstone.plan\nterraform apply capstone.plan\nterraform output\nterraform destroy",
+  "Local-only state/output, then removal, or labeled design review.",
+  "Check correct folder and absence of AWS provider before apply. Do not commit state/plan. Any optional AWS stack follows Day 83 approval and cleanup.",
+  "https://developer.hashicorp.com/terraform/language/modules",
+  [
+   "Why use distinct local and AWS folders?",
+   "Reduce accidental live deployment",
+   "Create all services always",
+   "Hide HCL",
+   "Separate contexts allow safe review."
+  ],
+  [
+   "What proves the local lifecycle?",
+   "Reviewed plan, output and teardown",
+   "A claimed AWS console screenshot",
+   "A root password",
+   "Actual results are evidence."
+  ]
+ ],
+ [
+  102,
+  "Run the app and connect it to CI evidence.",
+  "Automate checks with unit tests and container smoke tests. Maintain consistent port/configuration between local service and image. CI workflow permissions should support checkout and test without cloud deployment rights. Deploying a real artifact requires explicit destination review.",
+  "A commit changes the portfolio message while health stays stable; unit tests detect a mismatched response.",
+  "1. Open projects/container-app. 2. Run Python tests and local service, request /health and /. 3. Stop service. Optional Docker build/smoke and GitHub workflow with free allowance review. 4. Inspect CI job dependencies and rollback plan. Attach actual output to capstone evidence.",
+  "python3 -m unittest -v\npython3 app.py\n# Terminal B: curl http://127.0.0.1:8080/health",
+  "Tests pass, health JSON status ok. Record Docker/CI as executed only if actually run.",
+  "Use another local port if occupied. Keep secrets outside application, image and logs. Stop named demo resources after checks.",
+  "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+  [
+   "What should happen when unit tests fail?",
+   "Pipeline should block later success-dependent steps",
+   "Deploy anyway",
+   "Delete source history",
+   "Failing tests are delivery gates."
+  ],
+  [
+   "What must a release record identify?",
+   "The exact tested version",
+   "Only latest tag",
+   "An AWS secret",
+   "A release should map to verified artifact identity."
+  ]
+ ],
+ [
+  103,
+  "Add service-health checking, security review and incident evidence.",
+  "Monitoring checks service outputs and maps failures to actionable evidence. A lightweight local check reports success or failure to the terminal. Security review covers bind address, runtime identity, secrets, input validation and logging. Simulated failure can validate detection without affecting external systems.",
+  "A local checker succeeds while service is listening, then gives a controlled failure after the process stops.",
+  "1. In terminal A run container-app/app.py. 2. In terminal B run capstone/check_health.py against the local /health URL. 3. Stop server; repeat checker and observe failure. 4. Restart and verify recovery. 5. Add a threat-control-evidence table and redact logs.",
+  "python3 check_health.py http://127.0.0.1:8080/health\n# after stopping app, run it again",
+  "Healthy result first, nonzero failure when stopped, healthy after restart.",
+  "If timeout, check URL, port and listener. Do not aim this demo checker at third-party endpoints; use loopback. No AWS alarms required.",
+  "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+  [
+   "What should a health checker return on failure?",
+   "A clear failure and nonzero exit status",
+   "Always success",
+   "A password",
+   "Nonzero status supports automation gates."
+  ],
+  [
+   "Why rehearse recovery?",
+   "Verify detection and restoration behavior",
+   "Guarantee all production failures",
+   "Hide incident logs",
+   "A controlled drill produces evidence."
+  ]
+ ],
+ [
+  104,
+  "Write a reproducible capstone README and operational runbook.",
+  "Documentation should enable a reviewer to reproduce a result without private context. Include architecture, prerequisites, exact commands, expected outputs, evidence, known limitations, cost and cleanup. A runbook describes troubleshooting and rollback steps.",
+  "A reviewer can run Python tests, start service, query health and stop it without access to an AWS account.",
+  "1. Fill projects/capstone/EVIDENCE_TEMPLATE.md. 2. Record OS/tool versions, actual results and known limitations. 3. Include diagram and local rollback instructions. 4. Verify file list contains no secrets, plans or private logs. 5. Ask a reviewer to follow the README from a clean copy if possible.",
+  "",
+  "A sanitized, reproducible README and evidence checklist.",
+  "Do not include unexecuted commands as completed evidence. Use example account IDs only if required and label them fictional.",
+  "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+  [
+   "What should a runbook include?",
+   "Troubleshooting, recovery and verification steps",
+   "Only a project logo",
+   "Credentials",
+   "Runbooks guide operational decisions."
+  ],
+  [
+   "What should be recorded if a tool is unavailable?",
+   "An honest limitation",
+   "A fabricated result",
+   "An unrelated score",
+   "Evidence must reflect actual execution."
+  ]
+ ],
+ [
+  105,
+  "Review capstone acceptance, cleanup and presentation.",
+  "Final review checks requirements against evidence. Separate passing, failed and untested checks, and report cleanup. A portfolio can be shared once secrets, generated private artifacts and sensitive data are excluded. Present tradeoffs and learning outcomes in a short walkthrough.",
+  "Demonstrate local health, unit tests, diagram and IaC design; explain optional AWS plan and how you would verify deployment safely.",
+  "1. Run final local tests and checklist. 2. Confirm no named test processes, containers or local Terraform resources remain. 3. For optional cloud work reconcile every resource and billing; otherwise record no live resources created. 4. Prepare a three-minute presentation. 5. Optional publish only sanitized project files; take Week 15 assessment.",
+  "",
+  "Acceptance checklist with evidence and unresolved issues. No auto-completion.",
+  "If anything fails, record failing step and revisit it. Do not publish state, secrets or invented metrics.",
+  "https://docs.github.com/en/repositories/creating-and-managing-repositories",
+  [
+   "What does an untested check mean?",
+   "Validation remains pending",
+   "It automatically passes",
+   "It proves deployment",
+   "Testing status must be explicit."
+  ],
+  [
+   "What belongs in cleanup evidence?",
+   "Confirmed resources/processes and their final status",
+   "All secret keys",
+   "Only a screenshot of homepage",
+   "Cleanup evidence demonstrates responsible operation."
+  ]
+ ]
+]
