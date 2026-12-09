@@ -23,11 +23,6 @@ shots=ROOT/'test-results'/'browser'
 shots.mkdir(parents=True,exist_ok=True)
 try:
  with tempfile.TemporaryDirectory() as profile, sync_playwright() as p:
-    # The isolated QA profile explicitly permits bulk downloads. Chrome may otherwise
-    # prompt after repeated downloads from one origin; never change the learner's profile.
-    prefs=Path(profile)/'Default'/'Preferences'
-    prefs.parent.mkdir(parents=True,exist_ok=True)
-    prefs.write_text(json.dumps({'profile':{'default_content_setting_values':{'automatic_downloads':1}},'download':{'prompt_for_download':False}}))
     def context():return p.chromium.launch_persistent_context(profile,executable_path=exe,headless=True,accept_downloads=True,viewport={'width':1440,'height':900},reduced_motion='reduce')
     c=context();page=c.pages[0]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -36,13 +31,24 @@ try:
     assert page.evaluate('totals().done===0&&lessons.length===112')
     def nav(view):
         page.locator(f'#sidebar [data-view="{view}"]').click()
-    page.evaluate('setView("pdf")');assert page.locator('.download-link').count()==38
-    for i in range(38):
-        link=page.locator('.download-link').nth(i)
-        expected=(site/link.get_attribute('href')).read_bytes()
-        print(f"Download {i+1}/38: {link.get_attribute('href')}",flush=True)
-        with page.expect_download(timeout=15000) as dl:link.click()
-        assert Path(dl.value.path()).read_bytes()==expected and expected.startswith(b'%PDF')
+    # Test ordinary single-file user downloads. Chrome limits rapid repeated downloads
+    # from one tab, so exercise each link in a fresh tab with default browser settings.
+    page.evaluate('setView("pdf")')
+    assert page.locator('.download-link').count()==38
+    paths=page.locator('.download-link').evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")
+    for i,path in enumerate(paths,1):
+        download_page=c.new_page()
+        try:
+            download_page.goto(url+'Study-Hub.html')
+            download_page.locator('#sidebar [data-view="pdf"]').click()
+            link=download_page.locator(f'.download-link[href="{path}"]')
+            expected=(site/path).read_bytes()
+            print(f"Download {i}/38: {path}",flush=True)
+            with download_page.expect_download(timeout=15000) as dl:
+                link.click()
+            assert Path(dl.value.path()).read_bytes()==expected and expected.startswith(b'%PDF')
+        finally:
+            download_page.close()
     print('PASS 38 exact-byte browser downloads',flush=True)
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':900})
