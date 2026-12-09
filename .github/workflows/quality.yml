@@ -34,8 +34,14 @@ jobs:
           node-version: '22'
       - name: Install test tools (isolated CI runner)
         run: python -m pip install playwright==1.62.0 PyMuPDF==1.26.6
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
+      - name: Locate browser
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "QA_BROWSER=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+            echo "QA_BROWSER=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+          fi
       - name: Validate application and study materials
         run: |
           node tests/test-hub.cjs
@@ -44,8 +50,8 @@ jobs:
           python -B tests/test_pdf_geometry.py
       - name: Real Chromium acceptance
         run: |
-          browser="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          python -B tests/browser_qa.py "$browser"
+          "$QA_BROWSER" --version
+          python -B tests/browser_qa.py "$QA_BROWSER"
       - name: Retain synthetic browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
