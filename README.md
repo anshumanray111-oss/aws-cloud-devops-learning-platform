@@ -2,7 +2,17 @@
 
 A self-paced, beginner-friendly learning platform for aspiring cloud engineers and DevOps practitioners. Follow a structured 112-day learning path, study the concepts, complete hands-on exercises, assess your understanding and build portfolio projects.
 
-**Project status:** Version 1.0 release candidate. The curriculum and application logic have passed automated checks. Real-browser acceptance, live-tool lab validation and public website deployment remain pending. This repository contains the project source and study material.
+**Project status:** Version 1.0 release candidate with passing automated, real Chrome and local portfolio validation. Source is published here; GitHub Pages activation, redistribution confirmation and live AWS/Windows-specific verification remain pending.
+
+## Application screenshots
+
+Screenshots captured from a real Chrome run with a fresh test profile and synthetic progress.
+
+![Landing page](docs/screenshots/landing-desktop.png)
+
+![Desktop study hub](docs/screenshots/hub-desktop.png)
+
+<img src="docs/screenshots/hub-mobile.png" alt="Mobile study hub at 390 pixels" width="320">
 
 ## Why this project exists
 
@@ -195,10 +205,10 @@ The source rebuild utility is `python -B offline/build.py`. Back up the learning
 - All 112 days, 21 chapters and 224 questions passed structural checks.
 - Seven portfolio Python tests and 36 day-specific local example checks passed.
 - All 38 current PDFs passed programmatic coverage and numbering checks, and 868 pages passed text geometry checks.
-- All 116 files in the static export were served byte-for-byte and extracted internal links resolved.
-- Real-browser navigation, persistence after restart, download clicks, responsive layout and screenshot verification remain pending. Live AWS, Docker, Terraform and WSL validation also remains pending. Seven external resource links require browser confirmation.
+- The static export passed exact-byte HTTP and extracted internal-link checks. The favicon is included in the current export (117 files).
+- Real Google Chrome 158 on a GitHub-hosted Linux runner passed all 112 reader links, 21 chapters, all daily and weekly quiz submissions, persistence after restart, backup/restore, all 38 exact-byte downloads and five viewport widths (320, 390, 768, 1024 and 1440 px), with a clean console and HTTP checks. Docker/Compose and the credential-free local Terraform lifecycle passed. All seven outstanding external links returned HTTP 200; the interactive AWS calculator itself was not exercised. Live AWS, WSL and Windows-specific manual testing remain unverified.
 
-See [Final QA report](FINAL_QA_REPORT.md) and [Pre-push validation](docs/PRE_PUSH_VALIDATION.md) for detailed evidence and limitations.
+See [Final QA report](FINAL_QA_REPORT.md), [passing browser and release workflow](https://github.com/anshumanray111-oss/aws-cloud-devops-learning-platform/actions/runs/48400403466) and [passing local lab and resource workflow](https://github.com/anshumanray111-oss/aws-cloud-devops-learning-platform/actions/runs/48397732768) for evidence and limitations.
 
 ## Prepare a static deployment
 
@@ -220,4 +230,4 @@ The repository includes references to official vendor documentation and other ed
 This is an independent learning project. It does not promise certification, jobs or production-level competency. Official documentation remains the reference for service behavior, pricing and security.
 
 ### GitHub Actions
-The **Release quality checks** workflow installs Chromium on an isolated standard GitHub runner and performs the full browser acceptance suite. **Local portfolio lab validation** checks Docker/Compose and the credential-free Terraform module on isolated runners. **Publish learning platform** is a separate manual workflow with a validation gate; enable Pages in repository settings only after confirming publication rights.
+The **Release quality checks** workflow uses installed Chrome or managed Chromium on an isolated standard GitHub runner and performs the full browser acceptance suite. **Local portfolio lab validation** checks Docker/Compose and the credential-free Terraform module on isolated runners. **Publish learning platform** is a separate manual workflow with a validation gate; enable Pages in repository settings only after confirming publication rights.

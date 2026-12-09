@@ -1,16 +1,16 @@
 Path,SHA256,Evidence needed,Owner or source,Terms or permission evidence,Required credit,Cleared
-.gitignore,ce5cf5d21a09768ffee8b372adecfb2d345adaa282540a7e4840561de59dd95d,Code or asset provenance and third-party notices,,,,Pending owner review
-CHANGELOG.md,0bda254bcc734acda3e230c2382070f1238c8bdd67d6130cddfe8258d93e2702,"Text, quotations and source credits",,,,Pending owner review
+.gitignore,df80872097d2d48565fbb1ab8c7e136ac463f11296f15f61778c5bb4addfbb2f,Code or asset provenance and third-party notices,,,,Pending owner review
+CHANGELOG.md,36040dff055b19eea90c621d030246062f32318c646d8aa38bb227887ce30f71,"Text, quotations and source credits",,,,Pending owner review
 CURRICULUM_MAPPING.md,8d1675139d0572849e035d3e529ea236f4df727a99c12488d991b365ca3fc23a,"Text, quotations and source credits",,,,Pending owner review
 DESIGN_REFERENCE.md,333e605deb85dc380a40a81334676ed5706cf092181cf90185395c8dec0e33c3,"Text, quotations and source credits",,,,Pending owner review
-FINAL_QA_REPORT.md,04ff38612541717e4faf07a4a04d27af239607d2916e5cc068e3ff3cf5ec795f,"Text, quotations and source credits",,,,Pending owner review
+FINAL_QA_REPORT.md,4ebab4f5cf3c2afabe057202c09a3c02ea8638059f0d7f5bd1c2fde7a2f00866,"Text, quotations and source credits",,,,Pending owner review
 IMPLEMENTATION_PLAN.md,8ec004bc05938bd18be9442a2ab82d55a069f90fa79538a0a0ff7f6f22ca2894,"Text, quotations and source credits",,,,Pending owner review
 PHASE_1_REPORT.md,db187e19ad54c9ba06b0876659bf2148773779e60ae7cd94ab1cc0df5c89682b,"Text, quotations and source credits",,,,Pending owner review
 PROJECT_AUDIT.md,1249712acb280a1aac605dd51ad32e3dd1c2bb1996aa2c5fcf085191dacca718,"Text, quotations and source credits",,,,Pending owner review
-PROJECT_STATUS.md,24274c933821a10b18f498b498e4fe0cce5ad61279e0284204d6891533b0fa0b,"Text, quotations and source credits",,,,Pending owner review
-README.md,6e9b271e4caf61c869e9fa1ff527ca8cd27023b425e34d4b470083e46ce489d8,"Text, quotations and source credits",,,,Pending owner review
+PROJECT_STATUS.md,a0e95569c3401d0368c89dff040f76fb6434b9e7d9775692efaeaa11c4644554,"Text, quotations and source credits",,,,Pending owner review
+README.md,4d61a922aea5516a93c2ff74a490281e9a034d9b19fb248707af231ea9bc3918,"Text, quotations and source credits",,,,Pending owner review
 START_HERE.md,125361a6e5c4eb33cd2f8d719a6af5ff479a47197be6e8d9a95351635ead754b,"Text, quotations and source credits",,,,Pending owner review
-Study-Hub.html,49a2b9d364176f05ce50812753e1985cab6d9cd4acdee67709141d5b7e450d4a,"Embedded code, text and media rights",,,,Pending owner review
+Study-Hub.html,33196840eed270488fba9b4d79f5231b139b8052205b39e8c4dc2c6e765a6f43,"Embedded code, text and media rights",,,,Pending owner review
 aws-devops-study-book/AWS-DevOps-Study-Book.md,a99c42c5345d9223216e759794f246d8e97ab506332d3134e304b9a9da5b4707,"Text, quotations and source credits",,,,Pending owner review
 aws-devops-study-book/README.md,b2d69f069f5d838971501424e8985109cb7b1048af6783cf51fb6241ad2a2fd1,"Text, quotations and source credits",,,,Pending owner review
 aws-devops-study-book/data/roadmap.json,645e5a619dcac1d7138b8c6fe0f42adc42105d056238bf03356291037093ce1a,"Data, examples and assessment authorship",,,,Pending owner review
@@ -55,11 +55,11 @@ aws-devops-study-book/tools/make-tracker.mjs,b48e7380883e6f3377400e060878c96f435
 aws-devops-study-book/tools/package-lock.json,5dfb55b55462f732c8bdd62200f13397bc8d3dc90df4a064cfee03baeede78dc,"Data, examples and assessment authorship",,,,Pending owner review
 aws-devops-study-book/tools/package.json,f546b14b0aa6fdc4c3235c103417a327791b7070a600e2aecca740edcbe92555,"Data, examples and assessment authorship",,,,Pending owner review
 aws-devops-study-book/tracker/progress-tracker.md,e4d87caafc314d9e7b8216018dba057eaed65ab64cb7156869088ef1af5c0507,"Text, quotations and source credits",,,,Pending owner review
-docs/DEPLOYMENT.md,d07fd683707c773ddc2d6592eae445e3ff595045215347dd260257a7247bc035,"Text, quotations and source credits",,,,Pending owner review
+docs/DEPLOYMENT.md,581c8589bf5b54a26890b54153dc0ccd06e46f5a945df22d9c4de8cf95ba2c0a,"Text, quotations and source credits",,,,Pending owner review
 docs/LINKEDIN_SHOWCASE.md,230f15f80dd080528bb955bef7353538986c882ff19c5b2894c13d4dba5eb6db,"Text, quotations and source credits",,,,Pending owner review
 docs/PRACTICE_COMPANION.md,192f11d9addbe0cfd9b39e9fcc2172813f8d81c08a6fda03aec74e8d0f981d8d,"Text, quotations and source credits",,,,Pending owner review
 docs/RIGHTS_REVIEW.md,9deba34e4d2f34c5b7c833a562dabedab97d63c33fd4537f62580cf25eef5cdc,"Text, quotations and source credits",,,,Pending owner review
-docs/WINDOWS_ACCEPTANCE.md,2db0783e7216d4a1f9a5cf6ed535f40e4f7aa7b0fc6903996075a3ecd8413b41,"Text, quotations and source credits",,,,Pending owner review
+docs/WINDOWS_ACCEPTANCE.md,8bc941a9a95ab66ba95d453468402ed4dbd654b0afe30f6c4214c48f46f9c6f3,"Text, quotations and source credits",,,,Pending owner review
 docs/acceptance-results.csv,d49e427a5884bd236959b4ea2837ff3a6ca8d7ab28fc14440c3e72a8b084be10,Code or asset provenance and third-party notices,,,,Pending owner review
 docs/companion.css,bfff28dd550934a5793b35ab02580e4a19bff3b24e6b937592a4078fb7c45d38,Code or asset provenance and third-party notices,,,,Pending owner review
 docs/curriculum-audit.csv,427daac659bc65a573469ebd50d254a0b52c160e2e6271d0dd8cba4019ae3d91,Code or asset provenance and third-party notices,,,,Pending owner review
@@ -69,14 +69,14 @@ docs/lab-worksheet.csv,54b114dcb6c4bd8def57b1db385e4c5b52c0b9f69c3b633bfde8fde0d
 docs/practice-companion.html,23c1ee8e8a5c3cc8365aef2bbb510b9fe95881720a6617ef0cbf63474ef06824,"Embedded code, text and media rights",,,,Pending owner review
 docs/resource-link-audit.csv,03a1afe6ab40e13d75bf23ea3b9e55fd21d2e6e68ae7b39a0d70786ea2d1151a,Code or asset provenance and third-party notices,,,,Pending owner review
 docs/screenshots/study-book-cover.png,f04aa9c06b37dd2495f9273e28d135057583de7bd8fa2c581074d4ad1fde443b,Screenshot or artwork origin and permissions,,,,Pending owner review
-index.html,c42e5a993a1b5984cedd7128d75c4d43912e927a92d4e92e9837703fdf74f299,"Embedded code, text and media rights",,,,Pending owner review
+index.html,bc60ba8a9eabf619f5f64d1ed12d77387bb5d6656c9a41907febf181def210cb,"Embedded code, text and media rights",,,,Pending owner review
 landing.css,ec4380fcf154caaa2eb6eed86433e9d8d3bcfbcba1f2cd78e215b3faab863382,Code or asset provenance and third-party notices,,,,Pending owner review
 legacy-react.html,11306b5a618022cf084d3bbf2a34ccfdcc5ed6d574c186f262db094b9af4618f,"Embedded code, text and media rights",,,,Pending owner review
 offline/author.py,f4f76f733eec2d7d9e7b5bb6229b0d9547a369be5f9798ccb19348d5974404e3,Code or asset provenance and third-party notices,,,,Pending owner review
 offline/build.py,531e9ecd50f245fa1703a4b098cc0ce93b003a60144d23e6b94b904f99a7183e,Code or asset provenance and third-party notices,,,,Pending owner review
 offline/course-data.js,bf0b3add0ce1e8a186d44f30e1952d9457b228f8629dbcadfc5c2c8a4e5db28b,Code or asset provenance and third-party notices,,,,Pending owner review
 offline/features.js,8f673db1826127ddca3d57d44a97a93337da97f3b21b4e0172fa72ba05014a3f,Code or asset provenance and third-party notices,,,,Pending owner review
-offline/hub-template.html,b55b7640853b08eddb218c677297e2d63841351f6d03969047c4ca2d4826ee5e,"Embedded code, text and media rights",,,,Pending owner review
+offline/hub-template.html,d86c6d8be6f8e24962dac47469ddb770cac7fe2175ea32e35bb413674484425c,"Embedded code, text and media rights",,,,Pending owner review
 offline/lesson-source/week-03.json,9b783513e865bd143b362190938ea0993481d3f819618d993cd427d7b7360329,"Data, examples and assessment authorship",,,,Pending owner review
 offline/lesson-source/week-04.json,76f91e9e116c37135bff2f4cbdebc7961392908fce0e8f00e6d5aa43585929e4,"Data, examples and assessment authorship",,,,Pending owner review
 offline/lesson-source/week-05.json,6ea2c9bb801f52d16751d27c783708b903eae47a651eb31225d45a8fea616ac3,"Data, examples and assessment authorship",,,,Pending owner review
@@ -93,7 +93,7 @@ offline/lesson-source/week-15.json,fb7ba81b91da5085673471fa46866e7b99773e95b0680
 offline/lesson-source/week-16.json,67fcbd3e891347f1ce303df9fefcc3f3ff100beb40aebd75714d4d914f001b05,"Data, examples and assessment authorship",,,,Pending owner review
 offline/pdf-manifest.js,5cc76507d945d7bcc225e00f4099179c1d825bab5b5e658056236792b5a5bc10,Code or asset provenance and third-party notices,,,,Pending owner review
 offline/quizzes.json,71400abd033cf4f08ec0f8f4aff7858ab99c70ca1970c5a519990c14e2e725fa,"Data, examples and assessment authorship",,,,Pending owner review
-offline/theme.css,7e2749332fc0589e47a55e6e1760c1502d810e9f9240a729d287d932fcdc911d,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/theme.css,61ab021881fd668ac505a915faac0ae9c2a356a21542cbd02fec2d25db35dac4,Code or asset provenance and third-party notices,,,,Pending owner review
 package-lock.json,9b6007d1b547288dd56f91773dd063ec766ff6b2dc342e119ced78589a354383,"Data, examples and assessment authorship",,,,Pending owner review
 package.json,a297fd479ee743a7c0b574de7864f399a7f48fe50f12ab66dd499c71e3f600e5,"Data, examples and assessment authorship",,,,Pending owner review
 projects/capstone/EVIDENCE_TEMPLATE.md,c85eb9d2cf3e8bc484017de599393db8d79e577c59557df0a4387fc75d040859,"Text, quotations and source credits",,,,Pending owner review
@@ -122,7 +122,7 @@ projects/terraform-local/README.md,499f39fe4f6c78950c69f1d8e9269d1463cf7899d5790
 projects/terraform-local/main.tf,b3bf67787f34063bbe6361d51a7046d6b1f36ea4fb628a445c6c4978a181d2cf,Code or asset provenance and third-party notices,,,,Pending owner review
 projects/terraform-local/modules/service/main.tf,119a784e92b57001a5808afde0ebcdb61d8d07e52c460884acbde57ee03fdfac,Code or asset provenance and third-party notices,,,,Pending owner review
 projects/terraform-local/variables.tf,69018af4d7d82922c8e6b4d7d053b806faa989f718e22f5cd3f5d9e4f348577c,Code or asset provenance and third-party notices,,,,Pending owner review
-scripts/build_site.py,7ce25355e98ef2489442881e816ed52a8cb4164546901263ebc2b55520e0cd9d,Code or asset provenance and third-party notices,,,,Pending owner review
+scripts/build_site.py,133248d8dc4f574b0572c8589e8b05142a0078b5fb0300634d58bc9591a7c7d4,Code or asset provenance and third-party notices,,,,Pending owner review
 src/App.tsx,e700efced3814c18fb4514db1487eed49f75ad48a6f1a2e8163f516d38b4d2a9,Code or asset provenance and third-party notices,,,,Pending owner review
 src/components/Markdown.tsx,d828672cc30c9c3ec5cf53547b6efcfb529b01119ee5156e80200c80e6dbf370,Code or asset provenance and third-party notices,,,,Pending owner review
 src/components/Tracker.tsx,2e435f3e4ab39cd84467ff665596911d935d7cf2536801c767a717f86c7ca8e6,Code or asset provenance and third-party notices,,,,Pending owner review
@@ -207,12 +207,19 @@ study-packs/week-15.html,eb6088931a6f3ad99992662ad0c4c53966fbb6f5b61640535fbd37a
 study-packs/week-15.pdf,acea04465871657b17b7a6df963706720c0cbe2e6e3aff76fe07f7ba5ef181f5,"Underlying text, figures and edition permissions",,,,Pending owner review
 study-packs/week-16.html,775d318a3ba8a844f3f6e00e87715146ae81ef0c72c44f946e7c610590fb5172,"Embedded code, text and media rights",,,,Pending owner review
 study-packs/week-16.pdf,07c8cfbe9d0ec86c04128ea592dbf94944c95bb73510aa3a5b4f04d12e113919,"Underlying text, figures and edition permissions",,,,Pending owner review
-tests/browser_qa.py,952733cdb91c9437b672a36421dedc74151e788c866efb6c8c6396a291799904,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/browser_qa.py,d4204a1906da7ef4089c0c40939d99d1534dc63b12fb6e8b7cf19e4d01443ce2,Code or asset provenance and third-party notices,,,,Pending owner review
 tests/test-hub.cjs,007e5c0c0be444f7b9d285b1855a9ae54fca4b892d8f4e1e0582898c14464a18,Code or asset provenance and third-party notices,,,,Pending owner review
 tests/test_lab_examples.py,3db1b70c7ae421734841c73416da1009fc19076b11fc00f9e9743a6ef35923ff,Code or asset provenance and third-party notices,,,,Pending owner review
 tests/test_pdf_geometry.py,c8e58a00647d739dbfbd095f05e1f5c5d32b876d3a764b0144ebe957362419ba,Code or asset provenance and third-party notices,,,,Pending owner review
-tests/test_release.py,f6e44f1ec5ca2c3a991ee66e7ceec717cf8e39e0166812600382940d5c3834e1,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/test_release.py,1595530aa6a606343e0e3a41efb45acea89fd4c98fc28447c73ecdb0a12ed5b3,Code or asset provenance and third-party notices,,,,Pending owner review
 tsconfig.json,2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848,"Data, examples and assessment authorship",,,,Pending owner review
 vite.config.ts,575d14c00280a1e66e95a7c77f7031fee1f45edf942aa20427d6827d6b5fc4ca,Code or asset provenance and third-party notices,,,,Pending owner review
 docs/PRE_PUSH_VALIDATION.md,cdc6edbb4dbe204bc454f344f655dd474c41af6b80d2e092600452500736c782,Project QA tooling or documentation provenance,,,,Pending owner review
 scripts/windows_browser_qa.ps1,33e6a60c186a2e858a68f25aaf5135955082fe3abd9a19d2c41519f839c0dbe9,Project QA tooling or documentation provenance,,,,Pending owner review
+.github/workflows/local-labs.yml,dafb3042e6ef026aff11ad997217c2be255d1b6de2d9b9961c6d52fa3277a0e7,Project QA tooling or asset provenance,,,,Pending owner review
+.github/workflows/publish-pages.yml,1aff4e7053540969b517c8d867a40963e0b88d0f6ca6d3d688e8de90498bb3a1,Project QA tooling or asset provenance,,,,Pending owner review
+.github/workflows/quality.yml,0c591f0cdf03f2075b32813ddeda1c6403704dcb4bcbaca72513d23c4fdaf294,Project QA tooling or asset provenance,,,,Pending owner review
+favicon.ico,77abcb73571c4ed76b472e84c823956914df1942cf365208c1eb2f686df43fdb,Project QA tooling or asset provenance,Original project icon created for this release,,,Pending owner review
+docs/screenshots/landing-desktop.png,eebb4a21545443c35a42057c279bbb0248b2f57aa03f9f597ac41a42fcdec5ba,Project QA tooling or asset provenance,GitHub Actions run 48400403466; actual synthetic-profile screenshot,,,Pending owner review
+docs/screenshots/hub-desktop.png,49bbbc61743ca56ec8cac11236dac2b0fb54a3dd3cd5b37da0d7f18abc822ad8,Project QA tooling or asset provenance,GitHub Actions run 48400403466; actual synthetic-profile screenshot,,,Pending owner review
+docs/screenshots/hub-mobile.png,8b0ade0f5276e7eff97c4adf450bc44d60dfccf890c8c94c6beec60f71d35983,Project QA tooling or asset provenance,GitHub Actions run 48400403466; actual synthetic-profile screenshot,,,Pending owner review

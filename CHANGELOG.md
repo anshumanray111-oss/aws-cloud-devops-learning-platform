@@ -49,3 +49,12 @@ Added Windows launch and acceptance instructions, a blank browser results regist
 ## GitHub source update
 - Expanded the README into a full learner and developer guide with the problem statement, architecture, complete weekly roadmap, project links, usage, backup instructions and QA limitations.
 - Source publication authorized; the release candidate retains the separate browser-validation and website deployment gates.
+
+## Hosted release quality and responsive fixes
+- Added repeatable GitHub Actions validation with a real Chrome/Chromium browser.
+- Validated Docker and Compose health, non-root runtime and the local Terraform lifecycle on isolated runners.
+- Verified HTTP reachability for the seven previously outstanding resource links.
+- Corrected narrow-screen progress controls and tablet roadmap columns.
+- Added an application favicon to the static export and missing-resource diagnostics.
+- Added actual desktop and mobile screenshots to the README.
+- Prepared a manual GitHub Pages workflow gated on automated and browser validation.

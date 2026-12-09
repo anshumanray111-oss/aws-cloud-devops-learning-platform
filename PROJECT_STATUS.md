@@ -66,3 +66,6 @@ The static site export passed exact-byte HTTP delivery and internal link validat
 
 ## GitHub source publication — 10 December 2026
 The repository owner authorized the source update. The comprehensive README includes purpose, problems addressed, learner instructions, curriculum, project guides, architecture, testing and deployment. Browser acceptance and live lab execution remain pending. No new project license or website deployment has been authorized.
+
+## Hosted release validation completed — 10 December 2026
+The real Chrome and automated QA workflow passed. All 112 lesson links, 21 chapters, 256 correct/mixed quiz submissions, backup/restore, persistence after restart, 38 PDF downloads and five viewport widths passed with no observed console or HTTP errors. The Docker/Compose, local Terraform and seven external URL reachability checks also passed. The static export contains 117 files. See the hosted validation addendum in FINAL_QA_REPORT.md. Public Pages remains pending owner configuration and rights confirmation; live AWS, WSL and Windows-specific manual tests remain unverified. No original learning materials or progress were changed.

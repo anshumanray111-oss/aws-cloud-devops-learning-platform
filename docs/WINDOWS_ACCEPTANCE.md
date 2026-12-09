@@ -52,3 +52,6 @@ The latest runner exercises the allowlisted static export, not the full source t
 ```
 
 The helper is syntax-reviewed; PowerShell and real-browser execution are still required. No fake results are prefilled. If script execution is restricted on your PC, use the direct Python command above. Do not change your system policy. If a test fails, retain the console output and screenshots from that run.
+
+## GitHub source version
+The repository now contains the complete integrated candidate. If using GitHub's downloaded source ZIP, extract it into a fresh directory and enter the extracted repository root (rather than the older Integrated-Final-Project archive path). Run the same static build and Chrome instructions. The GitHub Actions real-browser check is performed on Linux with a fresh test profile; Windows-specific browser behavior can still be confirmed with this guide.

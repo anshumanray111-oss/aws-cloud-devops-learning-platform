@@ -99,3 +99,29 @@ The following observations supersede earlier NOT TESTED entries only for the exp
 Reproduce new local checks: python -B tests/test_lab_examples.py; python -B tests/test_pdf_geometry.py (requires existing PyMuPDF). Browser: python -B tests/browser_qa.py ABSOLUTE_CHROME_PATH, only on a machine with working Chrome/Edge-compatible executable and Playwright. It uses a temporary profile, isolated synthetic data and captures actual screenshots into test-results/browser/. Do not copy or publish real study progress. Run manual browser tests if the harness cannot run. Results of any manual tests must be recorded before release.
 
 Resource follow-up: re-attempted all six previously unverified GNU URLs; the retrieval tool again could not access them. The AWS Pricing Calculator returned a JavaScript-only page without readable lines. Ubuntu Manpages was indexed as an official alternative, but direct retrieval was also unavailable in this tool; use local man/help if needed. Existing references remain byte-preserved; this is not proof of broken links. The other 115 earlier retrieval results are historical evidence, not a fresh successful browser link test.
+
+## Hosted release validation — 10 December 2026 (supersedes earlier browser blocker)
+
+The source repository is published. GitHub Actions made genuine Google Chrome 158.0.8127.88 testing possible on a Linux runner, with fresh synthetic learner records and the exported website. The final tested runtime commit is `8eb70550385ebd12a9dd48480a58fe3250fa775c`.
+
+| Test | Actual result |
+| --- | --- |
+| All 17 simulated DOM regression groups | PASS |
+| 112 lesson reader navigation and 21 chapter links | PASS, actual Chrome |
+| Search, all four phase filters, all six project guides and lab entry list | PASS, actual Chrome assertions |
+| 112 daily quizzes and 16 weekly assessments, correct and mixed scoring | PASS, 256 intentional submissions, duplicate events rejected |
+| Progress, refreshing, reopening persistent Chrome profile, notes and quiz history | PASS |
+| Export JSON, reject invalid import, cancel and confirm restore | PASS |
+| All 38 PDF download clicks | PASS, exact bytes matched source |
+| Mobile, tablet and desktop layouts | PASS, 320/390/768/1024/1440 CSS-pixel widths checked for document overflow across 11 views plus last lesson; mobile menu tested |
+| Browser console errors and HTTP 4xx/5xx from tested site | PASS, none reported |
+| Whole static export | PASS, 117 files served and compared byte-for-byte locally |
+| PDF text coverage/geometry | PASS, 868 current pages, complete book 275 pages; sample visual review only |
+| Local Docker/Compose | PASS, image built, health, 404 endpoint, non-root user and cleanup |
+| Credential-free Terraform local project | PASS, init, validate, plan, apply, invalid port rejection and destroy |
+| Seven outstanding external references | PASS HTTP reachability (all 200); calculator interaction NOT TESTED |
+| Actual Windows 11 / other browser engines | NOT TESTED (Windows guide provided) |
+| Live AWS resources, cloud Terraform and WSL | NOT TESTED; no AWS account or charges incurred |
+| Public website deployment | NOT TESTED; repository Pages configuration and owner redistribution confirmation pending |
+
+Evidence: [Passing browser and release workflow](https://github.com/anshumanray111-oss/aws-cloud-devops-learning-platform/actions/runs/48400403466); [Passing local portfolio and resource workflow](https://github.com/anshumanray111-oss/aws-cloud-devops-learning-platform/actions/runs/48397732768). Actual screenshots are saved in docs/screenshots/. The browser suite initially encountered rapid download throttling, progress overflow at 320px, roadmap overflow at 768px and a missing asset 404. Individual default-profile downloads, flexible grids/control wrapping and favicon were corrected and the full suite reran successfully. No original curriculum, lesson or PDF files changed. A project-wide license is still pending; the public source repository alone does not grant redistribution rights.
