@@ -63,3 +63,35 @@ jobs:
           terraform plan -destroy -input=false -out=cleanup.plan
           terraform apply -input=false cleanup.plan
           test -z "$(terraform state list)"
+
+  resource-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check outstanding external references
+        run: |
+          python3 - <<'PY'
+          import csv
+          import subprocess
+          from concurrent.futures import ThreadPoolExecutor
+
+          with open("docs/resource-link-audit.csv", newline="") as source:
+              rows = list(csv.reader(source))
+          urls = [row[0] for row in rows if len(row) > 1 and row[1] == "UNVERIFIED"]
+          assert len(urls) == 7, urls
+
+          def probe(url):
+              result = subprocess.run(
+                  ["curl", "--location", "--silent", "--show-error", "--max-time", "30",
+                   "-o", "/dev/null", "-w", "%{http_code}", url],
+                  capture_output=True, text=True
+              )
+              return url, result.returncode, result.stdout.strip()
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results = list(pool.map(probe, urls))
+          for url, code, status in results:
+              print(f"{status or 'no response'} (curl {code}) {url}")
+          assert all(code == 0 and status.startswith("2") for _, code, status in results), "Some references could not be reached. HTTP success tests reachability only."
+          PY
