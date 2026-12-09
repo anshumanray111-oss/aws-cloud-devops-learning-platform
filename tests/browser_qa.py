@@ -23,7 +23,12 @@ shots=ROOT/'test-results'/'browser'
 shots.mkdir(parents=True,exist_ok=True)
 try:
  with tempfile.TemporaryDirectory() as profile, sync_playwright() as p:
-    def context():return p.chromium.launch_persistent_context(profile,executable_path=exe,headless=True,accept_downloads=True,viewport={'width':1440,'height':900})
+    # The isolated QA profile explicitly permits bulk downloads. Chrome may otherwise
+    # prompt after repeated downloads from one origin; never change the learner's profile.
+    prefs=Path(profile)/'Default'/'Preferences'
+    prefs.parent.mkdir(parents=True,exist_ok=True)
+    prefs.write_text(json.dumps({'profile':{'default_content_setting_values':{'automatic_downloads':1}},'download':{'prompt_for_download':False}}))
+    def context():return p.chromium.launch_persistent_context(profile,executable_path=exe,headless=True,accept_downloads=True,viewport={'width':1440,'height':900},reduced_motion='reduce')
     c=context();page=c.pages[0]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
@@ -31,6 +36,22 @@ try:
     assert page.evaluate('totals().done===0&&lessons.length===112')
     def nav(view):
         page.locator(f'#sidebar [data-view="{view}"]').click()
+    page.evaluate('setView("pdf")');assert page.locator('.download-link').count()==38
+    for i in range(38):
+        link=page.locator('.download-link').nth(i)
+        expected=(site/link.get_attribute('href')).read_bytes()
+        print(f"Download {i+1}/38: {link.get_attribute('href')}",flush=True)
+        with page.expect_download(timeout=15000) as dl:link.click()
+        assert Path(dl.value.path()).read_bytes()==expected and expected.startswith(b'%PDF')
+    print('PASS 38 exact-byte browser downloads',flush=True)
+    for width in [320,390,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':900})
+        for view in ['overview','roadmap','curriculum','book','progress','quizzes','labs','projects','notes','pdf','resources']:
+            page.evaluate('(v)=>setView(v)',view);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,view)
+        page.evaluate('openStudy(112)');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    page.set_viewport_size({'width':390,'height':844});page.evaluate('setView("overview")');page.screenshot(path=str(shots/'hub-mobile.png'));page.click('#mobile-menu-button');assert page.locator('#sidebar').evaluate("(el)=>el.classList.contains('is-open')");page.keyboard.press('Escape')
+    page.set_viewport_size({'width':1440,'height':900})
+    print('PASS five viewport widths and mobile menu',flush=True)
     nav("curriculum")
     page.locator('[data-action="expand-weeks"]').click()
     assert page.locator('.lesson-row').count()==112
@@ -42,13 +63,13 @@ try:
         if day<112:page.locator(f'.reader-actions [data-study="{day+1}"]').click()
     assert page.locator('.reader-actions [data-study="113"]').count()==0
     assert page.evaluate('totals().done===0')
-    print('PASS all 112 reader navigation steps')
+    print('PASS all 112 reader navigation steps',flush=True)
     chapter_starts=page.evaluate('COURSE.chapters.map(c=>c.from)')
     for start in chapter_starts:
         nav("book")
         page.locator(f'[data-study="{start}"]').click()
         assert page.locator('.reader-head .pill').inner_text().startswith(f'Day {start} ·')
-    print('PASS all 21 chapter links')
+    print('PASS all 21 chapter links',flush=True)
     nav("projects")
     for folder in page.evaluate('COURSE.projects.map(p=>p.folder)'):
         page.locator(f'[data-project="{folder}"]').click()
@@ -97,11 +118,11 @@ try:
     for day in range(1,113):
         submit_quiz(f'day-{day}')
         submit_quiz(f'day-{day}',wrong_first=True)
-    print('PASS 112 daily quizzes: correct, mixed and duplicate event')
+    print('PASS 112 daily quizzes: correct, mixed and duplicate event',flush=True)
     for week in range(1,17):
         submit_quiz(f'week-{week}')
         submit_quiz(f'week-{week}',wrong_first=True)
-    print('PASS 16 weekly assessments: correct and mixed')
+    print('PASS 16 weekly assessments: correct and mixed',flush=True)
     page.evaluate('setView("notes")');assert page.locator('.note-text').inner_text()=='QA <img>' and page.locator('.note-text img').count()==0
     page.evaluate('setView("progress")')
     with page.expect_download() as dl:page.click('[data-export]')
@@ -118,21 +139,8 @@ try:
     page.locator('#import-progress').set_input_files(str(backup))
     page.wait_for_function("document.getElementById('import-feedback').textContent.includes('Backup restored')")
     assert page.evaluate('totals().done===1 && progress.attempts.length===256')
-    print('PASS export, invalid import, cancel, restore')
-    page.evaluate('setView("pdf")');assert page.locator('.download-link').count()==38
-    for i in range(38):
-        link=page.locator('.download-link').nth(i)
-        expected=(site/link.get_attribute('href')).read_bytes()
-        with page.expect_download() as dl:link.click()
-        assert Path(dl.value.path()).read_bytes()==expected and expected.startswith(b'%PDF')
-    print('PASS 38 exact-byte browser downloads')
-    for width in [320,390,768,1024,1440]:
-        page.set_viewport_size({'width':width,'height':900})
-        for view in ['overview','roadmap','curriculum','book','progress','quizzes','labs','projects','notes','pdf','resources']:
-            page.evaluate('(v)=>setView(v)',view);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,view)
-        page.evaluate('openStudy(112)');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    page.set_viewport_size({'width':390,'height':844});page.evaluate('setView("overview")');page.screenshot(path=str(shots/'hub-mobile.png'));page.click('#mobile-menu-button');assert page.locator('#sidebar').evaluate("(el)=>el.classList.contains('is-open')");page.keyboard.press('Escape')
-    c.close();c=context();page=c.pages[0];page.goto(url+'Study-Hub.html');assert page.evaluate('totals().done===1&&totals().minutes===45');c.close()
+    print('PASS export, invalid import, cancel, restore',flush=True)
+    c.close();c=context();page=c.pages[0];page.goto(url+'Study-Hub.html');assert page.evaluate('totals().done===1&&totals().minutes===45&&progress.attempts.length===256&&dayRecord(1).notes==="QA <img>"');c.close()
     assert not errors,errors
     print('PASS browser release gate: all readers, quiz, backup/restore, persistence, PDF downloads, navigation and layouts')
 finally:server.shutdown();server.server_close();site_temp.cleanup()
