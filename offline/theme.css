@@ -78,3 +78,13 @@ button:disabled{cursor:not-allowed;opacity:.68}
 @media(max-width:900px){.curriculum-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.curriculum-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.topbar-crumb{font-size:12px;min-width:0}.roadmap-week-name{font-size:14px}.roadmap-week-index{font-size:11px}.week-summary-title{font-size:14px}.week-summary-count{font-size:10px}.lesson-title{font-size:14px}.lesson-focus{font-size:12px}.lesson-row,.toolbar-button,.mobile-menu-button{min-height:44px}.control-input,.control-select{min-width:0}.curriculum-toolbar>*{min-width:0}.hero-stat span{overflow-wrap:anywhere}}
 @media(max-width:380px){.view-container{padding-inline:12px}.curriculum-toolbar,.hero-art,.progress-layout{grid-template-columns:minmax(0,1fr)}.card{padding:12px}.week-unit summary{grid-template-columns:42px minmax(0,1fr) 30px 12px;gap:6px}.roadmap-week{grid-template-columns:56px minmax(0,1fr) 18px}}
+/* Keep the progress controls and scrollable tables inside small screens. */
+.progress-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progress-layout .toolbar-button,.progress-layout .button-primary{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.progress-layout .toolbar-button{padding:8px 11px}
+.progress-layout .file-label input{width:100%;min-width:0}
+.table-wrap{min-width:0;max-width:100%}
+@media(max-width:600px){
+  .progress-layout{grid-template-columns:minmax(0,1fr);padding:0}
+  .progress-layout .card .toolbar-button,.progress-layout .card .button-primary{margin-right:0}
+}
