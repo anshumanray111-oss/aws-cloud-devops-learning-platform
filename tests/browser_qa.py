@@ -10,8 +10,11 @@ if not (os.path.isfile(exe) and os.access(exe,os.X_OK)):
     print('NOT TESTED: browser executable unavailable');sys.exit(2)
 try:from playwright.sync_api import sync_playwright
 except ImportError:print('NOT TESTED: Playwright unavailable');sys.exit(2)
+server_errors=[]
 class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self,*args):pass
+    def log_message(self,fmt,*args):
+        if len(args)>=2 and str(args[1]).startswith(('4','5')):
+            server_errors.append('HTTP '+str(args[1])+' '+str(args[0]))
 site_temp=tempfile.TemporaryDirectory()
 site=Path(site_temp.name)/'site'
 subprocess.run([sys.executable,'-B',str(ROOT/'scripts/build_site.py'),str(site)],check=True)
@@ -24,9 +27,12 @@ shots.mkdir(parents=True,exist_ok=True)
 try:
  with tempfile.TemporaryDirectory() as profile, sync_playwright() as p:
     def context():return p.chromium.launch_persistent_context(profile,executable_path=exe,headless=True,accept_downloads=True,viewport={'width':1440,'height':900},reduced_motion='reduce')
-    c=context();page=c.pages[0]
-    page.on('pageerror',lambda e:errors.append(str(e)))
-    page.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+    def watch(page):
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('console',lambda m:errors.append(f'{m.text} at {m.location}') if m.type=='error' else None)
+        page.on('response',lambda r:errors.append(f'HTTP {r.status} {r.url}') if r.status>=400 else None)
+    c=context();page=c.pages[0];watch(page)
+    c.on('page',watch)
     page.goto(url);page.screenshot(path=str(shots/'landing-desktop.png'));page.get_by_role('link',name='Start learning →').click();page.wait_for_selector('.week-card');page.screenshot(path=str(shots/'hub-desktop.png'))
     assert page.evaluate('totals().done===0&&lessons.length===112')
     def nav(view):
@@ -155,7 +161,7 @@ try:
     page.wait_for_function("document.getElementById('import-feedback').textContent.includes('Backup restored')")
     assert page.evaluate('totals().done===1 && progress.attempts.length===256')
     print('PASS export, invalid import, cancel, restore',flush=True)
-    c.close();c=context();page=c.pages[0];page.goto(url+'Study-Hub.html');assert page.evaluate('totals().done===1&&totals().minutes===45&&progress.attempts.length===256&&dayRecord(1).notes==="QA <img>"');c.close()
-    assert not errors,errors
+    c.close();c=context();page=c.pages[0];watch(page);page.goto(url+'Study-Hub.html');assert page.evaluate('totals().done===1&&totals().minutes===45&&progress.attempts.length===256&&dayRecord(1).notes==="QA <img>"');c.close()
+    assert not (errors or server_errors),(errors,server_errors)
     print('PASS browser release gate: all readers, quiz, backup/restore, persistence, PDF downloads, navigation and layouts')
 finally:server.shutdown();server.server_close();site_temp.cleanup()

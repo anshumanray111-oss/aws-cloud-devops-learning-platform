@@ -9,7 +9,7 @@ out=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/'dist'
 if out.exists():raise SystemExit('Output already exists. Choose a NEW directory; no files overwritten.')
 if out==root or root in out.parents and out.parent!=root:raise SystemExit('Choose a new top-level output directory or a directory outside source tree.')
 out.mkdir(parents=True)
-files=['index.html','landing.css','Study-Hub.html','offline/course-data.js','offline/pdf-manifest.js','offline/theme.css','docs/practice-companion.html','docs/companion.css']
+files=['index.html','favicon.ico','landing.css','Study-Hub.html','offline/course-data.js','offline/pdf-manifest.js','offline/theme.css','docs/practice-companion.html','docs/companion.css']
 files += [str(p.relative_to(root)) for p in (root/'study-packs').glob('*.pdf')]
 files += [str(p.relative_to(root)) for p in (root/'study-packs').glob('*.html')]
 files += [str(p.relative_to(root)) for p in (root/'aws-devops-study-book/diagrams').glob('*.svg')]

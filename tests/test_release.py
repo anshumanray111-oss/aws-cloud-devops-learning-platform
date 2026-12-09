@@ -41,7 +41,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 try:
-    paths=['','index.html','landing.css','Study-Hub.html','offline/course-data.js','offline/pdf-manifest.js','offline/theme.css','docs/practice-companion.html','docs/companion.css']+[p['path'] for p in manifest]
+    paths=['','index.html','favicon.ico','landing.css','Study-Hub.html','offline/course-data.js','offline/pdf-manifest.js','offline/theme.css','docs/practice-companion.html','docs/companion.css']+[p['path'] for p in manifest]
     for name in paths:
         with urllib.request.urlopen(f'http://127.0.0.1:{srv.server_port}/'+name,timeout=5) as response:
             assert response.status==200 and response.read()==(ROOT/(name or 'index.html')).read_bytes(),name
