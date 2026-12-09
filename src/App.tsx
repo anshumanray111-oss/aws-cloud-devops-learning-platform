@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import pdfUrl from "../aws-devops-study-book/pdf/AWS-DevOps-Study-Book.pdf?url";
+import pdfUrl from "../study-packs/complete-study-book.pdf?url";
 import { Markdown } from "./components/Markdown";
 import { Tracker } from "./components/Tracker";
 import { docs, roadmap } from "./lib/book";
@@ -38,7 +38,7 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
           <div className="mr-auto">
             <h1 className="text-base font-bold leading-tight text-slate-900 sm:text-lg">AWS Cloud Engineer + DevOps Engineer Study Book</h1>
-            <p className="text-xs text-slate-500">16 weeks · 112 daily lessons · free resources · Ubuntu 24.04 on WSL 2</p>
+            <p className="text-xs text-slate-500">Legacy reader · 16 weeks · 112 daily lessons · use Study-Hub.html for the current platform</p>
           </div>
           <nav className="flex gap-1 rounded-lg bg-slate-100 p-1 text-sm font-medium" aria-label="Sections">
             {(
@@ -59,10 +59,10 @@ export default function App() {
           </nav>
           <a
             href={pdfUrl}
-            download="AWS-DevOps-Study-Book.pdf"
+            download="AWS-DevOps-Complete-Study-Book.pdf"
             className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-700"
           >
-            Download PDF
+            Download complete PDF
           </a>
         </div>
       </header>

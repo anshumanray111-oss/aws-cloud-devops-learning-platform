@@ -1,0 +1,113 @@
+day,week,chapter,title,word_count,objective,practice,resource,expected_or_checklist,code_blocks,status,execution
+1,1,1,What is cloud computing?,1717,True,True,True,True,7,PASS structure,Not individually executed
+2,1,1,"AWS overview, shared responsibility and cost safety",1795,True,True,True,True,4,PASS structure,Not individually executed
+3,1,1,Linux and Ubuntu 24.04 LTS explained,1685,True,True,True,True,14,PASS structure,Not individually executed
+4,1,1,Verify and tour your WSL 2 Ubuntu environment,2023,True,True,True,True,26,PASS structure,Not individually executed
+5,1,2,The terminal and the shell,323,True,True,True,True,1,PASS structure (manual review of explicit expected exit status),Not individually executed
+6,1,2,File system layout and navigation,298,True,True,True,True,1,PASS structure,Not individually executed
+7,1,2,"Creating, copying, moving and deleting files and directories",300,True,True,True,True,1,PASS structure,Not individually executed
+8,2,2,"Viewing and searching text, pipes and redirection",269,True,True,True,True,1,PASS structure,Not individually executed
+9,2,3,File permissions and ownership,216,True,True,True,True,1,PASS structure,Not individually executed
+10,2,3,Users and groups,154,True,True,True,True,1,PASS structure,Not individually executed
+11,2,3,Processes and services (systemd),215,True,True,True,True,2,PASS structure,Not individually executed
+12,2,3,Package management with apt,167,True,True,True,True,1,PASS structure,Not individually executed
+13,2,4,"Bash scripting basics: variables, input, conditions",245,True,True,True,True,1,PASS structure,Not individually executed
+14,2,4,"Bash scripting: loops, functions and Weeks 1-2 review project",362,True,True,True,True,1,PASS structure,Not individually executed
+15,3,5,"IP addresses, subnets and CIDR",238,True,True,True,True,1,PASS structure,Not individually executed
+16,3,5,DNS: how names become addresses,207,True,True,True,True,1,PASS structure,Not individually executed
+17,3,5,TCP and UDP,244,True,True,True,True,1,PASS structure,Not individually executed
+18,3,5,HTTP and HTTPS,257,True,True,True,True,1,PASS structure,Not individually executed
+19,3,5,Ports and firewalls (ufw),239,True,True,True,True,1,PASS structure,Not individually executed
+20,3,5,Network troubleshooting tools,224,True,True,True,True,1,PASS structure,Not individually executed
+21,3,5,Networking review lab and mini project,255,True,True,True,True,1,PASS structure,Not individually executed
+22,4,6,"Python setup, variables and data types",241,True,True,True,True,1,PASS structure,Not individually executed
+23,4,6,Python conditions and loops,228,True,True,True,True,1,PASS structure,Not individually executed
+24,4,6,Python functions and modules,222,True,True,True,True,1,PASS structure,Not individually executed
+25,4,6,Python file handling,270,True,True,True,True,1,PASS structure,Not individually executed
+26,4,7,"Git fundamentals: init, add, commit, log",251,True,True,True,True,1,PASS structure,Not individually executed
+27,4,7,"Git branches, GitHub repositories and collaboration",305,True,True,True,True,1,PASS structure,Not individually executed
+28,4,7,Basic automation project (Python + Git + GitHub),249,True,True,True,True,1,PASS structure,Not individually executed
+29,5,8,Cloud concepts revisited; create a safe AWS account; budgets and MFA,287,True,True,True,True,0,PASS structure,Not individually executed
+30,5,8,"AWS global infrastructure: Regions, AZs, edge locations",260,True,True,True,True,0,PASS structure,Not individually executed
+31,5,8,"IAM: users, groups and policies",309,True,True,True,True,1,PASS structure,Not individually executed
+32,5,8,"IAM: roles, least privilege and credentials",270,True,True,True,True,0,PASS structure,Not individually executed
+33,5,9,"EC2 concepts: instances, AMIs, instance types",253,True,True,True,True,0,PASS structure,Not individually executed
+34,5,9,"EC2 lab: launch, connect and terminate (safely)",319,True,True,True,True,1,PASS structure,Not individually executed
+35,5,9,"EBS volumes, snapshots and Week 5 review",303,True,True,True,True,1,PASS structure,Not individually executed
+36,6,10,S3 fundamentals: buckets and objects,291,True,True,True,True,1,PASS structure,Not individually executed
+37,6,10,"S3 security, versioning and lifecycle",262,True,True,True,True,0,PASS structure,Not individually executed
+38,6,10,S3 lab: static website hosting,304,True,True,True,True,1,PASS structure,Not individually executed
+39,6,10,CloudFront: CDN basics,273,True,True,True,True,1,PASS structure,Not individually executed
+40,6,11,"VPC concepts: CIDR, subnets, route tables",307,True,True,True,True,1,PASS structure,Not individually executed
+41,6,11,"VPC components: internet gateway, security groups, NACLs, NAT warning",271,True,True,True,True,0,PASS structure,Not individually executed
+42,6,11,VPC lab and Week 6 review,282,True,True,True,True,0,PASS structure,Not individually executed
+43,7,12,RDS concepts: managed databases,322,True,True,True,True,1,PASS structure,Not individually executed
+44,7,12,"RDS lab (optional, paid-risk): launch and delete",359,True,True,True,True,1,PASS structure,Not individually executed
+45,7,12,Lambda concepts: serverless functions,279,True,True,True,True,1,PASS structure,Not individually executed
+46,7,12,Lambda lab: first function,320,True,True,True,True,1,PASS structure,Not individually executed
+47,7,12,Lambda triggers: S3 events,306,True,True,True,True,1,PASS structure,Not individually executed
+48,7,13,CloudWatch metrics and alarms,275,True,True,True,True,1,PASS structure,Not individually executed
+49,7,13,CloudWatch Logs and Week 7 review,301,True,True,True,True,1,PASS structure,Not individually executed
+50,8,13,AWS security fundamentals,260,True,True,True,True,0,PASS structure,Not individually executed
+51,8,13,"Cost awareness: pricing, Free plan, Cost Explorer, Budgets",263,True,True,True,True,1,PASS structure,Not individually executed
+52,8,13,Well-Architected Framework overview,231,True,True,True,True,0,PASS structure,Not individually executed
+53,8,14,Project 1 planning: S3 static website architecture,266,True,True,True,True,0,PASS structure,Not individually executed
+54,8,14,Project 1 build: S3 website,324,True,True,True,True,1,PASS structure,Not individually executed
+55,8,14,"Project 1 add-on: CloudFront, validation and cleanup",305,True,True,True,True,0,PASS structure,Not individually executed
+56,8,14,Week 8 review and documentation,256,True,True,True,True,0,PASS structure,Not individually executed
+57,9,14,EC2 web server (Nginx) with user data,331,True,True,True,True,1,PASS structure,Not individually executed
+58,9,14,Load balancing and Auto Scaling concepts,299,True,True,True,True,1,PASS structure,Not individually executed
+59,9,14,Serverless mini-project,341,True,True,True,True,1,PASS structure,Not individually executed
+60,9,14,Reading and drawing AWS architecture diagrams,252,True,True,True,True,0,PASS structure,Not individually executed
+61,9,14,Cloud Practitioner-style practice questions,259,True,True,True,True,0,PASS structure,Not individually executed
+62,9,14,AWS troubleshooting practice,251,True,True,True,True,0,PASS structure,Not individually executed
+63,9,14,Weeks 5-9 review and cleanup audit,275,True,True,True,True,0,PASS structure,Not individually executed
+64,10,15,AWS CLI v2 installation on WSL,275,True,True,True,True,1,PASS structure,Not individually executed
+65,10,15,"AWS CLI configuration, profiles and credential safety",296,True,True,True,True,1,PASS structure,Not individually executed
+66,10,15,AWS CLI: S3 and EC2 commands,309,True,True,True,True,1,PASS structure,Not individually executed
+67,10,15,Boto3 introduction,302,True,True,True,True,1,PASS structure,Not individually executed
+68,10,15,Boto3: S3 automation,325,True,True,True,True,1,PASS structure,Not individually executed
+69,10,15,Boto3: EC2 automation,326,True,True,True,True,1,PASS structure,Not individually executed
+70,10,15,Project: AWS cleanup and inventory script,265,True,True,True,True,0,PASS structure,Not individually executed
+71,11,16,Containers vs virtual machines,195,True,True,True,True,0,PASS structure,Not individually executed
+72,11,16,Docker Engine installation and first container,237,True,True,True,True,1,PASS structure,Not individually executed
+73,11,16,Docker images and container commands,249,True,True,True,True,1,PASS structure,Not individually executed
+74,11,16,Writing a Dockerfile,241,True,True,True,True,1,PASS structure,Not individually executed
+75,11,16,Docker volumes and networking,246,True,True,True,True,1,PASS structure,Not individually executed
+76,11,16,Docker Compose,235,True,True,True,True,1,PASS structure,Not individually executed
+77,11,16,Docker review and Project 2 start,220,True,True,True,True,1,PASS structure,Not individually executed
+78,12,17,Infrastructure as Code and Terraform installation,186,True,True,True,True,1,PASS structure,Not individually executed
+79,12,17,Terraform providers and resources (local first),218,True,True,True,True,1,PASS structure,Not individually executed
+80,12,17,Terraform variables and outputs,201,True,True,True,True,1,PASS structure,Not individually executed
+81,12,17,Terraform state,215,True,True,True,True,1,PASS structure,Not individually executed
+82,12,17,Terraform AWS provider basics,298,True,True,True,True,1,PASS structure,Not individually executed
+83,12,17,Terraform lab: deploy a small AWS stack,324,True,True,True,True,1,PASS structure,Not individually executed
+84,12,17,Project 3: Terraform automation and destroy,263,True,True,True,True,1,PASS structure,Not individually executed
+85,13,18,CI/CD concepts,213,True,True,True,True,1,PASS structure,Not individually executed
+86,13,18,GitHub Actions basics,210,True,True,True,True,1,PASS structure,Not individually executed
+87,13,18,Build and test workflows,212,True,True,True,True,1,PASS structure,Not individually executed
+88,13,18,Secrets and OIDC (no stored AWS keys),275,True,True,True,True,1,PASS structure,Not individually executed
+89,13,18,Docker build in GitHub Actions,244,True,True,True,True,1,PASS structure,Not individually executed
+90,13,18,Deployment pipelines,276,True,True,True,True,0,PASS structure,Not individually executed
+91,13,18,Project 2 completion: Dockerized app with CI/CD,217,True,True,True,True,1,PASS structure,Not individually executed
+92,14,19,Monitoring concepts and tools,209,True,True,True,True,1,PASS structure,Not individually executed
+93,14,19,Logging and log analysis,258,True,True,True,True,1,PASS structure,Not individually executed
+94,14,19,Security fundamentals for operations,191,True,True,True,True,0,PASS structure,Not individually executed
+95,14,19,IAM best practices audit,278,True,True,True,True,1,PASS structure,Not individually executed
+96,14,19,Troubleshooting methodology,195,True,True,True,True,0,PASS structure,Not individually executed
+97,14,19,Cost optimization,273,True,True,True,True,1,PASS structure,Not individually executed
+98,14,19,Cloud operations review,260,True,True,True,True,1,PASS structure,Not individually executed
+99,15,20,Capstone: plan and requirements,200,True,True,True,True,0,PASS structure,Not individually executed
+100,15,20,Capstone: architecture design,196,True,True,True,True,0,PASS structure,Not individually executed
+101,15,20,Capstone: build infrastructure,281,True,True,True,True,1,PASS structure,Not individually executed
+102,15,20,Capstone: application and CI/CD,221,True,True,True,True,1,PASS structure,Not individually executed
+103,15,20,Capstone: monitoring and security,280,True,True,True,True,1,PASS structure,Not individually executed
+104,15,20,Capstone: documentation and README,198,True,True,True,True,0,PASS structure,Not individually executed
+105,15,20,Capstone: publish and review,262,True,True,True,True,0,PASS structure,Not individually executed
+106,16,21,AWS interview questions,193,True,True,True,True,0,PASS structure,Not individually executed
+107,16,21,Linux and networking interview questions,189,True,True,True,True,1,PASS structure,Not individually executed
+108,16,21,DevOps tools interview questions,202,True,True,True,True,0,PASS structure,Not individually executed
+109,16,21,Explaining your projects,192,True,True,True,True,0,PASS structure,Not individually executed
+110,16,21,Resume preparation,200,True,True,True,True,0,PASS structure,Not individually executed
+111,16,21,GitHub and LinkedIn portfolio,211,True,True,True,True,1,PASS structure,Not individually executed
+112,16,21,Mock interview and job-search plan,216,True,True,True,True,0,PASS structure,Not individually executed

@@ -42,3 +42,7 @@ Extend the progress plan with monthly totals, recorded learning streak, notes an
 ## Revised development checkpoint
 
 The latest instruction authorizes continuing development in D:\AWS-DevOps-Workspace\Integrated-Final-Project. This destination is still empty and outside the session's writable roots. The previous attempt to request write access was rejected by the filesystem policy. Once access is available, copy the source baseline into that folder, validate the original build and four existing lessons, then author Days 5–7 and the Week 1 assessment as the first content milestone. Preserve both source projects. Use the newer dark dashboard reference and the curriculum enrichment list in subsequent implementation. No application features have yet been integrated in the destination.
+
+## Superseding release architecture — 9 December 2026
+
+The original React-first proposal and empty-destination checkpoint above are historical. The integrated repository now has the complete authored course and a dependency-free static Study Hub. Keep Study-Hub.html canonical, index.html as its launcher, and legacy-react.html/src as the legacy reference reader. The current full book is study-packs/complete-study-book.pdf; the old PDF, combined Markdown, tracker and Node generator are preserved historical outputs. Do not rebuild or merge architectures during release corrections. Phase 2 remains awaiting explicit approval; see PROJECT_STATUS.md and PHASE_1_REPORT.md.

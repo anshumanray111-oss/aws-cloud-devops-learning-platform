@@ -58,3 +58,7 @@ New-Learning-System/index.html contains its markup, styles, curriculum arrays an
 ## Evidence to reopen
 
 Original: src/App.tsx (tabs and download), src/components/Tracker.tsx (persistence), src/lib/book.ts (chapter lookup), aws-devops-study-book/data/roadmap.json, markdown/01-chapter-01-cloud-and-ubuntu.md, markdown/92-appendix-c-free-resources.md, tools/build-pdf.mjs and pdf/AWS-DevOps-Study-Book.pdf. Hub: index.html, especially weeks, validateCurriculum, renderLessonPanel and applyCurriculumFilters.
+
+## Release correction checkpoint — 9 December 2026
+
+The original audit above records historical source inspection, not the current integrated release. The subsequent complete-edition audit identified the standalone Study-Hub.html as the primary application and study-packs/complete-study-book.pdf as the current full study book. Phase 1 aligns the entry points and references; the original Release 1 artifacts remain preserved. See PHASE_1_REPORT.md for verification scope.

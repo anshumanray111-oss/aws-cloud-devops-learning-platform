@@ -68,3 +68,13 @@ progress{width:100%;height:8px;accent-color:#2dd4bf}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .integrated-hero{min-height:0;margin-bottom:22px}
 #backup-text{width:100%;padding:8px;border-radius:8px;resize:vertical}
+/* Release hardening: shrink grids/controls, preserve readable touch targets. */
+.main-area,.view-container,.curriculum-layout,.progress-layout,.reader-layout,.dashboard-layout,.article,.quiz-form fieldset{min-width:0}
+.article,.lesson-panel,.roadmap-week,.week-unit,.card{overflow-wrap:anywhere}
+.article table{max-width:100%}.reader-actions{flex-wrap:wrap}
+.quiz-form fieldset{max-width:100%}.file-label input{display:block;max-width:100%}
+#recovery-copy textarea,.progress-layout textarea{display:block;width:100%;max-width:100%;padding:8px;border-radius:8px;resize:vertical}
+button:disabled{cursor:not-allowed;opacity:.68}
+@media(max-width:900px){.curriculum-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.curriculum-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.topbar-crumb{font-size:12px;min-width:0}.roadmap-week-name{font-size:14px}.roadmap-week-index{font-size:11px}.week-summary-title{font-size:14px}.week-summary-count{font-size:10px}.lesson-title{font-size:14px}.lesson-focus{font-size:12px}.lesson-row,.toolbar-button,.mobile-menu-button{min-height:44px}.control-input,.control-select{min-width:0}.curriculum-toolbar>*{min-width:0}.hero-stat span{overflow-wrap:anywhere}}
+@media(max-width:380px){.view-container{padding-inline:12px}.curriculum-toolbar,.hero-art,.progress-layout{grid-template-columns:minmax(0,1fr)}.card{padding:12px}.week-unit summary{grid-template-columns:42px minmax(0,1fr) 30px 12px;gap:6px}.roadmap-week{grid-template-columns:56px minmax(0,1fr) 18px}}

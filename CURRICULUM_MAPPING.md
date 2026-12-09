@@ -315,3 +315,7 @@ Days 1–14 contain written material and local practice. Browser access and scor
 
 ## Complete content release
 All 112 days now have authored lessons and questions. Learner completion remains explicit. Tool-dependent labs and optional AWS actions require individual execution.
+
+## Release architecture checkpoint (9 December 2026)
+
+Phase 1 does not alter the 112-day concordance, order, inherited lessons or teaching content. Historical planned/written labels in the original mapping record source availability at that checkpoint; the complete release has authored material for all 112 days. Study-Hub.html is the primary reader and study-packs/complete-study-book.pdf is the full current book. Learner completion remains explicit; authored content is not proof that each practical exercise has been executed.

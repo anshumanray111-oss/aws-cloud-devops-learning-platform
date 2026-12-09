@@ -1422,7 +1422,7 @@
         const weekRows = monthWeeks.map((week) => {
           const firstDay = (week.number - 1) * 7 + 1;
           const lastDay = firstDay + 6;
-          const isCurrent = week.number === 1;
+          const isCurrent = week.number === (lessons.find(l=>dayRecord(l.day).status!=="completed")?.week);
           return `
             <button class="roadmap-week ${isCurrent ? "is-current" : ""}" type="button" data-open-week="${week.number}" aria-label="Open Week ${week.number}: ${week.title}, Days ${formatDay(firstDay)} to ${formatDay(lastDay)}">
               <span class="roadmap-week-index">Week ${formatDay(week.number)}<small>Days ${formatDay(firstDay)}-${formatDay(lastDay)}</small></span>
@@ -1449,7 +1449,7 @@
           <h1 class="page-title" id="roadmap-title">A four-month path from Linux to cloud operations.</h1>
           <p class="page-description">The weekly sequence connects local foundations to AWS services, DevOps tooling and portfolio work. Each week contains seven individually mapped daily lessons. Select any week to inspect its day-by-day curriculum.</p>
         </section>
-        <div class="roadmap-topline"><strong>16 weeks</strong><span class="roadmap-topline-separator">/</span><strong>112 mapped lessons</strong><span class="roadmap-topline-separator">/</span><span>1 hour a day</span><span class="roadmap-topline-separator">/</span><span>Starting position: Day 01</span></div>
+        <div class="roadmap-topline"><strong>16 weeks</strong><span class="roadmap-topline-separator">/</span><strong>112 mapped lessons</strong><span class="roadmap-topline-separator">/</span><span>1 hour a day</span><span class="roadmap-topline-separator">/</span><span>${lessons.find(l=>dayRecord(l.day).status!=="completed") ? "Next incomplete day: "+formatDay(lessons.find(l=>dayRecord(l.day).status!=="completed").day) : "All days completed"}</span></div>
         ${monthSections}
         <footer class="view-footer"><span>All 112 days are mapped in this roadmap.</span><span>Progress is intentionally not recorded in Stage 1.</span></footer>`;
     }

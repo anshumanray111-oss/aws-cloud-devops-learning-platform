@@ -1,0 +1,37 @@
+# Local/private learning data; never commit backups or secrets
+aws-study-progress*.json
+*progress-backup*.json
+*recovery*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+# Dependencies and build artifacts
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+playwright-report/
+test-results/
+# Terraform local state and plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.auto.tfvars
+*.auto.tfvars.json
+terraform.tfvars
+terraform.tfvars.json
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.zip

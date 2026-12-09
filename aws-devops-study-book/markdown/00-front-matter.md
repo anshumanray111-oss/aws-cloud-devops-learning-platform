@@ -12,7 +12,7 @@ Every chapter explains ideas from zero, defines each technical word, shows comma
 
 ![Figure 0.1 - The 16-week roadmap: four stages from foundations to career preparation](../diagrams/07-roadmap.svg)
 
-> **NOTE:** This is a **chapter-by-chapter release**. Chapter 1 (Days 1-4) is complete. Chapters 2-21 are listed in the roadmap (Appendix E) and will be written, checked and added one at a time. Nothing in this book is marked as completed for you: every checkbox and tracker row starts empty.
+> **NOTE:** The current integrated edition contains authored lessons for all 112 days across 21 chapters. Use the root Study-Hub.html for the current learning platform and study-packs/complete-study-book.pdf for the complete PDF. The original Release 1 combined book, PDF and printed tracker are preserved historical artifacts. Authored material is not evidence of learner completion or execution of every lab. Nothing is marked completed for you.
 
 ## 0.2 Your One-Hour Daily Schedule
 

@@ -1,0 +1,218 @@
+Path,SHA256,Evidence needed,Owner or source,Terms or permission evidence,Required credit,Cleared
+.gitignore,ce5cf5d21a09768ffee8b372adecfb2d345adaa282540a7e4840561de59dd95d,Code or asset provenance and third-party notices,,,,Pending owner review
+CHANGELOG.md,0bda254bcc734acda3e230c2382070f1238c8bdd67d6130cddfe8258d93e2702,"Text, quotations and source credits",,,,Pending owner review
+CURRICULUM_MAPPING.md,8d1675139d0572849e035d3e529ea236f4df727a99c12488d991b365ca3fc23a,"Text, quotations and source credits",,,,Pending owner review
+DESIGN_REFERENCE.md,333e605deb85dc380a40a81334676ed5706cf092181cf90185395c8dec0e33c3,"Text, quotations and source credits",,,,Pending owner review
+FINAL_QA_REPORT.md,04ff38612541717e4faf07a4a04d27af239607d2916e5cc068e3ff3cf5ec795f,"Text, quotations and source credits",,,,Pending owner review
+IMPLEMENTATION_PLAN.md,8ec004bc05938bd18be9442a2ab82d55a069f90fa79538a0a0ff7f6f22ca2894,"Text, quotations and source credits",,,,Pending owner review
+PHASE_1_REPORT.md,db187e19ad54c9ba06b0876659bf2148773779e60ae7cd94ab1cc0df5c89682b,"Text, quotations and source credits",,,,Pending owner review
+PROJECT_AUDIT.md,1249712acb280a1aac605dd51ad32e3dd1c2bb1996aa2c5fcf085191dacca718,"Text, quotations and source credits",,,,Pending owner review
+PROJECT_STATUS.md,24274c933821a10b18f498b498e4fe0cce5ad61279e0284204d6891533b0fa0b,"Text, quotations and source credits",,,,Pending owner review
+README.md,6e9b271e4caf61c869e9fa1ff527ca8cd27023b425e34d4b470083e46ce489d8,"Text, quotations and source credits",,,,Pending owner review
+START_HERE.md,125361a6e5c4eb33cd2f8d719a6af5ff479a47197be6e8d9a95351635ead754b,"Text, quotations and source credits",,,,Pending owner review
+Study-Hub.html,49a2b9d364176f05ce50812753e1985cab6d9cd4acdee67709141d5b7e450d4a,"Embedded code, text and media rights",,,,Pending owner review
+aws-devops-study-book/AWS-DevOps-Study-Book.md,a99c42c5345d9223216e759794f246d8e97ab506332d3134e304b9a9da5b4707,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/README.md,b2d69f069f5d838971501424e8985109cb7b1048af6783cf51fb6241ad2a2fd1,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/data/roadmap.json,645e5a619dcac1d7138b8c6fe0f42adc42105d056238bf03356291037093ce1a,"Data, examples and assessment authorship",,,,Pending owner review
+aws-devops-study-book/diagrams/01-service-models.svg,bcfed1142e162723e977289ef69f11eec2f0b0f18aadc07e8cfb76ca350deafd,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/02-shared-responsibility.svg,2b1aaabb7a9a027fc38dbd69878cbbb3051fba27f12477ce83125516465fcab2,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/03-wsl-architecture.svg,60d5affcbfbc8212205bd98b9ad9c87d97052852c0d920826eca4eb65581ba24,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/04-linux-layers.svg,15a3be56fd5a0c063a7b672ceedb33e6fd1645016e3b8fca499df7b988775233,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/05-capacity-traditional-vs-cloud.svg,6d5475104562147ae4061abdf20f68c42abfacd70eb7b0ecba7a8789c57b2403,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/06-safe-lab-loop.svg,8e44957c4f96e7fe0bc5db1940d5036fedf555e54ef9b06ba6e545676476e007,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/diagrams/07-roadmap.svg,bc6eecbfe482f1456f955d6487f46489670382cc8efdd3ed25c056d0e924733c,Illustration source and any incorporated marks,,,,Pending owner review
+aws-devops-study-book/markdown/00-front-matter.md,dc75b736dc199228087d1b1b1515e645634beb94b449b57f1cd637885f7dbd43,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/01-chapter-01-cloud-and-ubuntu.md,e4739c9f1c17fec2e9b26a6602bfe652c15f45374ebb9b32739fdc0d9c96a8a7,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/02-chapter-02-linux-shell-and-files.md,b0ff69e3a35e8c76a649fbf9a46a7d366fee83bb116733c2d487cce9603c7b37,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/03-chapter-03-linux-administration.md,9bc44f2089569cafa470d7553c8e633370562d05049d4fe7f2ee64a4aea0eb68,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/04-chapter-04-bash-scripting.md,949015ff2f68974a18615b564324eda073b245cdfa35899460bc4c1696f6dd58,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/05-chapter-05.md,004233006b76d7cccaa49faf3fd6aaaa7b3736172f4d703758d4a1ad3e21f2e8,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/06-chapter-06.md,afc2c9f67c0c849621d88ebe3cda668a0c0ecf6670b59edab8c73878df381563,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/07-chapter-07.md,e94eb633aa03db0f660a91c8adf051f4c18193939fd77c4670864c76bc411229,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/08-chapter-08.md,dee371585a558ca3c4a84fd9d3f56a8c40c9bd35bfebc351bee165a2050fdfb3,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/09-chapter-09.md,944423614d763aeaf169981b613c9d24cd940b83d25d93dcac602172fb7f1747,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/10-chapter-10.md,8db3d8514a9c7159e83a26709cc5e2a12251a2b923afe59e527f4fa062dc779c,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/11-chapter-11.md,ea5759899d90b3e34451b9f81675caac61188de92fe006df1a770f3745b2621b,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/12-chapter-12.md,4b34d59f0171088bea27364387603eaa57ed0a8d14687f0b90f8e0e0e8d0f80a,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/13-chapter-13.md,52fcbb0e47e20885bef604f6b64f38402f2dad4b0ff9ad6ad576cc62a45a1b54,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/14-chapter-14.md,75fbeb0b796eaa1d5914528b6752cd635b1e91a931e1a993eeda6f9bc6543bc8,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/15-chapter-15.md,d7694b649e3ec34309a5e39ee768874e3e46fcd2d9911f318f3b2bfd643f9fa2,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/16-chapter-16.md,2bca0dfe3bc745a8829cedfd7d93a42374a59a822392cb8d4a7e8d6af644e0ff,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/17-chapter-17.md,cef6e73bac5f2c787c2f4a170f3c9e109bcec803b68bd70ac90b847fab7f1e46,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/18-chapter-18.md,598aeb529637d6cd1c6c3642bd47f6bde986c2d2b7c495ef8bdb8fa7bfaa9fc5,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/19-chapter-19.md,408d9a6492c6532b53ea9085ad705e63ad9beed14a6f5775c7cffe6f8a571ed1,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/20-chapter-20.md,3cbeb07638f78a6a16039ed0dcaa4390a67155879cc9d66a409ae424c590a638,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/21-chapter-21.md,6040eec4a0d80ee59bf39522c195dbc61050fc7071aab5b7c3f8c589261b2924,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/90-appendix-a-glossary.md,21725da50f2037322d31752e7dae721492619914a563d36eb99c3d338da1a1cf,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/91-appendix-b-command-reference.md,03243167e60e8d2adcaae39496a3abe6e25a30ee20645cc479806dfceaa39039,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/92-appendix-c-free-resources.md,eaf4e80d21f75bdb45cc8a5ac05ac43f1cd293eb2f8b0a2c32f7fd333f5afbae,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/93-appendix-d-interview-prep.md,7650296947c561cbc1e787cad7677349b3fbc257c6d57a4c5824ead191cd93ad,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/markdown/94-appendix-e-daily-progress-tracker.md,2780f015b7004e7c262a41e440da01aaeb5c12da0359cbe2cdb4607f8c9675d1,"Text, quotations and source credits",,,,Pending owner review
+aws-devops-study-book/pdf/AWS-DevOps-Study-Book.pdf,914eb1154bacc78b70fba174365c0e15854eaa524461a7e541812b465f428b08,"Underlying text, figures and edition permissions",,,,Pending owner review
+aws-devops-study-book/tools/build-pdf.mjs,d9980e30c87e07fb11b31d15cdf342efce32a3a5cb79a23fb0f1b491b9271611,Code or asset provenance and third-party notices,,,,Pending owner review
+aws-devops-study-book/tools/make-diagrams.mjs,2b4e2cee4c81b3227be91bbbb6eab4fb6f6d901cc3f19029971648f254ba43a0,Code or asset provenance and third-party notices,,,,Pending owner review
+aws-devops-study-book/tools/make-tracker.mjs,b48e7380883e6f3377400e060878c96f435c28f6a56ce1321ee025c5d193dd0d,Code or asset provenance and third-party notices,,,,Pending owner review
+aws-devops-study-book/tools/package-lock.json,5dfb55b55462f732c8bdd62200f13397bc8d3dc90df4a064cfee03baeede78dc,"Data, examples and assessment authorship",,,,Pending owner review
+aws-devops-study-book/tools/package.json,f546b14b0aa6fdc4c3235c103417a327791b7070a600e2aecca740edcbe92555,"Data, examples and assessment authorship",,,,Pending owner review
+aws-devops-study-book/tracker/progress-tracker.md,e4d87caafc314d9e7b8216018dba057eaed65ab64cb7156869088ef1af5c0507,"Text, quotations and source credits",,,,Pending owner review
+docs/DEPLOYMENT.md,d07fd683707c773ddc2d6592eae445e3ff595045215347dd260257a7247bc035,"Text, quotations and source credits",,,,Pending owner review
+docs/LINKEDIN_SHOWCASE.md,230f15f80dd080528bb955bef7353538986c882ff19c5b2894c13d4dba5eb6db,"Text, quotations and source credits",,,,Pending owner review
+docs/PRACTICE_COMPANION.md,192f11d9addbe0cfd9b39e9fcc2172813f8d81c08a6fda03aec74e8d0f981d8d,"Text, quotations and source credits",,,,Pending owner review
+docs/RIGHTS_REVIEW.md,9deba34e4d2f34c5b7c833a562dabedab97d63c33fd4537f62580cf25eef5cdc,"Text, quotations and source credits",,,,Pending owner review
+docs/WINDOWS_ACCEPTANCE.md,2db0783e7216d4a1f9a5cf6ed535f40e4f7aa7b0fc6903996075a3ecd8413b41,"Text, quotations and source credits",,,,Pending owner review
+docs/acceptance-results.csv,d49e427a5884bd236959b4ea2837ff3a6ca8d7ab28fc14440c3e72a8b084be10,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/companion.css,bfff28dd550934a5793b35ab02580e4a19bff3b24e6b937592a4078fb7c45d38,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/curriculum-audit.csv,427daac659bc65a573469ebd50d254a0b52c160e2e6271d0dd8cba4019ae3d91,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/github-pages-workflow.yml.example,6376a5bcbc244983788a798126e270ccef0f98016066b26c231da541d92a1dd1,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/individual-lab-validation.csv,9a94c18671e8b0708ad4d07ad7eadfda2daf639070617cc35264425c17648fba,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/lab-worksheet.csv,54b114dcb6c4bd8def57b1db385e4c5b52c0b9f69c3b633bfde8fde0d454add9,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/practice-companion.html,23c1ee8e8a5c3cc8365aef2bbb510b9fe95881720a6617ef0cbf63474ef06824,"Embedded code, text and media rights",,,,Pending owner review
+docs/resource-link-audit.csv,03a1afe6ab40e13d75bf23ea3b9e55fd21d2e6e68ae7b39a0d70786ea2d1151a,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/screenshots/study-book-cover.png,f04aa9c06b37dd2495f9273e28d135057583de7bd8fa2c581074d4ad1fde443b,Screenshot or artwork origin and permissions,,,,Pending owner review
+index.html,c42e5a993a1b5984cedd7128d75c4d43912e927a92d4e92e9837703fdf74f299,"Embedded code, text and media rights",,,,Pending owner review
+landing.css,ec4380fcf154caaa2eb6eed86433e9d8d3bcfbcba1f2cd78e215b3faab863382,Code or asset provenance and third-party notices,,,,Pending owner review
+legacy-react.html,11306b5a618022cf084d3bbf2a34ccfdcc5ed6d574c186f262db094b9af4618f,"Embedded code, text and media rights",,,,Pending owner review
+offline/author.py,f4f76f733eec2d7d9e7b5bb6229b0d9547a369be5f9798ccb19348d5974404e3,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/build.py,531e9ecd50f245fa1703a4b098cc0ce93b003a60144d23e6b94b904f99a7183e,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/course-data.js,bf0b3add0ce1e8a186d44f30e1952d9457b228f8629dbcadfc5c2c8a4e5db28b,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/features.js,8f673db1826127ddca3d57d44a97a93337da97f3b21b4e0172fa72ba05014a3f,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/hub-template.html,b55b7640853b08eddb218c677297e2d63841351f6d03969047c4ca2d4826ee5e,"Embedded code, text and media rights",,,,Pending owner review
+offline/lesson-source/week-03.json,9b783513e865bd143b362190938ea0993481d3f819618d993cd427d7b7360329,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-04.json,76f91e9e116c37135bff2f4cbdebc7961392908fce0e8f00e6d5aa43585929e4,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-05.json,6ea2c9bb801f52d16751d27c783708b903eae47a651eb31225d45a8fea616ac3,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-06.json,8b9aba7f1fba6cda0827f93a25c2da41ff761af9fd01f650ab075c930bcb0f63,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-07.json,580b7b9afd7c1f687581e7f90a96503d0061309423a8e4b9de12141e2ae02ece,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-08.json,a968c5cea1aacfdd5a6a45e5ea0521b99b3e366e33a8a00e3cfaec16f07798bd,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-09.json,a55e0d2a0bfbfca82be57a8f5eef1abc2280f0f521aac45cfb2fa3af33276e12,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-10.json,9534604214d813446db84bb6f2ec81196e314fbd6bf98e6cc42b972bc2b125c6,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-11.json,21a836d4cbeb33173696d9103230b35e14cb3e15d4e6fc7a78b5e0493fa8eced,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-12.json,504b560c8bf4fad42207bb3690aa4c4d2bc9a00a12285fdd36807fbb6e1c4d2d,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-13.json,7adfc9bb24837bbc7a7b430891cef6acdda199f904147ea04fa4ec19d28784d3,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-14.json,977819cd1f2ee270cb8b0c291d2e55241f9021033d5a1417cc8bf51c29f087e9,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-15.json,fb7ba81b91da5085673471fa46866e7b99773e95b06803d7072a7b4e6dbf603d,"Data, examples and assessment authorship",,,,Pending owner review
+offline/lesson-source/week-16.json,67fcbd3e891347f1ce303df9fefcc3f3ff100beb40aebd75714d4d914f001b05,"Data, examples and assessment authorship",,,,Pending owner review
+offline/pdf-manifest.js,5cc76507d945d7bcc225e00f4099179c1d825bab5b5e658056236792b5a5bc10,Code or asset provenance and third-party notices,,,,Pending owner review
+offline/quizzes.json,71400abd033cf4f08ec0f8f4aff7858ab99c70ca1970c5a519990c14e2e725fa,"Data, examples and assessment authorship",,,,Pending owner review
+offline/theme.css,7e2749332fc0589e47a55e6e1760c1502d810e9f9240a729d287d932fcdc911d,Code or asset provenance and third-party notices,,,,Pending owner review
+package-lock.json,9b6007d1b547288dd56f91773dd063ec766ff6b2dc342e119ced78589a354383,"Data, examples and assessment authorship",,,,Pending owner review
+package.json,a297fd479ee743a7c0b574de7864f399a7f48fe50f12ab66dd499c71e3f600e5,"Data, examples and assessment authorship",,,,Pending owner review
+projects/capstone/EVIDENCE_TEMPLATE.md,c85eb9d2cf3e8bc484017de599393db8d79e577c59557df0a4387fc75d040859,"Text, quotations and source credits",,,,Pending owner review
+projects/capstone/README.md,f23fb0ce20b5750447a8f870a945cb45c56fe9d59240377fd35192d2df5c2ef9,"Text, quotations and source credits",,,,Pending owner review
+projects/capstone/check_health.py,c38a6d406ce89dec13087160318aec9edf014954a99f2027ecf89bca256624b8,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/.dockerignore,1da3a93780f57bbc3f5178eb2866b97c9cd37a0a9ec2d03e17c17c4440617606,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/.github/workflows/ci.yml,7d9063949ec377f4ef830f607678e10ec28cb4265c0f0a99a1e6144c8a904262,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/.gitignore,8eb7a20c80162d7b559136a28de9ec71e088c7e41ae9a3874e0001aaa40c005a,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/Dockerfile,3b9fbc61c97ee0b2bed536e27b0b3e49076e191d34b70987701bd26ef9483fa2,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/README.md,8d2632a3c06316b6bf5af231c2ae96f63fe9c066936b7952263a0408984816df,"Text, quotations and source credits",,,,Pending owner review
+projects/container-app/app.py,16e9237bf8694a9f228c782a863da9c459f92701cee3e4b0f693e5e86d39ab59,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/compose.yaml,ea96d144bd10ca8af24803699bdce328ec3514528960732d66701e2d99fadd6c,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/container-app/test_app.py,44528cebc5e0c50ba9ea6eb981a249ce0b45f4367442f1b9baa18207f9f920d2,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/inventory/README.md,84b841c5b9f1f2bec9a64c13962ca3d1113e71183829430a41245a2fa2187c56,"Text, quotations and source credits",,,,Pending owner review
+projects/inventory/inventory.py,83e5516f00a7d1eef8f98df63feaaa4be2775ff4bbb198a4e2406ee3984bab52,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/inventory/sample.json,86e66b8b8eec4d3e922b47c372f8c0c614d7d701b9d448e7aa1f27b0a76fd853,"Data, examples and assessment authorship",,,,Pending owner review
+projects/inventory/test_inventory.py,3906b49a96582b8d24b9fa1d9114553a93edc55e02c705fc615d6d920e778227,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/static-site/README.md,96370972aeef773d17a883c5cbc107f60736cfa4aafe7fc97788fe393837c110,"Text, quotations and source credits",,,,Pending owner review
+projects/static-site/index.html,b3c44467819cbd02f7fc9a281b9bab7670b098302c8522f46cd4cc0a0579bbf1,"Embedded code, text and media rights",,,,Pending owner review
+projects/static-site/style.css,0a3fa7f90495cfbb4fed8f10b686a48803aa89c07844cc2c62ed925bbbb717e9,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-aws-design/.gitignore,86b1b26199ba4ba14d7fe09fb5ed57d9bd71ac7f4e0467449ede7c11ffd6e04e,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-aws-design/README.md,46db478742bccf0fdfea1d49c65ead4057eb25a19b55d7340495b546608ae3ca,"Text, quotations and source credits",,,,Pending owner review
+projects/terraform-aws-design/main.tf,a8d92eb70c3869c78bece7a2e1247161be7187650ad5b48b1ebce4645b9e57df,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-local/.gitignore,65249aa2584f93a20d81af5554226918533c48c0f0319a28f055a95639ee6b5b,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-local/README.md,499f39fe4f6c78950c69f1d8e9269d1463cf7899d5790edd141be237cc190fe8,"Text, quotations and source credits",,,,Pending owner review
+projects/terraform-local/main.tf,b3bf67787f34063bbe6361d51a7046d6b1f36ea4fb628a445c6c4978a181d2cf,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-local/modules/service/main.tf,119a784e92b57001a5808afde0ebcdb61d8d07e52c460884acbde57ee03fdfac,Code or asset provenance and third-party notices,,,,Pending owner review
+projects/terraform-local/variables.tf,69018af4d7d82922c8e6b4d7d053b806faa989f718e22f5cd3f5d9e4f348577c,Code or asset provenance and third-party notices,,,,Pending owner review
+scripts/build_site.py,7ce25355e98ef2489442881e816ed52a8cb4164546901263ebc2b55520e0cd9d,Code or asset provenance and third-party notices,,,,Pending owner review
+src/App.tsx,e700efced3814c18fb4514db1487eed49f75ad48a6f1a2e8163f516d38b4d2a9,Code or asset provenance and third-party notices,,,,Pending owner review
+src/components/Markdown.tsx,d828672cc30c9c3ec5cf53547b6efcfb529b01119ee5156e80200c80e6dbf370,Code or asset provenance and third-party notices,,,,Pending owner review
+src/components/Tracker.tsx,2e435f3e4ab39cd84467ff665596911d935d7cf2536801c767a717f86c7ca8e6,Code or asset provenance and third-party notices,,,,Pending owner review
+src/index.css,42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8,Code or asset provenance and third-party notices,,,,Pending owner review
+src/lib/book.ts,3385dae5ea2dcac00bb9fe3a33e6dd8e91a4c2b5a40cb9d97f9b81f527f62532,Code or asset provenance and third-party notices,,,,Pending owner review
+src/main.tsx,f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830,Code or asset provenance and third-party notices,,,,Pending owner review
+src/utils/cn.ts,d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27,Code or asset provenance and third-party notices,,,,Pending owner review
+src/vite-env.d.ts,a8d225b15b372d3df219a137fab05d259586f4cf3a380f7bc732aac50edc9eb0,Code or asset provenance and third-party notices,,,,Pending owner review
+study-packs/chapter-01.html,080212b0a26e0bfcabd27656fa422cef4c5a8c484e5453be38091fc15a868a52,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-01.pdf,8853d3dfdc65dad68b2f62076ea9d816ed55e43257ce6d5635a560b5c7c3c335,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-02.html,99997b4e7d7dd829e7802d2d9ac7603fe5d322eaa1078dc1d8c49f9506d294a2,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-02.pdf,c22b71c5a0a5571d5216e53706718a936b8b6dd6715bb0380c336bca56124a81,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-03.html,75d6119f35a89f024a17f54b2c98f2f94a7d1a2352e4842d93c1f6d42c24928f,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-03.pdf,3eafc56f35d38ffcab3e8cbdf125e7bbd5b60c58b4389bafea15ee98818543da,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-04.html,ced12f459dbb194826a1a7523d90f5f17b4fa4ff9c38764a5462bec113f43fa8,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-04.pdf,a80c3e012cb145130fe14d1ba5c0d1fc9fb31420c3abb4cf4d57f4e597cc5958,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-05.html,eb78d1aefe8bf344b99057eee6492354a31510423cca8a43dfab0180f150068a,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-05.pdf,b94d61858dc4494a0d972b9ab72a190c2f53a7ad63611cb6388e79195833b650,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-06.html,babe2cef6fefe8106c7572c85144cacf9a749fb81c976a71803ba00e63b79623,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-06.pdf,9cd66e1d2c2b3d9c6450a92a16d2e185f71b42c84c73473908f676c71d2dcde7,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-07.html,41463912d4a86b91400f5058d0b89db4a683d6a130b4b82ff7bd280c62f3e423,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-07.pdf,2cce4930b0f4207fa485b1e0752d972c9d0f949de4897b1a23503a7dc2e6486d,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-08.html,7430f5e474db80ff06310b29640bd77a959b1b2d636eb89b1d2ad8c40cb0560d,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-08.pdf,5bcd84460b2f23612b807ca61bcf591060074e50f4885583db97b9924ff9a895,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-09.html,cb0a3c55f75b60a82eaa8fd354e8953deaaa97dfa2fa6e74f5febb12b6785790,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-09.pdf,43da8b0a8aa4aeedfffb88b710c15da4df6498eacf786a03004e9c7a006b50f8,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-10.html,a5a3ef12b97f9c0dae91039423031ad6744178552daf9af1d82680377d6734b3,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-10.pdf,8146814a7a163046b28c36a0f7c1f10f363447ac4b9bb54edfa47fe976718e9a,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-11.html,62f73b89211319bb2057ebb269f1499691249e23d83cd4735ebf7a3563292b58,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-11.pdf,65778be5a99c6e9fe67fd267de68a9be49cb619695ad9c6918562c94bac7af92,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-12.html,5ea41168ac1e8a39235c5619dfafb58d5531fdafc21dd7cd18aed7c4de2d24b9,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-12.pdf,21d6364367d69379b42d057243d8861c342c030389b74e2785a368bdb0bec3e7,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-13.html,e086960241d33cd598cf52d14c6564e675b551860f64d3985c8bbe3e019f92f4,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-13.pdf,828aa65b9b1f20b5e57c25c513a5576176e3b464b51a7584f983faf9533e75e1,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-14.html,95290c94665e4517d156d663e976e41cbb2968c0e1dea9751ac53060ba4c7588,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-14.pdf,883358f3e0ff7d6787e8bf00f1039253c021bde6c9b187a6e2edf1e6bee6e57e,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-15.html,206871a2d5bcf9209d549078ff497604a991a08693b6a4c3231aee4e4b4b29d3,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-15.pdf,8fa1907378ec85fb55b1038eddb363a4017be17411399cf66cb735c38a17a6b5,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-16.html,79dcdb24b8256ffbb7ea302204f641a6f1689338f7aa5c893862d5dc4023e811,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-16.pdf,fe678f0c2c31cc5788c214c75f04a5349f2f2f11ec2e7f35cbed70c140ce85a2,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-17.html,76368177e2677b90ca4b13b4d6f6c3dbb7516b7c4b0cd7ff4af6544ce7e1d7fe,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-17.pdf,62fa44e0cc4cb9386e3c529fa8e6100a4ba23f3b02a95a3e37ce25f2a5c4fec9,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-18.html,2558cc603e3a8048fde0269e9f4fbec9039b82d04159d925e89a3e18f4b20493,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-18.pdf,2510b34f2ed8051324c364107dbeb55d4643f3e571795dbb41baeae9bd8b01fc,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-19.html,7938408ebd15a44f33779c696812b1ce826d7a41d43686c0355909fdd53ffcff,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-19.pdf,715d7c549625882105e9d0b154f322530f69373827a0fb654889304ddf410228,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-20.html,e307a33549fd7ee88db31b32cd343fe28da69b15e0de74d04ef1024f832e26c5,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-20.pdf,5010be8cd3203b1650b4083b2a53d52125eba1984ac07a285ed7b6cff27eadb2,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/chapter-21.html,88c84e0f27a11938136cd5a551f8cd332a0749da3da6a17f8a51734bfea47e67,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/chapter-21.pdf,f62fb4f3c8dc56317ef7cf77f11924fefe71de02d6860546d317f83dd70ab34f,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/complete-study-book.html,40ea7d7e6937bd677559af6314f49d02dcf28cbdf80054bdcc636b423247bc41,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/complete-study-book.pdf,9445f97bb100d74f606943d58d98b0b01db407816355005b49d1a0f7569adbfb,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-01.html,83b8b099fdc77f64eff97eb241e8b85084e58f50b70a521dc496c4e31f40fedc,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-01.pdf,01500fad5dd1f1a4208a2e19ac90b4e58cf1a2906ec4f904f453bf6030785072,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-02.html,a9fcdfea81951a1e72d2690ebb03f724e9223f27c3047e190c48611ba5a2c480,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-02.pdf,0cb25d851faca6a1c983d5dab722ed1759be85a9f9ee7475f86ebc5a0a00e722,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-03.html,4d8cb13719cac7ed28f71cffe0c90af4f9604797f5dbbeb4cc18bf9b8ea7c2f9,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-03.pdf,a25dfdceb4713a64ea504f490ebbb57acdb9bb7a3d57f44b523d2d7599991168,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-04.html,9260b9481746f339fa306e2bccb84ef0e1db9356be114184872508ee7f1676c6,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-04.pdf,36221fcfe03fb985c49a7c0551d1286846b580bbf62d996c680f917863862d50,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-05.html,0f6dfc43cc0f3fb63f6d37850807351c8b9ff94fa5c2df55b3fc2012ff78f820,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-05.pdf,5428d07849c5547dae1dd9b649b84fb25e658878e4ec415c5a4b7e72607295b4,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-06.html,40a599cd08fcc707bc669388025d64c0287ebf1c63dfd25b45aa1fb5d7678c26,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-06.pdf,4234f86a870012c27e773c1cd0c2cb121559ff29c2584cfbd6c56bead482e7c1,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-07.html,8cd0f9decab90ce48bbbefbb73d445a30ff1e3e4b8d53195425c54cbafa043ee,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-07.pdf,3d97c0017a4be6059b084511ad30042bc737ac8fa91fddb6de38459455bb6f1a,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-08.html,7c888769165669c1cdb2e21814d9062158b363ef31c3f0ee5ed1accfd98c170f,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-08.pdf,351084facb9551883716c042bd638ca5befc14f69243efba77ebc7a749eeb5c7,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-09.html,e211c450737847aabe5d2e2e3315cd3ed313634ced0dddc157e8a5fa2e0ebc74,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-09.pdf,944168afb15aeb5c837d8a954ef08d5c22e79aae7e53f087bd3902b530693e54,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-10.html,3fd8edba56a3e52a268570e9b91c919ba58ee336b4026f0b325e54eff6530ab5,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-10.pdf,1831e3f63b336dccabbad5587cc73276adc67ba0f8aee427873c3f59bc7adb06,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-11.html,e5eef4482062e6d19ed8c915f5d107836432814a546789add21fc6edb2a05348,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-11.pdf,ac9b37bd21b6b9e53dcd906a6526e5ff164314043d5689577e0bbe9cf7b50f94,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-12.html,4cbe6f8ed78a1e68462d9d7a3d1fba5afb4a8cda0739cdbae481645bcf6d9ce9,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-12.pdf,f84c96b66ca0c745b31d85b61fe0dfc1baf0aa065aedb8e494a1f834bbd63bcd,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-13.html,2a774016c3e56feb6161618a1ba8ab2856580baf14fe313be8bf7476c233e8dd,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-13.pdf,7c104ba704945b2cb1eda52bfca6e51ce4832a3f680d5e9dad5372dbc16617a2,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-14.html,7fcc24db805dc893b141d292633e7bed3be17c912dab56fc730aab7f78526a98,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-14.pdf,dd45dc79482d02c44fc31a5d18da2ddf7d52e8f322500b0c0d6e4f3a957214a2,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-15.html,eb6088931a6f3ad99992662ad0c4c53966fbb6f5b61640535fbd37a0ec88aea7,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-15.pdf,acea04465871657b17b7a6df963706720c0cbe2e6e3aff76fe07f7ba5ef181f5,"Underlying text, figures and edition permissions",,,,Pending owner review
+study-packs/week-16.html,775d318a3ba8a844f3f6e00e87715146ae81ef0c72c44f946e7c610590fb5172,"Embedded code, text and media rights",,,,Pending owner review
+study-packs/week-16.pdf,07c8cfbe9d0ec86c04128ea592dbf94944c95bb73510aa3a5b4f04d12e113919,"Underlying text, figures and edition permissions",,,,Pending owner review
+tests/browser_qa.py,952733cdb91c9437b672a36421dedc74151e788c866efb6c8c6396a291799904,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/test-hub.cjs,007e5c0c0be444f7b9d285b1855a9ae54fca4b892d8f4e1e0582898c14464a18,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/test_lab_examples.py,3db1b70c7ae421734841c73416da1009fc19076b11fc00f9e9743a6ef35923ff,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/test_pdf_geometry.py,c8e58a00647d739dbfbd095f05e1f5c5d32b876d3a764b0144ebe957362419ba,Code or asset provenance and third-party notices,,,,Pending owner review
+tests/test_release.py,f6e44f1ec5ca2c3a991ee66e7ceec717cf8e39e0166812600382940d5c3834e1,Code or asset provenance and third-party notices,,,,Pending owner review
+tsconfig.json,2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848,"Data, examples and assessment authorship",,,,Pending owner review
+vite.config.ts,575d14c00280a1e66e95a7c77f7031fee1f45edf942aa20427d6827d6b5fc4ca,Code or asset provenance and third-party notices,,,,Pending owner review
+docs/PRE_PUSH_VALIDATION.md,cdc6edbb4dbe204bc454f344f655dd474c41af6b80d2e092600452500736c782,Project QA tooling or documentation provenance,,,,Pending owner review
+scripts/windows_browser_qa.ps1,33e6a60c186a2e858a68f25aaf5135955082fe3abd9a19d2c41519f839c0dbe9,Project QA tooling or documentation provenance,,,,Pending owner review
