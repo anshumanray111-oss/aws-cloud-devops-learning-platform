@@ -26,7 +26,8 @@ jobs:
           docker build -t course-app:qa .
           docker run -d --name course-app-qa -p 127.0.0.1:8113:8080 course-app:qa
           trap 'docker rm -f course-app-qa >/dev/null 2>&1 || true' EXIT
-          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8113/health | python3 -c 'import json,sys; assert json.load(sys.stdin)=={"status":"ok"}'
+          curl --fail --silent --show-error --max-time 5 --retry 12 --retry-all-errors --retry-delay 1 -o /tmp/course-health.json http://127.0.0.1:8113/health
+          python3 -c 'import json; assert json.load(open("/tmp/course-health.json"))=={"status":"ok"}'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8113/missing)" = 404
           test "$(docker exec course-app-qa id -u)" = 65534
       - name: Validate and run Compose
