@@ -2,7 +2,9 @@
 
 A self-paced, beginner-friendly learning platform for aspiring cloud engineers and DevOps practitioners. Follow a structured 112-day learning path, study the concepts, complete hands-on exercises, assess your understanding and build portfolio projects.
 
-**Project status:** Version 1.0 release candidate with passing automated, real Chrome and local portfolio validation. Source is published here; GitHub Pages activation, redistribution confirmation and live AWS/Windows-specific verification remain pending.
+**Project status:** Live on GitHub Pages. Version 1.0 release candidate passed automated, real Chrome and local portfolio validation. Public landing page and Study Hub were opened and verified on 10 December 2026. Redistribution confirmation and live AWS/Windows-specific verification remain pending.
+
+[**Open the live learning platform**](https://anshumanray111-oss.github.io/aws-cloud-devops-learning-platform/) · [Open Study Hub](https://anshumanray111-oss.github.io/aws-cloud-devops-learning-platform/Study-Hub.html) · [Successful deployment workflow](https://github.com/anshumanray111-oss/aws-cloud-devops-learning-platform/actions/runs/48480647151)
 
 ## Application screenshots
 
@@ -67,7 +69,11 @@ A responsive layout is implemented for desktop, tablet and mobile. Browser-based
 
 ## Getting started
 
-### 1. Download or clone
+### Study online
+
+Visit the [live website](https://anshumanray111-oss.github.io/aws-cloud-devops-learning-platform/) and select **Start learning**. No installation or account is required for the core lessons. Study progress is stored in the browser for this website address; use JSON export to keep a private backup.
+
+### 1. Download or clone for local study
 
 Download the repository ZIP using GitHub's **Code → Download ZIP**, extract it, and keep the folder structure together. With Git installed, you can also clone:
 
@@ -219,7 +225,7 @@ python -B scripts/build_site.py site-release
 python -m http.server 8765 --bind 127.0.0.1 --directory site-release
 ```
 
-The build script prepares an allowlisted set of learning assets and refuses to overwrite existing output directories. It does not publish a website. Review [deployment instructions](docs/DEPLOYMENT.md) before enabling hosting. A live deployment URL will be added after deployment is approved and verified.
+The build script prepares an allowlisted set of learning assets and refuses to overwrite existing output directories. It does not publish a website. Review [deployment instructions](docs/DEPLOYMENT.md) for future releases. The GitHub Pages deployment is now live at [the project website](https://anshumanray111-oss.github.io/aws-cloud-devops-learning-platform/).
 
 ## Contribution, credit and licensing
 
